@@ -1,0 +1,14 @@
+.env
+.env.deepseek
+.venv/
+.uv-cache/
+.research-libs/
+.mplconfig/
+__pycache__/
+*.pyc
+data/private_gold/
+results/baseline_raw/
+.local-models/
+.local-runtimes/
+.env
+results/

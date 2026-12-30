@@ -1,0 +1,33 @@
+{
+  "version": "payoff-benchmark-v0.5-candidate",
+  "frozen": false,
+  "seed": 20261215,
+  "records": 2419,
+  "canonical_records": 2160,
+  "canonical_groups": 360,
+  "total_groups": 420,
+  "templates": 60,
+  "game_families": 6,
+  "by_task": {
+    "identification": 444,
+    "single": 372,
+    "combined": 415,
+    "condition": 420,
+    "subject": 396,
+    "binding": 372
+  },
+  "by_split": {
+    "development": 376,
+    "id_test": 461,
+    "structural_ood": 944,
+    "counterfactual_rule": 246,
+    "compositional_ood": 320,
+    "paraphrase_test": 72
+  },
+  "contrast_pairs": 300,
+  "canonical_payoff_crosschecks": 360,
+  "contrast_payoff_crosschecks": 48,
+  "deduplicated_questions": 5,
+  "dataset_sha256": "cdd06cb25ea4a5c331b522de10f97e0d78db72d2500f7e447e1ae7f75a37821b",
+  "split_warning": "ID deliberately shares old seen templates but uses new numeric inputs; paraphrase pairs deliberately cross ID/paraphrase. Compositional OOD holds out game x settlement combinations. Structural OOD holds out settlement structures; multiple factors change. No universal semantic independence claim."
+}

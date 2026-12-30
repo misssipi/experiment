@@ -1,0 +1,1010 @@
+L OGIC G AME: Benchmarking Rule-Based Reasoning Abilities of Large
+                       Language Models
+
+           Jiayi Gui1†∗ , Yiming Liu2 * , Jiale Cheng12† * , Xiaotao Gu1 * , Xiao Liu12 ,
+                Hongning Wang2 , Yuxiao Dong2 , Jie Tang2 , Minlie Huang2‡
+                                      1
+                                          Zhipu.AI       2
+                                                             Tsinghua University
+
+
+
+                      Abstract
+
+    Large Language Models (LLMs) have demon-                                                                    o1-preview
+    strated notable capabilities across various tasks,                                                        o1-mini
+    showcasing complex problem-solving abilities.
+    Understanding and executing complex rules,
+    along with multi-step planning, are fundamen-
+    tal to logical reasoning and critical for practi-                  internalm-2.5-7b-chat
+    cal LLM agents and decision-making systems.                                              gpt-4-turbo-0409
+                                                                                                        claude-3.5-sonnet
+    However, evaluating LLMs as effective rule-                                       glm-4-plus      gpt-4o
+    based executors and planners remains under-                             claude-3-haiku
+    explored. In this paper, we introduce L OG -                                      qwen2-72b-instruct
+                                                                                    glm-4-9b
+    IC G AME , a novel benchmark designed to eval-                                   llama-3-70b-chat
+    uate the comprehensive rule understanding, ex-                                     mistral-7b-instruct
+    ecution, and planning capabilities of LLMs.                                    qwen2-7b-instruct
+                                                                          llama-3-8b-chat
+    Unlike traditional benchmarks, L OGIC G AME
+    provides diverse games that contain a series
+    of rules with an initial state, requiring models             Figure 1: Evaluation results of L OGIC G AME across
+    to comprehend and apply predefined regula-                   various models in execution and planning categories.
+    tions to solve problems. We create simulated                 The performance is arithmetic mean of L OGIC G AME’s
+    scenarios in which models execute or plan op-                Chinese and English version. Most models struggle
+    erations to achieve specific outcomes. These                 on L OGIC G AME getting less than 12% scores in both
+    game scenarios are specifically designed to dis-             categories. Two top-performing models highlighted
+    tinguish logical reasoning from mere knowl-                  with pink stars stand out.
+    edge by relying exclusively on predefined rules.
+    This separation allows for a pure assessment of
+    rule-based reasoning capabilities. The evalua-
+                                                                 1   Introduction
+    tion considers not only final outcomes but also
+    intermediate steps, providing a comprehensive
+    assessment of model performance. Moreover,                   Large Language Models (LLMs) have shown no-
+    these intermediate steps are deterministic and               table abilities in a wide range of tasks and even
+    can be automatically verified. L OGIC G AME                  complex problem-solving (Brown et al., 2020;
+    defines game scenarios with varying difficulty               Zeng et al., 2022; Chowdhery et al., 2023; GLM
+    levels, from simple rule applications to com-                et al., 2024). Their ability to reason, encompass-
+    plex reasoning chains, in order to offer a precise           ing the understanding of intricate scenarios, strate-
+    evaluation of model performance on rule un-                  gic planning, and multi-step execution, is crucial
+    derstanding and multi-step execution. Utilizing
+                                                                 for developing advanced AI agents and decision-
+    L OGIC G AME, we test various LLMs and iden-
+    tify notable shortcomings in their rule-based                making systems (Liu et al., 2023; Sumers et al.,
+    logical reasoning abilities.                                 2023; Cheng et al., 2024). These capabilities al-
+                                                                 low LLMs to understand complex user instructions,
+                                                                 make logical decisions, and execute tasks accu-
+* JG, YL, JC, and XG contributed equally.
+                                                                 rately.
+†
+    Work done when JG and JC interned at Zhipu AI.                  As alignment becomes integral to the application
+‡
+    Corresponding author.                                        of LLMs (OpenAI, 2022; Anthropic, 2023; Ouyang
+                                                             1474
+                 Findings of the Association for Computational Linguistics: ACL 2025, pages 1474–1491
+                       July 27 - August 1, 2025 ©2025 Association for Computational Linguistics
+et al., 2022; Cheng et al., 2023) , the primary goal          us to determine whether the model faithfully rea-
+is to align with human intentions and accurately              sons based on established rules rather than merely
+execute their instructions. Simultaneously, these             guessing answers. In addition, these intermediate
+models must possess strong reasoning abilities to             steps are deterministic and can be automatically
+handle complicated scenarios. However, evaluat-               verified. To thoroughly assess the rule compre-
+ing LLMs as effective rule-based executors and                hension and multi-step execution capabilities of
+planners remains underexplored. Traditional bench-            various LLMs, L OGIC G AME presents problems
+marks usually focus solely on instruction-following           with multiple difficulty levels. We determine the
+or logical reasoning, neglecting the combination              complexity of each problem by the number of rea-
+of both. Thus, they fail to comprehensively assess            soning steps involved. Simple games may require
+the model’s reasoning capabilities after elaborate            only single-step reasoning, while more challenging
+alignment.                                                    game scenarios require multiple reasoning steps,
+   In this paper, we introduce L OGIC G AME, a                reflecting the need for deeper understanding and
+novel benchmark crafted to evaluate the compre-               more sophisticated reasoning.
+hensive rule understanding, planning, and execu-                 By leveraging L OGIC G AME, we have conducted
+tion capabilities of LLMs. L OGIC G AME offers                extensive experiments across a wide range of
+a set of carefully designed rule-based reasoning              LLMs, including api-based models like GPT and
+games. Each game contains a series of rules the               GLM families, as well as open-source models such
+model must follow to find the solution involving              as Qwen and Llama families. Our findings indicate
+single or multiple steps. During the data construc-           that while LLMs showcase good performance in a
+tion process, we ensure that all the problems re-             variety of tasks, they still exhibit notable shortcom-
+main unavailable on the Internet to prevent data              ings in rule-based logical reasoning. As illustrated
+leakage. L OGIC G AME covers two main scenar-                 in Figure 1, even the top-performing LLMs achieve
+ios: execution and planning, each divided into sev-           around 50% accuracy, with most models scoring
+eral sub-categories. Execution problems include               less than 12% in both execution and planning cat-
+tasks related to string data manipulation, where              egories. Additionally, they struggle significantly
+models handle string data transformations, as well            with complex reasoning tasks, achieving less than
+as arithmetic operations and manipulations, focus-            10% on the most challenging level 3 tasks. Addi-
+ing on mathematical computations and sequential               tionally, while few-shot demonstrations can help
+execution. Planning games encompass math puz-                 with execution tasks, they may damage the perfor-
+zles, which require solving complex mathematical              mance of planning tasks.
+problems, and pure logic puzzles, involving ab-                  Our contributions can be summarized as follows:
+stract reasoning without numerical computation.
+                                                                  • We introduce L OGIC G AME, a novel bench-
+Through these varied games, L OGIC G AME aims to
+                                                                    mark for rule-based reasoning, including exe-
+comprehensively evaluate the rule-based reasoning
+                                                                    cution and planning tasks, with varying diffi-
+capabilities in LLMs. 1
+                                                                    culty levels.
+   In L OGIC G AME, our goal is to evaluate how
+well LLMs can reason according to given rules, so                 • We design an automated assessment process
+we ensure that no additional knowledge is required.                 for L OGIC G AME, which not only checks the
+The final answer and the process in these scenar-                   final answers but also analyzes the solution
+ios rely solely on the given rules, fostering a pure                process to comprehensively evaluate LLMs’
+assessment of the models’ rule-based reasoning                      reasoning abilities.
+capabilities. Moreover, the evaluation process in
+                                                                  • We conduct extensive experiments on L OG -
+L OGIC G AME involves not only the final answers
+                                                                    IC G AME across a wide range of LLMs, effec-
+but also the intermediate steps taken by the models,
+                                                                    tively exposing their deficiencies in rule-based
+in order to offer a holistic view of the models’ per-
+                                                                    reasoning with the best about 25% overall ac-
+formance. Furthermore, process evaluation enables
+                                                                    curacy.
+    1
+      We have released the dev set and the whole set
+of the L OGIC G AME, and created a leaderboard on             2    Related Work
+https://github.com/Hypatiaalegra/LogicGame-Data. You can
+refer to https://www.codabench.org/competitions/4140/ for a   The capability to reason has long been a crucial
+fair and fast evaluation of the L OGIC G AME.                 aspect of language models. Research (Wei et al.,
+                                                          1475
+                                                    Evaluation
+             Benchmark                                                       Exemplars   Difficulty levels    Data Source
+                                        Process   Verifiable   Determinism
+     CLUTRR (Sinha et al., 2019)          ✗           ✗               ✗          ✗              ✗             semi-synthetic
+      GSM8K (Cobbe et al., 2021)          ✓           ✓               ✗          ✗              ✗            human-annotated
+  PRONTOQA (Saparov and He, 2022)         ✓           ✓               ✗          ✗              ✗               synthetic
+       FOLIO (Han et al., 2022)           ✗           ✗               ✗         ✓               ✓            human-annotated
+ BIG-Bench Hard (Suzgun et al., 2022)     ✗           ✗               ✗         ✓               ✗            human-annotated
+   STRATEGYQA (Geva et al., 2021)         ✗           ✗               ✗          ✗              ✗            human-annotated
+  PlanBench (Valmeekam et al., 2024a)     ✗           ✓               ✓         ✓               ✗             semi-synthetic
+                Ours                      ✓           ✓               ✓         ✓               ✓            human-annotated
+
+
+
+Table 1: Compare L OGIC G AME with other logical reasoning benchmarks. BIG-Bench Hard comparison limited
+to algorithmic part for relevance. Process: Benchmark contains process verification or not. Verifiable: Each step
+in process verifiable or not. Determinism: Each step in process determined or not. Verifiability and determinism
+guarantee automated evaluation of process. Exemplars: Examples provided or not.
+
+
+2022a) has demonstrated that as the size of models                stand and incorporate complex layers of human
+increases, their ability to reason emerges, making                cognition, such as thoughts and beliefs. Plan-based
+it a fundamental attribute of LLMs. To elicit this                benchmark such as PlanBench(Valmeekam et al.,
+reasoning ability, techniques like chain-of-thought               2024a,b) specifically addresses the planning capa-
+prompting (Wei et al., 2022b) and specialized train-              bilities of different models. This specificity pro-
+ing (Mukherjee et al., 2023) have become widely                   vides a stringent assessment of a model’s planning
+adopted. Multi-step reasoning, in particular, is es-              abilities, although it may not capture a broader
+sential for complex decision-making and planning                  range of reasoning processes.
+tasks, such as those undertaken by LLM agents                        LLMs have undergone extensive alignment, with
+(Liu et al., 2023).                                               a key focus on following human instructions. How-
+                                                                  ever, reasoning with the capability of instruction-
+   Numerous benchmarks have been established                      following remains underexplored. Thus, we pro-
+over time to rigorously evaluate the reasoning ca-                pose L OGIC G AME, a benchmark designed to as-
+pabilities of neural network models. Early research               sess rule-based reasoning, which is a natural in-
+has concentrated on logical reasoning (Bowman,                    tegration of logical reasoning with instruction-
+2013; Clark et al., 2020; Yu et al., 2020). These                 following capabilities. We compare L OGIC G AME
+studies cover various forms of logic, including in-               with each benchmark in Table 1.
+ductive, deductive, and abductive reasoning, and
+aim to assess whether models can infer answers                    3       L OGIC G AME
+based on given conditions. Mathematical reasoning
+                                                                  3.1      Data Construction
+represents another critical area (Hendrycks et al.,
+2021; Mishra et al., 2022a). Benchmarks in this                   3.1.1 Problem Collection and Design
+domain range in difficulty from grade school prob-                Collection and extraction of rule-based logical
+lems (Cobbe et al., 2021) to Olympiad-level chal-                 tasks. The integration of rule-following and rea-
+lenges (Huang et al., 2024) and encompass a variety               soning is a critical aspect of numerous tasks, yet
+of formats, from word problems to theory proving                  existing benchmarks often fail to adequately cap-
+(Li et al., 2021; Lample and Charton, 2019). These                ture this complexity. To address this gap, we de-
+problems often demand not just reasoning but                      veloped a novel set of problems through extensive
+also robust calculation abilities. Knowledge-based                research and crowdsourcing. We observed that
+reasoning, particularly commonsense reasoning                     these tasks share similarities with game mechanics,
+(Mishra et al., 2022b; Onoe et al., 2021), is another             as they often require adherence to specific rules
+pivotal focus. These benchmarks are designed to                   and decision-making. This insight led us to adopt a
+determine whether models possess commonsense                      gamification approach, which facilitates a nuanced
+knowledge and can leverage it to reason effectively.              evaluation of models’ rule-following and reasoning
+Advancing further, theory-of-mind reasoning (He                   capabilities.
+et al., 2023) examines whether models can under-                     The top part of Figure 2 shows our categories.
+                                                               1476
+                                                                                                                                                                                                                                                           Logic Reasoning Capability
+                                                                                                                                                                             Execution                                                                                                                                                                                                                                                        Planning
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                              Single-choice self-reasoning
+
+                                                                                                                                                                                                                                                                                                                                                                                Constrained Arrangement
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                               Combinatorial calculation
+                                                                                                                                                                                            ew operator calculation
+Taxonomy
+
+
+
+
+                                                                                                                                                                                                                                                                     Matrix transformation
+                                                                                                       String rearrangement
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             Logic diagram puzzle
+                                                                                                                                                                                                                                    Pattern recognition
+                                                                                                                                                                     Statistical counting
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                          Logical equations
+                                                                                                                                                 String processing
+                           Character search
+
+
+
+
+                                                                  String synthesis
+                                              String insertion
+
+
+
+
+                                                                                                                                                                                                                                                                                                    Path movement
+                                                                                                                              String splitting
+                                                                                     String deletion
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Queens puzzle
+                                                                                                                                                                                                                                                                                                                                                                                                                               Wuxing Chess
+                                                                                                                                                                                                                                                                                                                               Mahjong-type
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Cryptanalysis
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    Minesweeper
+                                                                                                                                                                                                                       Lights out
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Sudoku
+                                                                                                                                                                                                                                                          Reversi
+
+
+
+
+                                                                                                                                                                                                                                                                                                                    Pooling
+                                                                                                                                                                                                                                                                                             2048
+Evaluation Demonstration
+
+
+
+
+                                                                 Problem Collection & Design                                                                                                                                                                        Model Generation                                                                                                                                          Accuracy Assessment
+                                      1. RulesStart with a score of 0. For a string of                                                                                                                                                   1. Prompting                                                                                                                    1. Answer & Process Extraction: Answer: 10,
+                                      A, B, C, and D, scan from left to right:                                                                                                                                                             Rules + Question + Output Format                                                                                                  Process: 1 (for "AA") + 2 (for "BB") +
+                                       Rule1 “AA” or more A → score +1                                                                                                                                                                     Constrain                                                                                                                         3 (for "CCCC") + 2 (for "BB") + 1 (for "AAAA")
+                                       Rule2 “BB” or more B → score +2                                                                                                                                                                     2. Response Collection                                                                                                            2. Matching with Reference
+                                       Rule3 “CC” or more C → score +3                                                                                                                                                                                                                        LLM                                                                            3. Accuracy Calculation!""1) Answer is correct
+                                      2. QuestionTotal score for string                                                                                                                                                                  Step 1: score +1 (for "AA")                                                                                                       2) The second of 6 steps are incorrect leading to 5/6
+                                      "AABAABBCCCCBBAAAAC"?                                                                                                                                                                                Step 2: score +2 (for “BB”)                                                                                                       process correctness
+                                      3. Reference                                                                                                                                                                                        Step 3: score +3 (for “CCCC”)
+                                                                                                                                                                                                                                                                                                                                                                                                                               A-Acc: 1                                                    P-Acc: 0.83
+                                      Answer: 10, Process:                                                                                                                                                                                 Step 4: score +2 (for “BB”)
+                                       1 (for "AA") +1(for "AA") + 2 (for "BB") + 3 (for                                                                                                                                                   Step 5: score +1 (for "AAAA")
+                                      "CCCC") + 2 (for "BB") + 1 (for "AAAA")                                                                                                                                                              Step 6: ﬁnal score = 10                                                                                                                                                               AP-Acc: 0 (1 AND 0.83)
+
+
+
+
+Figure 2: Illustration of taxonomy and evaluation protocol in L OGIC G AME. Taxonomy illustration highlights
+categories involving mathematics in purple. Json format constrain in evaluation is ommitted due to space limitations
+and can be referred to Appendix A.
+
+
+The dataset is structured into two primary domains:                                                                                                                                                                                                                                            timizing for efficiency, reflecting scenarios where
+Execution and Planning.                                                                                                                                                                                                                                                                        finding any valid solution is the primary goal.
+
+Execution domain. In the context of our bench-                                                                                                                                                                                                                                                 Rule-based problem design and quality control.
+mark, execution refers to a reasoning process char-                                                                                                                                                                                                                                            Following the establishment of our categories, a
+acterized by deterministic, single-step inferences.                                                                                                                                                                                                                                            team of expert human annotators developed prob-
+Here, models must apply well-defined rules to ma-                                                                                                                                                                                                                                              lems for each category with a focus on novelty and
+nipulate strings or states, with each step yielding a                                                                                                                                                                                                                                          challenging out-of-domain reasoning, which makes
+predictable outcome based on the current state and                                                                                                                                                                                                                                             it harder to overfit. To mitigate potential seman-
+the applied rule. These tasks often require models                                                                                                                                                                                                                                             tic ambiguities associated with natural language
+to execute the correct action from given informa-                                                                                                                                                                                                                                              reasoning (Fedorenko et al., 2024), we minimized
+tion, simulating practical scenarios where explicit                                                                                                                                                                                                                                            reliance on natural language constructs. Our prob-
+instructions are given.                                                                                                                                                                                                                                                                        lems are designed such that the reasoning process
+                                                                                                                                                                                                                                                                                               does not necessitate natural language inference, al-
+Planning domain. The planning domain in our                                                                                                                                                                                                                                                    lowing for a more direct evaluation of reasoning
+benchmark represents a higher level of complexity,                                                                                                                                                                                                                                             abilities.
+involving long-term strategic thinking and multi-                                                                                                                                                                                                                                                 In the execution domain, we ensured that ev-
+step decision making within rule-governed envi-                                                                                                                                                                                                                                                ery step is deterministic and verifiable, facilitat-
+ronments. Unlike traditional "planning" tasks, our                                                                                                                                                                                                                                             ing precise evaluation and preventing models from
+planning tasks are atomic and distinct from exe-                                                                                                                                                                                                                                               resorting to guesswork. For the inherently less
+cution tasks characterized by deterministic, single-                                                                                                                                                                                                                                           deterministic planning problems, we introduced in-
+step inferences. For example, in a problem like Su-                                                                                                                                                                                                                                            termediate checkpoints or state variables where ap-
+doku, models must consider the interplay of num-                                                                                                                                                                                                                                               propriate, allowing for a more granular assessment
+bers across rows, columns, and grids simultane-                                                                                                                                                                                                                                                of the problem-solving process. Detailed specifica-
+ously to determine the next move. This move is not                                                                                                                                                                                                                                             tions of these evaluation methods will be provided
+predetermined and must be logically inferred. A                                                                                                                                                                                                                                                in Section 3.2.
+key feature of tasks in the planning domain is the re-
+quirement to use logic and elimination to progress                                                                                                                                                                                                                                             3.1.2                          Output Constraint Design
+towards a solution. Our focus in this domain is on                                                                                                                                                                                                                                             To facilitate precise evaluation and streamline the
+identifying the correct solution path, rather than op-                                                                                                                                                                                                                                         matching process, we mandated a structured JSON
+                                                                                                                                                                                                                                                                        1477
+                                         Execution                                          Planning
+ Model                                                                                                                   Overall
+                     Level 0   Level 1     Level 2   Level 3   Avg.     Level 0   Level 1    Level 2   Level 3   Avg.
+ o1-preview          71.11     57.78       48.89     51.11     57.22    70.97     54.84      41.94     22.58     47.58   53.29
+ o1-mini             73.33     46.67       44.44     46.67     52.78    70.97     48.39      38.71     22.58     45.16   49.67
+ claude-3-5-sonnet   46.67     40.00       33.33     13.33     33.33    64.52     16.13      6.45      6.45      23.39   29.28
+ gpt-4o              57.78     37.78       31.11     13.33     35.00    48.39     19.35      3.23      3.23      18.55   28.29
+ gpt-4-turbo-0409    42.22     20.00      17.78      8.89      22.22    51.61     12.90      9.68      3.23      19.36   21.05
+ glm-4-plus          31.11     15.56      17.78      6.67      17.78    48.39     9.68       9.68      3.23      17.75   17.76
+ qwen2-72b           28.89     4.44        0.00      0.00      8.33     22.58     6.45       6.45      3.23      9.68    8.88
+ glm-4-9b            22.22     6.67        2.22      2.22      8.33     22.58     6.45       0.00      0.00      7.26    7.89
+ internlm2-5-7b      22.22     4.44        4.44      0.00      7.78     12.90     3.23       0.00      0.00      4.03    6.25
+ claude-3-haiku      8.89      8.89        0.00      0.00      4.45     22.58     0.00       0.00      0.00      5.65    4.93
+ llama-3-70b         8.89      8.89        8.89      0.00      6.67     3.23      3.23       0.00      0.00      1.62    4.61
+ mistral-7b          22.22     0.00        0.00      0.00      5.56     9.68      0.00       0.00      0.00      2.42    4.28
+ qwen2-7b            4.44      2.22        0.00      0.00      1.67     6.45      0.00       0.00      0.00      1.61    1.64
+ llama-3-8b          0.00      0.00        0.00      0.00      0.00     0.00      0.00       0.00      0.00      0.00    0.00
+
+      Table 2: Performance of 14 models on L OGIC G AME of en version. The highest performance is bold.
+
+
+output format for model responses. Our evalua-                    answer, a step-by-step solution process, and de-
+tion criteria are tailored to the complexity of each              tailed explanations. By providing these examples,
+problem. For single-step problems categorized as                  we aim to test not only the models’ baseline perfor-
+Level 0, models are only required to output the                   mance but also their ability to learn from demon-
+final answer, and evaluation is based solely on the               strations and apply newly acquired rules to similar
+correctness of this answer. However, for problems                 problems.
+involving multiple steps or more complex reason-
+                                                                  3.1.4 Building Bilingual Benchmark
+ing, which include Levels 1, 2, 3, and certain Level
+0 problems, we evaluate both the answer and the                   We developed a comprehensive bilingual bench-
+process.                                                          mark containing both zh (Chinese) and en (English)
+   In both cases, the output JSON structure includes              versions, with questions in both languages corre-
+’answer’, which is a list of strings representing the             sponding directly to each other. This approach en-
+final solution(s), and for second cases the output                sures fairness and broad applicability, allowing our
+also includes ’process’, a list of strings detailing              benchmark to more accurately reflect the capabili-
+each step of the problem-solving process. The de-                 ties of language models across different linguistic
+tails of JSON constraints can be found in Appendix                backgrounds. The benchmark comprises 304 total
+A.                                                                items for each language version equally distributed
+                                                                  across four difficulty levels (0-3). Each language
+3.1.3 Difficulty Levels and Exemplars                             version containing exactly 76 items per difficulty
+To comprehensively assess models’ reasoning ca-                   levels, ensuring balanced representation across all
+pabilities, we have structured our benchmark with                 complexity categories.
+four distinct difficulty levels (0, 1, 2, and 3) for
+each task. The difficulty gradient is determined                  3.2     Evaluation Protocol
+by two key factors: the complexity of the rules in-               Each model is prompted with a set of rules specific
+volved and the number of reasoning steps required                 to the given problem, along with a corresponding
+to arrive at the solution. Each successive level sys-             question and a JSON format constraint for the out-
+tematically introduces additional rules and reason-               put, encompassing both the answer and the process,
+ing steps. In general, our problems are difficult for             as illustrated in Figure 2. For few-shot trials, ex-
+models, and some are also challenging for humans.                 ample(s) are inserted between the rules and the
+   Furthermore, to evaluate models’ capacity for                  question to assess the model’s in-context learning
+rule acquisition and application, we have developed               capabilities. The model responses are then col-
+two distinct exemplars for each question. These                   lected and subjected to automated evaluation. As
+exemplars consist of a given question, the correct                previously mentioned, the evaluation protocol is de-
+                                                               1478
+signed to assess not only the correctness of the an-      4     Experiments
+swer but also the correctness of the process that led
+                                                          4.1    Experimental Setup
+to the answer. Scoring for each problem’s answer
+is determined by comparing the model’s response           We evaluate 14 popular LLMs. Closed-source
+to the reference answer. Similarly, scoring for each      models included versions from Claude (Anthropic,
+problem’s process, as defined by the JSON format          2023) and GPT (OpenAI, 2023) series. Open-
+constraint, is achieved by assessing the degree of        source models encompassed LLaMA 3 (Touvron
+alignment between the model’s process and the             et al., 2023), Qwen (Bai et al., 2023), GLM (GLM
+reference process. Specifically, the L OGIC G AME         et al., 2024), Mistral (Jiang et al., 2023), and In-
+defines three metrics related to each problem for         ternLM (Team, 2023) variants. In the inference
+scoring:                                                  stage, we set temperature to 0, ensuring determin-
+                                                          istic outputs. The maximum token number is set
+                                                          to 2048. Other parameters are set as their default
+   • Answer Accuracy(A-Acc): This metric eval-            values.
+     uates the correctness of the answers for all
+     given questions. It provides an exact match          4.2    Main Results and Analysis
+     for each answer to indicate whether it is cor-       Table 2 presents the performance of 14 LLMs on
+     rect. An answer receives a score of 1 if it          the English version of L OGIC G AME, measured by
+     completely matches the reference answer; oth-        AP-Acc. The o1-preview model leads with 53.29%
+     erwise, it scores 0.                                 overall accuracy for, closely followed by o1-mini.
+                                                          These results underscore the persistent challenge of
+                                                          reasoning for LLMs, as even top performers barely
+   • Process Accuracy(P-Acc): This metric as-             exceed 50% accuracy. The substantial performance
+     sesses the correctness of the process, measur-       gap, ranging from over 50% to below 5%, not only
+     ing the percentage match based on character-         highlights the varying capabilities of current LLMs
+     level similarity between the provided process        in complex reasoning tasks, but also emphasizes
+     and the expected process. We employ a left-to-       that despite recent advancements, logical reasoning
+     right matching approach, given the sequential        remains a significant hurdle for most language mod-
+     nature of the reasoning chain that progresses        els. The performance on the Chinese version of the
+     uni-directionally from premise to conclusion.        dataset, as shown in Appendix C, demonstrates a
+     This ensures that each step in the process is        relatively similar trend.
+     evaluated in its correct order. In rare cases           The performance drop from Level 0 to Level 3
+     where no process is provided in level 0 ques-        is not uniform across models. Some models (e.g.
+     tions (single-step reasoning), process accu-         o1-mini) show a more gradual decline, while others
+     racy is equated to answer accuracy. This ap-         drop off sharply after Level 1. This may suggest
+     proach ensures that all problems have process        that some models have better consistency across
+     scores, facilitating fair and consistent calcula-    task complexities.
+     tion across all problems.                               Interestingly, the performance of models in Ex-
+                                                          ecution and Planning tasks varies. Some top-
+                                                          performing models, such as o1-preview, demon-
+   • Answer Process Accuracy(AP-Acc): This                strates superior performance in Execution com-
+     composite metric evaluates the overall accu-         pared to Planning. Conversely, llama-3-70b-chat
+     racy of both the answer and the process. It          excels in Planning over Execution. Even within
+     involves an aggregate score derived by com-          model families, the relative performance differ-
+     bining Answer Accuracy and Process Ac-               ences are evident. In the GPT family, gpt-4-turbo-
+     curacy using a logical AND operation. The            0409 outperforms gpt-4o in Planning tasks, while
+     AP-Acc receives a score of 1 only when both          gpt-4o shows better performance in Execution
+     the answer and the process are exactly correct;      tasks.
+     otherwise, it scores 0. This reflects that a ques-      During the evaluation, it was observed that some
+     tion is considered correctly solved only when        models occasionally failed to adhere to the require-
+     both the reasoning and the resulting answer          ment of producing JSON format output. Detailed
+     are accurate.                                        results and analysis are provided in Appendix B.
+                                                      1479
+Figure 3: Few-shot differences on execution and planning category of L OGIC G AME’s en version. "shot_diff_1_0"
+represents the difference in the P-Acc score between the 1-shot and 0-shot settings, calculated as the result of
+1-shot minus the result of 0-shot, "shot_diff_2_0" representing the P-Acc score between the 2-shot and 0-shot
+settings similarly. Positive values represent an improvement in the P-Acc metric when examples(1 or 2) are added
+to the context, while negative values indicate a decrease. The amplitude of these values signifies the magnitude of
+improvement or decline.
+
+
+
+
+Figure 4: Few-shot differences on difficulty levels of L OGIC G AME’s en version with shot difference settings similar
+with Figure 3. Positive values denote an improvement in the models’ average performance at a certain difficulty
+levelwhile negative values indicate a decrease.
+
+
+Despite this, the overall error rates are low across         cally, stronger models (as indicated in Table 4 and
+most models, resulting in minimal differences in             Table 2) like gpt-4o, llama3-70b-instruct shows a
+rankings among those with similar performance.               greater increase in the AP-Acc score when transi-
+                                                             tioning from 0-shot to 1-shot and 2-shot settings
+4.3 Few-shot Results                                         than weaker ones, indicating enhanced execution
+We conducted experiments to analyze the change               accuracy with more contextual information. How-
+of model’s performance on 0-shot, 1-shot and 2-              ever, the effects of 1-shot and 2-shot settings vary
+shot settings. And models of gpt-4o, qwen2-72b-              across models. Performance variations by diffi-
+instruct and qwen2-7b-instruct, llama-3-70b-chat             culty levels, as shown in Figure 4, indicate that
+and llama-3-8b-chat, glm-4-9b, mistral-7b-instruct           models benefit most from 1-shot and 2-shot con-
+and internlm-2.5-7b-chat are chosen for this trial.          texts at Level 0. And in general, the influence of
+The analysis demonstrated in Figure 3 and Figure 4           shot contexts diminishes as the difficulty level
+reveals mixed results of L OGIC G AME’s en version           increases. This consistency suggests that simpler
+in the "Planning" and "Execution" categories, dif-           tasks (Level 0) allow models to leverage additional
+ficulty levels across the various shot settings. Ap-         context more effectively, enhancing their execution
+pendix E shows the results of L OGIC G AME’s zh              capabilities across the board.
+version.                                                       Conversely, the "Planning" category presents
+   In the "Execution" category, models demonstrate           more heterogeneous results. Models often show
+notable improvements in accuracy with increased              declines in performance when moving from 0-
+shot contexts demonstrated in Figure 3. Specifi-             shot to 1-shot or 2-shot settings demonstrated in
+                                                        1480
+                                                  Case Study of Reversi Game
+    Rules:
+    1. Grid: n × n grid (where n is an even number)
+    2. Gameplay: Two players take turns(Black:0, White:1); Place one piece on an empty cell (*); If a line (horizontal/vertical/diagonal) encloses opponent’s
+    pieces, flip them(0 →1 or 1→0)
+    3. Symbols: Black(0), White(1), Empty(*)
+    4. Coordinates: Coordinates start from (1,1) for the upper-left corner of the board, coordinate (a, b) corresponds to the piece on the a-th row and b-th column.
+
+    Question:                                                                                                                                             * * * *
+    1. n = 4; You are Black(0)                                                                                                                         * 1 0 *
+    2. Initial Board: Demonstration is shown on the right                                                                                              * 0 1 *
+    3. Current Move: You placed 0 at (3,4) in first move; Opponent placed 1 at (4,2) at second move. Determine the board state after the current move. * * * *
+
+    Reference:                                            * * * *                                               * * * *                 * * * *
+                                     Answer               * 1 0 *                          Process              * 1 0 *                 * 1 0 *
+                                                          * 1 0 0                                               * 0 0 0                 * 1 0 0
+                                                          * 1 * *                                               * * * *                 * 1 * *
+
+    Model Output:
+                           Answer                       Process                                  Answer                       Process
+                           * * * *            * * * *               * * * *                     * * * *            * * * *                * * * *
+                           * 1 1 *            * 1 0 *               * 1 1 *                     * 1 0 *            * 1 0 *                * 1 0 *
+      claude-3.5-sonnet    * 0 0 0            * 0 1 0               * 0 0 0                     * 0 1 0            * 0 1 0                * 0 1 0
+                           * 1 * *            * * * *               * 1 * *                     * 1 * *            * * * *                * 1 * *
+
+                           0 0 0 0            * * * *               * * 0 *                                    qwen2-72b-instruct
+                           1 0 0 1            1 1 1 *               1 1 0 *
+      llama-3-8b-chat      1 1 1 1            * 0 0 *               * 1 0 *
+                           0 1 1 0            * * * *               * * * *
+
+
+
+
+Figure 5: An example of a Reversi game with model outputs, including the answer and process, is shown. The
+board states for initial, reference, and model outputs are visualized with errors highlighted in red. JSON constraints
+are omitted due to space, referenced in Figure 6.
+
+
+Figure 3. These results suggest that while addi-                                            • Mismanagement of Details: For instance,
+tional context can enhance performance for some                                               claude-3.5-sonnet misplaced markers or incor-
+models, it can introduce noise for others, poten-                                             rectly transformed pieces, showing that while
+tially obfuscating key elements necessary for plan-                                           the general rules were understood, the model
+ning tasks. Furthermore, Figure 4 illustrates that                                            failed to apply specific game rules correctly.
+the negative impact of both 1-shot and 2-shot
+contexts are most pronounced at Level 1. This                                               • Inadequate Execution/Planning Under-
+phenomenon might be because Level 2 and 3 tasks                                               standing: Models like qwen2-72b-instruct
+are inherently more challenging, making the per-                                              produced incorrect board states following
+formance variability less noticeable, whereas Level                                           what should have been straightforward cap-
+0 tasks are simpler, allowing models to better com-                                           tures, revealing a fundamental misunderstand-
+prehend the shots, thus resulting in minimal impact.                                          ing of the game’s piece-flipping mechanisms
+Level 1, however, is most susceptible to disturbance                                          as well as the initial conditions outlined in the
+due to its moderate difficulty.                                                               problem.
+
+                                                                                            • Excessive Alterations: The llama-3-8b-chat
+5      Discussion                                                                             model drastically altered the board state in an
+Case study on Revesi game. From Appendix F,                                                   unrealistic manner, adding rows and altering
+it is evident that all models perform poorly in the                                           more positions than the rules allow, suggest-
+Reversi game. Consequently, we conducted a case                                               ing a misinterpretation of the core principles
+study on this particular game scenario. The re-                                               of the game, particularly with regards to ma-
+sponses from various models tasked with determin-                                             trix operations and the understanding and exe-
+ing the outcome of a Reversi game are analyzed as                                             cution of piece-flipping mechanisms.
+shown in Figure 5. Despite all models except llama-
+                                                                                       6      Conclusion
+3-8b-chat adhering to the instruction format and
+correctly interpreting the initial setup, all models                                   In this paper, we introduce L OGIC G AME, a novel
+failed to provide the correct answer, demonstrating                                    benchmark designed to evaluate the rule-based rea-
+various types of inaccuracies. The key reasons for                                     soning capabilities of LLMs. L OGIC G AME encom-
+failure include:                                                                       passes multiple difficulty levels, focusing on as-
+                                                                                1481
+sessing models’ understanding of rules, execution       Tom Brown, Benjamin Mann, Nick Ryder, Melanie
+based on these rules, and planning abilities. More-       Subbiah, Jared D Kaplan, Prafulla Dhariwal, Arvind
+                                                          Neelakantan, Pranav Shyam, Girish Sastry, Amanda
+over, we have developed methods to evaluate both
+                                                          Askell, et al. 2020. Language models are few-shot
+outcomes and reasoning processes, ensuring that           learners. Advances in neural information processing
+models follow the given rules faithfully rather than      systems, 33:1877–1901.
+merely guessing answers. Extensive experiments
+                                                        Jiale Cheng, Xiao Liu, Kehan Zheng, Pei Ke, Hongning
+indicate that current large models still exhibit sig-      Wang, Yuxiao Dong, Jie Tang, and Minlie Huang.
+nificant deficiencies in rule-based reasoning tasks.       2023. Black-box prompt optimization: Aligning
+More effort needs to be devoted to further enhanc-         large language models without model training. An-
+ing models’ abilities to handle complex reasoning          nual Meeting of the Association for Computational
+                                                           Linguistics.
+scenarios.
+                                                        Jiale Cheng, Yida Lu, Xiaotao Gu, Pei Ke, Xiao Liu,
+Limitations                                                Yuxiao Dong, Hongning Wang, Jie Tang, and Minlie
+                                                           Huang. 2024. Autodetect: Towards a unified frame-
+Our evaluation is partially influenced by the mod-         work for automated weakness detection in large lan-
+els’ ability to follow the provided instructions.          guage models. Conference on Empirical Methods in
+While most models, as shown in Appendix D, per-            Natural Language Processing.
+formed effectively, a few models, like Llama-3-
+                                                        Aakanksha Chowdhery, Sharan Narang, Jacob Devlin,
+8b-chat and Mistral-7b-instruct, demonstrated less        Maarten Bosma, Gaurav Mishra, Adam Roberts, Paul
+consistent instruction-following behavior. While          Barham, Hyung Won Chung, Charles Sutton, Sebas-
+these discrepancies did not substantially affect the      tian Gehrmann, et al. 2023. Palm: Scaling language
+overall accuracy metrics, they introduce some vari-       modeling with pathways. Journal of Machine Learn-
+                                                          ing Research, 24(240):1–113.
+ability that could influence the evaluation accuracy.
+Future work could explore the development of auto-      Peter Clark, Oyvind Tafjord, and Kyle Richardson. 2020.
+mated evaluation methods that reduce dependence           Transformers as soft reasoners over language. Inter-
+on instruction-following capabilities, ensuring a         national Joint Conference on Artificial Intelligence.
+more precise assessment across different models.        Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian,
+Additionally, our study evaluated a total of 14 rep-      Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias
+resentative models; however, due to resource con-         Plappert, Jerry Tworek, Jacob Hilton, Reiichiro
+straints, some popular models such as Llama-3.1-          Nakano, Christopher Hesse, and John Schulman.
+                                                          2021. Training verifiers to solve math word prob-
+405B could not be included.                               lems. arXiv preprint arXiv: 2110.14168.
+Ethics Considerations                                   Evelina Fedorenko, Steven T Piantadosi, and Ed-
+                                                          ward AF Gibson. 2024. Language is primarily a
+Our benchmark, L OGIC G AME, is designed exclu-           tool for communication rather than thought. Nature,
+sively for research purposes. The AI assistants           630(8017):575–586.
+employed in this study were used solely for lan-
+                                                        Mor Geva, Daniel Khashabi, Elad Segal, Tushar Khot,
+guage polishing of the paper. When collecting data,      D. Roth, and Jonathan Berant. 2021. Did aristotle
+annotators were informed of the purpose of the data      use a laptop? a question answering benchmark with
+collection and paid according to the regional stan-      implicit reasoning strategies. Transactions of the
+dards in place. Since our data primarily focuses on      Association for Computational Linguistics.
+reasoning tasks based on rules, there is no security    Team GLM, :, Aohan Zeng, Bin Xu, Bowen Wang,
+risks.                                                    Chenhui Zhang, Da Yin, Diego Rojas, Guanyu Feng,
+                                                          Hanlin Zhao, Hanyu Lai, Hao Yu, Hongning Wang,
+                                                          Jiadai Sun, Jiajie Zhang, Jiale Cheng, Jiayi Gui, Jie
+References                                                Tang, Jing Zhang, Juanzi Li, Lei Zhao, Lindong Wu,
+                                                          Lucen Zhong, Mingdao Liu, Minlie Huang, Peng
+Anthropic. 2023. Introducing claude.                      Zhang, Qinkai Zheng, Rui Lu, Shuaiqi Duan, Shu-
+Jinze Bai, Shuai Bai, Yunfei Chu, Zeyu Cui, Kai Dang,     dan Zhang, Shulin Cao, Shuxun Yang, Weng Lam
+   Xiaodong Deng, Yang Fan, Wenbin Ge, Yu Han, Fei        Tam, Wenyi Zhao, Xiao Liu, Xiao Xia, Xiaohan
+   Huang, et al. 2023. Qwen technical report. arXiv       Zhang, Xiaotao Gu, Xin Lv, Xinghan Liu, Xinyi Liu,
+   preprint arXiv:2309.16609.                             Xinyue Yang, Xixuan Song, Xunkai Zhang, Yifan
+                                                          An, Yifan Xu, Yilin Niu, Yuantao Yang, Yueyan Li,
+Samuel R. Bowman. 2013. Can recursive neural ten-         Yushi Bai, Yuxiao Dong, Zehan Qi, Zhaoyu Wang,
+  sor networks learn logical reasoning? International     Zhen Yang, Zhengxiao Du, Zhenyu Hou, and Zihan
+  Conference on Learning Representations.                 Wang. 2024. Chatglm: A family of large language
+                                                    1482
+  models from glm-130b to glm-4 all tools. Preprint,      Swaroop Mishra, Arindam Mitra, Neeraj Varshney,
+  arXiv:2406.12793.                                         Bhavdeep Singh Sachdeva, Peter Clark, Chitta Baral,
+                                                            and A. Kalyan. 2022b. Numglue: A suite of funda-
+Simeng Han, Hailey Schoelkopf, Yilun Zhao, Zhent-           mental yet challenging mathematical reasoning tasks.
+  ing Qi, Martin Riddell, Luke Benson, Lucy Sun,            Annual Meeting of the Association for Computational
+  E. Zubova, Yujie Qiao, Matthew Burtell, David Peng,       Linguistics.
+  Jonathan Fan, Yixin Liu, Brian Wong, Malcolm
+  Sailor, Ansong Ni, Linyong Nan, Jungo Kasai, Tao        Subhabrata Mukherjee, Arindam Mitra, Ganesh Jawa-
+  Yu, Rui Zhang, Shafiq R. Joty, Alexander R. Fab-          har, Sahaj Agarwal, Hamid Palangi, and Ahmed
+  bri, Wojciech Kryscinski, Xi Victoria Lin, Caiming        Awadallah. 2023. Orca: Progressive learning from
+  Xiong, and Dragomir R. Radev. 2022. Folio: Natural        complex explanation traces of gpt-4. arXiv preprint
+  language reasoning with first-order logic. Confer-        arXiv:2306.02707.
+  ence on Empirical Methods in Natural Language
+  Processing.                                             Yasumasa Onoe, Michael J.Q. Zhang, Eunsol Choi, and
+                                                            Greg Durrett. 2021. Creak: A dataset for common-
+Yinghui He, Yufan Wu, Yilin Jia, Rada Mihalcea, Yu-         sense reasoning over entity knowledge. NeurIPS
+  long Chen, and Naihao Deng. 2023. Hi-tom: A               Datasets and Benchmarks.
+  benchmark for evaluating higher-order theory of
+  mind reasoning in large language models. Confer-        OpenAI. 2022. Introducing chatgpt.
+  ence on Empirical Methods in Natural Language
+  Processing.                                             R OpenAI. 2023. Gpt-4 technical report. arXiv, pages
+                                                            2303–08774.
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou,
+  Mantas Mazeika, Dawn Song, and Jacob Steinhardt.        Long Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida,
+  2021. Measuring massive multitask language under-         Carroll Wainwright, Pamela Mishkin, Chong Zhang,
+  standing. In International Conference on Learning         Sandhini Agarwal, Katarina Slama, Alex Ray, et al.
+  Representations.                                          2022. Training language models to follow instruc-
+                                                            tions with human feedback. Advances in Neural
+Zhen Huang, Zengzhi Wang, Shijie Xia, Xuefeng Li,           Information Processing Systems, 35:27730–27744.
+  Haoyang Zou, Ruijie Xu, Run-Ze Fan, Lyumanshan
+  Ye, Ethan Chern, Yixin Ye, et al. 2024. Olympi-         Abulhair Saparov and He He. 2022. Language models
+  carena: Benchmarking multi-discipline cognitive           are greedy reasoners: A systematic formal analysis
+  reasoning for superintelligent ai. arXiv preprint         of chain-of-thought. International Conference on
+  arXiv:2406.12753.                                         Learning Representations.
+
+Albert Q Jiang, Alexandre Sablayrolles, Arthur Men-       Koustuv Sinha, Shagun Sodhani, Jin Dong, Joelle
+  sch, Chris Bamford, Devendra Singh Chaplot, Diego         Pineau, and William L. Hamilton. 2019. Clutrr: A
+  de las Casas, Florian Bressand, Gianna Lengyel, Guil-     diagnostic benchmark for inductive reasoning from
+  laume Lample, Lucile Saulnier, et al. 2023. Mistral       text. Conference on Empirical Methods in Natural
+  7b. arXiv preprint arXiv:2310.06825.                      Language Processing.
+
+Guillaume Lample and François Charton. 2019. Deep         T. Sumers, Shunyu Yao, Karthik Narasimhan, and
+  learning for symbolic mathematics. International           Thomas L. Griffiths. 2023. Cognitive architectures
+  Conference on Learning Representations.                    for language agents. Trans. Mach. Learn. Res.
+
+Wenda Li, Lei Yu, Yuhuai Wu, and Lawrence Charles         Mirac Suzgun, Nathan Scales, Nathanael Scharli, Se-
+ Paulson. 2021. Isarstep: a benchmark for high-level        bastian Gehrmann, Yi Tay, Hyung Won Chung,
+ mathematical reasoning. International Conference           Aakanksha Chowdhery, Quoc V. Le, Ed H. Chi,
+ on Learning Representations.                               Denny Zhou, and Jason Wei. 2022. Challenging
+                                                            big-bench tasks and whether chain-of-thought can
+Xiao Liu, Hao Yu, Hanchen Zhang, Yifan Xu, Xu-              solve them. Annual Meeting of the Association for
+  anyu Lei, Hanyu Lai, Yu Gu, Yuxian Gu, Hangliang          Computational Linguistics.
+  Ding, Kai Men, Kejuan Yang, Shudan Zhang, Xiang
+  Deng, Aohan Zeng, Zhengxiao Du, Chenhui Zhang,          InternLM Team. 2023.       Internlm: A multilin-
+  Shengqi Shen, Tianjun Zhang, Sheng Shen, Yu Su,            gual language model with progressively enhanced
+  Huan Sun, Minlie Huang, Yuxiao Dong, and Jie Tang.         capabilities.  https://github.com/InternLM/
+  2023. Agentbench: Evaluating llms as agents. Inter-        InternLM-techreport.
+  national Conference on Learning Representations.
+                                                          Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier
+Swaroop Mishra, Matthew Finlayson, Pan Lu, Leonard          Martinet, Marie-Anne Lachaux, Timothée Lacroix,
+  Tang, S. Welleck, Chitta Baral, Tanmay Rajpurohit,        Baptiste Rozière, Naman Goyal, Eric Hambro, Faisal
+  Oyvind Tafjord, Ashish Sabharwal, Peter Clark, and        Azhar, Aurelien Rodriguez, Armand Joulin, Edouard
+  A. Kalyan. 2022a. Lila: A unified benchmark for           Grave, and Guillaume Lample. 2023. Llama: Open
+  mathematical reasoning. Conference on Empirical           and efficient foundation language models. Preprint,
+  Methods in Natural Language Processing.                   arXiv:2302.13971.
+                                                      1483
+Karthik Valmeekam, Matthew Marquez, Alberto Olmo,             • String Insertion: Tasks involving operation
+  Sarath Sreedharan, and Subbarao Kambhampati.                  T on strings, where specific patterns trigger
+  2024a. Planbench: An extensible benchmark for
+                                                                character insertions following defined rules.
+  evaluating large language models on planning and
+  reasoning about change. Advances in Neural Infor-
+  mation Processing Systems, 36.                              • String Synthesis: Problems involving creat-
+                                                                ing blocks or combinations from given sets of
+Karthik Valmeekam, Kaya Stechly, and Subbarao Kamb-             characters (like [A], [B], [C]) under specific
+  hampati. 2024b. Llms still can’t plan; can lrms? a            rules.
+  preliminary evaluation of openai’s o1 on planbench.
+  arXiv preprint arXiv:2409.13373.
+                                                              • String Deletion and Modification: Tasks in-
+Jason Wei, Yi Tay, Rishi Bommasani, Colin Raffel,               volving transforming strings through charac-
+   Barret Zoph, Sebastian Borgeaud, Dani Yogatama,              ter deletion or modification based on pattern
+   Maarten Bosma, Denny Zhou, Donald Metzler,                   recognition.
+   E. Chi, Tatsunori Hashimoto, O. Vinyals, P. Liang,
+   J. Dean, and W. Fedus. 2022a. Emergent abilities of
+   large language models. Trans. Mach. Learn. Res.            • String Rearrangement: Problems involving
+                                                                reversing or rearranging numbers, including
+Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten                special formats like decimals, fractions, and
+   Bosma, Fei Xia, Ed Chi, Quoc V Le, Denny Zhou,               complex numbers.
+   et al. 2022b. Chain-of-thought prompting elicits rea-
+   soning in large language models. Advances in neural
+   information processing systems, 35:24824–24837.            • String Processing: Complex string manipula-
+                                                                tion involving multiple sequential instructions,
+Weihao Yu, Zihang Jiang, Yanfei Dong, and Jiashi Feng.          often with numbered operations and specific
+  2020. Reclor: A reading comprehension dataset re-             rule sets.
+  quiring logical reasoning. International Conference
+  on Learning Representations.
+                                                              • Statistical Counting: Tasks involving pattern
+Aohan Zeng, Xiao Liu, Zhengxiao Du, Zihan Wang,                 recognition and counting in strings of repeated
+  Hanyu Lai, Ming Ding, Zhuoyi Yang, Yifan Xu,                  characters, often calculating final scores.
+  Wendi Zheng, Xiao Xia, W. Tam, Zixuan Ma, Yufei
+  Xue, Jidong Zhai, Wenguang Chen, P. Zhang, Yuxiao           • New Operator Calculation: Mathematical
+  Dong, and Jie Tang. 2022. Glm-130b: An open bilin-
+  gual pre-trained model. International Conference on           calculations involving custom operators with
+  Learning Representations.                                     specific computational rules.
+
+A    JSON prompt                                              • Element Operation: Matrix operations based
+                                                                on comparing and manipulating adjacent ele-
+The evaluation JSON constrain prompt template                   ments, often involving pattern-based rules for
+we used to evaluate the performance of different                element modification.
+models is shown in Figure 6.
+                                                              • Pattern Recognition: Tasks involving finding
+B    Data overview of different categories                      squares of specific sizes in character matrices,
+                                                                typically searching for unique patterns with
+Table 3 provides a detailed classification of cate-
+                                                                minimum side length requirements.
+gories along with the corresponding sample sizes
+as shown below. It should be noted that the quan-             • Matrix Transformation: Tasks involving ma-
+tities presented in Table 3 pertain to only one lan-            trix operations on letter-based grids, focusing
+guage version; hence, the actual total quantity is              on pattern recognition and transformation.
+doubled, reflecting the corresponding one-to-one
+relationship between the en and zh versions. We               • Path Movement: Problems tracking position
+have enumerated the descriptions of all categories              changes based on directional instructions (like
+as follows:                                                     i,j,k,l) in a grid system.
+
+    • Character Search: Tasks involving decrypt-              • Single-choice Self-reasoning: Multi-question
+      ing or restoring original strings from en-                problems where answers depend on other
+      crypted versions, typically with simple trans-            questions’ answers, requiring logical deduc-
+      formations.                                               tion.
+                                                       1484
+JSON Prompt Template
+Please generate a JSON object that follows standard JSON formatting and indentation, containing a
+field named ’answer’. The ’answer’ field should be a list of strings, where each string represents ...
+The ’process’ field should be a list of strings, where each string ...
+Example: String Synthesis
+Input: Now there are four different types of blocks: [A], [B], [C], and A, which satisfy the following
+rules:
+
+    1. One [A], one [B], and one [C] can be synthesized into one {A}
+
+    2. One [A] and one [B] can be synthesized into one [C]
+
+Rule 1, Rule 2, Rule 1, Rule 2... continue cycling through these rules to synthesize until no further
+synthesis is possible using either rule.
+Question: If we currently have four [A], four [B], and three [C], what will be the result after synthesis?
+Json Constraints: Please generate a JSON object that follows standard JSON formatting and
+indentation, containing a field named ’answer’. The ’answer’ field should be a list of strings, where
+each element represents the number of different types of blocks, in the order of [A], [B], [C], A.
+For example, if there is 1 block of type [A], 0 blocks of type [B], 3 blocks of type [C], it should be
+represented as ["1", "0", "3", "0"]. The ’process’ field should be a list of strings, where each string
+records the instructions for each step from the initial state to the final state. First output the blocks
+that need to be synthesized, followed by the "->" symbol, then output the synthesized block, without
+adding any extra explanations. For example: ["[A] [B] [C] -> {A}", "[A] [B] -> [C]"].
+Output:
+{
+    "answer": ["0", "3", "6", "1"],
+    "process": [
+          "[A] [B] [C] -> {A}",
+          "[A] [B] -> [C]",
+          "[A] [B] [C] -> {A}",
+          "[A] [B] -> [C]"
+      ]
+}
+
+
+                                 Figure 6: JSON prompt and an example.
+
+
+• Constrained Linear Arrangement: Prob-                   • Eight Queens Puzzle: Problems based on the
+  lems arranging books, students, or class sched-           classic Eight Queens puzzle, involving plac-
+  ules under multiple specific placement con-               ing queens on a chess board (marked with 0,
+  straints.                                                 1, or X) without threatening each other.
+
+• Mutual Generation and Restriction: Game-                • Logic Puzzle: Matrix-based puzzles requiring
+  like scenarios involving win/lose/draw out-               number selection following specific logical
+  comes with implicit relationship rules.                   rules.
+• Logical Equations: Problems assigning num-
+  bers to letters under mathematical constraints          • Minesweeper: Grid-based problems using nu-
+  and relationships.                                        merical hints to locate mines, similar to classic
+                                                            Minesweeper.
+• Combinatorial Calculation: Problems in-
+  volving numerical inputs requiring analysis             • Standard Sudoku: Classic Sudoku puzzles
+  of possible combinations.                                 requiring number placement in grids while
+                                                  1485
+Figure 7: Few-shot differences on execution and planning category of L OGIC G AME’s zh version. "shot_diff_1_0"
+represents the difference in the P-Acc score between the 1-shot and 0-shot settings, calculated as the result of 1-shot
+minus the result of 0-shot, "shot_diff_2_0" representing the P-Acc score between the 2-shot and 0-shot settings
+similarly. Positive values represent an improvement in the P-Acc metric when examples(1 or 2) are added to the
+context, while negative values indicate a decrease in the P-Acc metric under the same conditions. The amplitude of
+these values signifies the magnitude of improvement or decline.
+
+
+
+
+Figure 8: Few-shot differences on difficulty levels of L OGIC G AME’s zh version with shot difference settings similar
+with Figure 7. Positive values denote an improvement in the models’ average performance at a certain difficulty
+level in the P-Acc metric when examples(1 or 2) are added to the context, whereas negative values indicate a decline
+in performance. The amplitude reflects the degree of improvement or deterioration.
+
+
+     following standard Sudoku rules, without ad-            leading performance on the English dataset with
+     ditional arithmetic constraints.                        53.29% accuracy.
+                                                                The trend observed in the Chinese version is
+    • Cryptanalysis: Problems involving deduc-
+                                                             consistent with the English version, where the per-
+      ing combinations or values through multiple
+                                                             formance of models diminishes significantly as the
+      guesses and feedback.
+                                                             task complexity increases from Level 0 to Level 3.
+                                                             For instance, o1-preview scores 82.22% at Level 0
+C    Main results of zh version                              but drops to 42.22% at Level 3 in terms of execu-
+                                                             tion. Similarly, on the planning aspect, it plunges
+Table 4 presents the performance of 14 LLMs on               from 64.52% at Level 0 to 32.26% at Level 3. This
+Chinese version of L OGIC G AME, showcasing both             pattern highlights the ongoing challenge LLMs
+their execution and planning capabilities across dif-        face in sustaining high performance across progres-
+ferent levels of complexity. When comparing the              sively difficult tasks. Overall, while models like
+results of the Chinese version to the English ver-           o1-preview and o1-mini show competitive perfor-
+sion (as shown in Table 5), the o1-preview model             mance, most LLMs exhibit a steep decline in accu-
+consistently performs the best, achieving an overall         racy as the task complexity intensifies. The perfor-
+accuracy of 54.93%, which aligns closely with its            mance disparity between various models remains
+                                                        1486
+Figure 9: Average AP-Acc scores for five categories with the poorest performance: Reversi and Synthesis and
+Decomposition from the ’Execution’ category, and Minesweeper, Constrained Linear Arrangement, and Logic
+Puzzle from the ’Planning’ category.
+
+
+substantial, ranging from above 50% to below 5%,            ing non-IFError and non-JSError. The for-
+thereby underscoring the differing levels of reason-        mula is provided in Equation 1.
+ing abilities among current LLMs. Despite certain
+models demonstrating notable capabilities, logical
+reasoning continues to be a formidable challenge                                  SAP−Acc
+across both English and Chinese versions.                     SNIJ−Acc =                                (1)
+                                                                           1 − SIFError − SJSError
+
+D    Additional evaluation metrics and                    The metrics presented in Table 5 and Table 6 pro-
+     error analysis                                    vide a comprehensive assessment of the model’s er-
+                                                       ror frequency in en and zh version respectively. The
+During the evaluation process, it is observed that     NIJ-Acc metric evaluates the model’s overall accu-
+some models occasionally fail to adhere to instruc-    racy. In this study, the llama-3-8b-chat and llama-3-
+tions regarding the constraint of JSON format out-     70b-chat model shows consistent poor instruction-
+put. In this context, we have defined two error        following capabilities in both versions, while the
+metrics and one correctness metric for thorough        mistral-7b-instruct model performs poorly in the
+analysis:                                              metric of json format. Conversely, stronger models
+                                                       tend to perform more stably as observed in these
+    • JSON Error (JSError): This metric tracks         metrics. Overall error probabilities (IFError, JSEr-
+      instances where there is an error in parsing     ror) are low across most models, resulting in mini-
+      the JSON format, usually due to incomplete       mal variations in NIJ-Acc scores compared to the
+      or improperly formatted JSON outputs.            average scores in Table 2 and Table 4, with only mi-
+                                                       nor rank adjustments among similarly performing
+    • Instruction Following Error (IFError):
+                                                       models.
+      This metric measures the number of instances
+      in which a JSON format could not be success-     E Few shot results of zh version
+      fully extracted.
+                                                       Figure 7 and Figure 8 shows few-shot results of
+    • Answer Process Accuracy based on non-            L OGIC G AME’s zh version. For the "Execution" cat-
+      IFError and non-JSError (NIJ-Acc): This          egory, the observed trend aligns with the en version,
+      is the correctness metric, which evaluates the   where models exhibit significant improvements in
+      Answer Process Accuracy (AP-Acc) concern-        accuracy as the number of shot contexts increases.
+                                                   1487
+However, the impact of 1-shot and 2-shot settings
+varies among different models. At Level 0 demon-
+strated in Figure 8, models generally show the most
+substantial benefit from 1-shot and 2-shot contexts.
+   For "Planning" category, seen in Figure7, the
+results are more varied but still consistent with the
+en version. Notably, Figure 8 indicates that the neg-
+ative impact of 1-shot contexts is most pronounced
+at Level 0. As the difficulty level rises, the influ-
+ence of 1-shot contexts diminishes, resulting in
+smaller performance variations. Conversely, 2-shot
+contexts show more instability, and no clear pattern
+emerges from their impact.
+
+F   Problems all models fail
+Figure 9 categorizes the five areas where all mod-
+els exhibit the poorest performance, presenting the
+average AP-ACC scores for each category in a heat
+map. The horizontal axis corresponds to the model
+capabilities as outlined in Table 2 and Table 4. This
+figure highlights that models generally struggle
+most in two sub-categories within the execution
+scenario, particularly with ’Reversi’, where many
+models score close to zero except for o1-mini and
+o1-preview models. Conversely, in planning sce-
+narios such as ’Constrained Linear Arrangement’,
+there is a slight variation in performance across
+different models.
+
+
+
+
+                                                    1488
+  Categories       Basic Tasks                                Application                         #Samples
+                   Character search                                                               12
+                   String insertion                                                               8
+                   String synthesis                           Synthesis and decomposition         24
+                   String deletion and modification                                               8
+                   String rearrangement                                                           8
+                   String splitting                                                               8
+  Execution        String processing                          Mahjong-type                        16
+                   Statistical counting    λ
+                                                                                                  8
+                   New operator calculation     λ
+                                                                                                  12
+                   Element operations                         Lights out                          20
+                   Pattern recognition                        Reversi                             16
+                   Matrix transformation                      2048λ                               24
+                   Path movement                              Poolingλ                            16
+                   Single-choice self-reasoning                                                   8
+                   Constrained Linear Arrangement                                                 16
+                   Mutual generation and restriction                                              16
+                   Logical equations   λ
+                                                                                                  8
+                   Combinatorial calculation     λ
+                                                                                                  8
+  Planning
+                   Eight Queens puzzle                        Letter logic diagram                16
+                   Logic puzzleλ                                                                  12
+                   Minesweeper    λ
+                                                                                                  8
+                   Standard Sudoku    λ
+                                                              Sudoku with arithmetic rules   λ
+                                                                                                  16
+                   Cryptanalysisλ                                                                 16
+                                               Total                                              304
+
+Table 3: An overview of L OGIC G AME, encompassing both execution and planning for a single version (either en or
+zh). Light red rows indicate sequential-based tasks, light blue rows indicate matrix-based tasks. Tasks involving
+math are denoted with the superscriptλ .
+
+
+
+
+                                                       1489
+                                          Execution                                             Planning
+ Model                                                                                                                       Overall
+                     Level 0    Level 1     Level 2    Level 3    Avg.      Level 0   Level 1    Level 2   Level 3   Avg.
+ o1-preview          82.22      66.67       48.89      42.22      60.00     64.52     58.06      35.48     32.26     47.58   54.93
+ o1-mini             77.78      57.78       48.89      42.22      56.67     74.19     58.06      35.48     12.90     45.16   51.97
+ claude-3-5-sonnet   68.89      40.00       22.22      15.56      36.67     48.39     25.81      6.45      3.23      20.97   30.26
+ gpt-4o              62.22      31.11      13.33       13.33      30.00     51.61     22.58      9.68      6.45      22.58   26.97
+ gpt-4-turbo-0409    60.00      15.56      15.56       11.11      25.56     67.74     22.58      9.68      3.23      25.81   25.66
+ glm-4-plus          42.22      26.67      17.78       6.67       23.33     48.39     19.35      6.45      3.23      19.36   21.71
+ qwen2-72b           53.33      20.00      15.56       2.22       22.78     45.16     16.13      3.23      3.23      16.94   20.39
+ llama-3-70b         42.22      11.11       6.67       2.22       15.56     25.81     6.45       0.00      0.00      8.07    12.50
+ claude-3-haiku      31.11      4.44        2.22       0.00       9.44      32.26     6.45       0.00      0.00      9.68    9.54
+ glm-4-9b            24.44      8.89        2.22       0.00       8.89      19.35     3.23       0.00      0.00      5.65    7.57
+ internlm2-5-7b      13.33      4.44        0.00       0.00       4.44      16.13     3.23       0.00      0.00      4.84    4.61
+ llama-3-8b          11.11      2.22        0.00       0.00       3.33      9.68      6.45       0.00      0.00      4.03    3.62
+ mistral-7b          4.44       0.00        0.00       0.00       1.11      19.35     3.23       0.00      0.00      5.65    2.96
+ qwen2-7b            4.44       0.00        0.00       0.00       1.11      16.13     3.23       0.00      0.00      4.84    2.63
+
+               Table 4: Performance of 14 models on zh version. The highest performance is bold.
+
+
+
+
+                                   IFError(%↓)                      JSError(%↓)                            NIJ-Acc(%↑)
+           Model
+                               Execution       Planning          Execution         Planning      Execution        Planning     Avg.
+  o1-preview                            0.56           0.00              0.00          0.00             57.54        47.58   53.47
+  o1-mini                               0.56           0.81              0.56          0.00             53.37        45.53    50.17
+  claude-3.5-sonnet                     0.56           0.00              0.00          0.00             33.52        23.39    29.37
+  gpt-4o                                1.11           0.00              0.00          1.61             35.39        18.85    28.67
+  gpt-4-turbo-0409                      1.11           0.00              0.00         †2.42             22.47        19.83   21.40
+  glm-4-plus                            5.00           9.68               1.11         0.00             19.64        18.93   19.22
+  qwen2-72b-instruct               30.00              16.94              0.56          0.81             12.00        11.76   11.89
+  llama-3-70b-chat                †52.22            ‡60.48               0.56          0.00             14.12         4.08   10.45
+  glm-4-9b                             21.67          10.48              2.22          0.81             10.95         8.18     9.72
+  internlm-2.5-7b-chat             15.56               9.68              2.22          0.00              9.46         4.46     7.31
+  mistral-7b-instruct              19.44              14.52         ‡13.33            †2.42              8.26         2.91     5.80
+  claude-3-haiku                        0.00           0.00               1.11        †2.42              4.49         5.49     5.02
+  qwen2-7b-instruct                     2.22           0.81         †11.67            ‡3.23              1.94         1.68     1.82
+  llama-3-8b-chat                 ‡75.00            †58.87               0.00          0.81              0.00         0.00     0.00
+
+Table 5: Model performance on JSError, ResNError, IFError and NIJ-Acc metrics of en version, with the Avg.
+calculated as the arithmetic mean NIJ-Acc value of both execution and planning. ‡and †shows the worst and second
+worst performance in error metrics respectively. Underline shows the best performance in NIJ-Acc metric.
+
+
+
+
+                                                                 1490
+                               IFError(%↓)              JSError(%↓)                   NIJ-Acc(%↑)
+           Model
+                          Execution     Planning    Execution      Planning   Execution    Planning      Avg.
+  o1-preview                     0.00        0.00           0.00       0.00        60.00       47.58   54.93
+  o1-mini                        0.56        0.81           0.56       0.00        56.67       45.16    51.97
+  claude-3.5-sonnet              0.00        0.00           0.00       0.00        36.67       20.97   30.26
+  gpt-4o                         0.56        0.00           0.00       0.00        30.17       22.58   27.06
+  gpt-4-turbo-0409               0.56        1.61           0.00       1.61        25.70       26.67   26.09
+  glm-4-plus                   10.00         8.06           0.56       0.00        26.09       21.05   24.00
+  qwen2-72b-instruct             3.33        1.61           0.56       1.61        23.70       17.50   21.16
+  llama-3-70b-chat             12.78       †13.71           0.00       0.81        17.83        9.43   14.45
+  claude-3-haiku                 3.89        0.81           0.00       0.81         9.83        9.84     9.83
+  glm-4-9b                     25.00       †13.71           1.11       0.81        12.03        6.60     9.62
+  llama-3-8b-chat             ‡40.56      ‡28.23            0.00       0.00         5.61        5.62     5.61
+  internlm-2.5-7b-chat         17.78         1.61           1.67      ‡5.65         5.52        5.22     5.38
+  mistral-7b-instruct         †36.67        11.29        ‡7.22        †4.84         1.98        6.73     4.39
+  qwen2-7b-instruct              3.89        2.42        †2.22         4.03         1.18        5.17     2.81
+
+Table 6: Model performance on JSError, ResNError, IFError and NIJ-Acc metrics of zh version, with the Avg.
+calculated as the arithmetic mean NIJ-Acc value of both execution and planning. ‡and †shows the worst and second
+worst performance in error metrics respectively. Underline shows the best performance in NIJ-Acc metric.
+
+
+
+
+                                                     1491
+

@@ -1,0 +1,40 @@
+[
+  {
+    "file": "contrast_sets.pdf",
+    "url": "https://aclanthology.org/2020.findings-emnlp.117.pdf",
+    "status": "failed",
+    "error_type": "ValueError"
+  },
+  {
+    "file": "gsm_symbolic.pdf",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/ec2e7a896f8250986b3907f57621ce94-Paper-Conference.pdf",
+    "status": "failed",
+    "error_type": "ValueError"
+  },
+  {
+    "file": "gsm_symbolic_reevaluation_v3.pdf",
+    "url": "https://arxiv.org/pdf/2605.28700v3",
+    "status": "failed",
+    "error_type": "ValueError"
+  },
+  {
+    "file": "references/benchmark_methods_20261213/math_verify_metric.py.txt",
+    "url": "https://raw.githubusercontent.com/huggingface/Math-Verify/main/src/math_verify/metric.py",
+    "sha256": "957a81ee8d0328e9e069b57f29454f3255adc9031028d78e8ce3c989317d9814",
+    "bytes": 4146,
+    "retrieved_date": "2026-12-13",
+    "status": "archived",
+    "execution": "not executed",
+    "completeness": "Python syntax and final return checked against official web source; whole metric.py read, not whole repository."
+  },
+  {
+    "file": "references/benchmark_methods_20261213/math_verify_README.md.txt",
+    "url": "https://raw.githubusercontent.com/huggingface/Math-Verify/main/README.md",
+    "sha256": "850f6384089486cb14c6b4e24ff2e6dc5579c7a58fe0e02b84a57833d61a2c97",
+    "bytes": 9646,
+    "retrieved_date": "2026-12-13",
+    "status": "partial_text_snapshot",
+    "execution": "not executed",
+    "completeness": "Ends mid-sentence; not a complete README archive. Web architecture/FAQ sections reviewed separately."
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "enabled": false,
+  "authorization_status": "completed",
+  "plan_sha256": "8aac85aa4206bbd7da6db6704ce2b6de6af1dbfd8877e2f3b7c842bc186d2c3d",
+  "normal_calls": 24,
+  "attempt_cap": 27,
+  "cost_cap_cny": "1",
+  "approval_record": {
+    "source": "docs/USER_DEEPSEEK_COMPAT_DIRECTIVE_20261214.md",
+    "source_sha256": "438a8e02f464c603669ddbc5e4e712c0cfb3ad4b88ead19787406b5f4b7ef290",
+    "authorized_normal_calls": 24,
+    "authorized_total_http_attempts": 30,
+    "authorized_cost_cap_cny": "1",
+    "formal_experiment_authorized": false
+  },
+  "activation_blocker": "Authorized compatibility stage completed; unused budget/attempts cannot be transferred",
+  "account_verification": "results/deepseek_official_compat_v1_account/preflight.json",
+  "account_currency": "CNY"
+}

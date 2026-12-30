@@ -1,0 +1,56 @@
+[
+  {
+    "model": "qwen3.7-flash-2026-07-15",
+    "family": "Qwen",
+    "input_price": "0.2",
+    "output_price": "0.8",
+    "reserve_input": "1.2",
+    "reserve_output": "4.8",
+    "source": "https://platform.qianwenai.com/docs/models/qwen3-7-flash",
+    "version_kind": "dated snapshot",
+    "provider": "qianwen",
+    "base_url": "https://maas.qianwenaiapi.com/compatible-mode/v1",
+    "advertised_version": "qwen3.7-flash-2026-07-15"
+  },
+  {
+    "model": "deepseek-flash",
+    "family": "DeepSeek",
+    "input_price": "2",
+    "output_price": "8",
+    "reserve_input": "2",
+    "reserve_output": "8",
+    "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "version_kind": "Official alias; advertised dated version, not immutable guarantee",
+    "provider": "deepseek_official",
+    "base_url": "https://api.deepseek.com",
+    "advertised_version": "DeepSeek-V4.1-Flash-1017",
+    "price_verified_date": "2026-12-14",
+    "account_access": "NOT TESTED; disabled pending new authorization"
+  },
+  {
+    "model": "glm-5.1",
+    "family": "GLM",
+    "input_price": "6",
+    "output_price": "24",
+    "reserve_input": "8",
+    "reserve_output": "28",
+    "source": "https://platform.qianwenai.com/docs/models/glm-5-1",
+    "version_kind": "provider alias; immutable weights NOT guaranteed",
+    "provider": "qianwen",
+    "base_url": "https://maas.qianwenaiapi.com/compatible-mode/v1",
+    "advertised_version": "glm-5.1"
+  },
+  {
+    "model": "kimi-k2.6",
+    "family": "Kimi",
+    "input_price": "6.5",
+    "output_price": "27",
+    "reserve_input": "6.5",
+    "reserve_output": "27",
+    "source": "https://platform.qianwenai.com/docs/models/kimi-k2-6",
+    "version_kind": "provider alias; immutable weights NOT guaranteed",
+    "provider": "qianwen",
+    "base_url": "https://maas.qianwenaiapi.com/compatible-mode/v1",
+    "advertised_version": "kimi-k2.6"
+  }
+]

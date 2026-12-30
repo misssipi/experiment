@@ -1,0 +1,30 @@
+{
+  "status": "OFFLINE_PROPOSAL_ONLY_DISABLED",
+  "enabled": false,
+  "no_paid_calls_authorized_by_this_file": true,
+  "benchmark_or_scorer_change": false,
+  "option_keep_original_gate": "Remain stopped; acquire itemized billing and preserve current results",
+  "option_separate_operation_version": {
+    "change": "Treat known pure output-protocol errors as scored failures rather than automatic paid-operation stops",
+    "still_stop": [
+      "unexplained cost trend threatens40",
+      "145/150 cumulative limits",
+      "model identity mismatch",
+      "unexpected Thinking",
+      "missing usage",
+      "network/retry caps"
+    ],
+    "do_not_change": [
+      "Prompt",
+      "parser",
+      "normalization",
+      "scorer",
+      "Gold",
+      "datasets",
+      "statistics"
+    ],
+    "requires_explicit_engineering_gate_amendment": true,
+    "not_repeated_budget_request": true
+  },
+  "monetary_blocker": "Itemized billing/account activity still unknown. No unproven tariff replacement or increased budget."
+}

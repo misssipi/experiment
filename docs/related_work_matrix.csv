@@ -1,0 +1,17 @@
+﻿method,atomic_rules,formalization,dependencies,typed_payoff_interaction,conditions,composition,symbolic_solving,semantic_consistency,counterfactual_generation,metamorphic_relations,error_model_test_generation,counterexample_repair,error_propagation,localization,cross_participant_payoff,transfer_redistribution,interaction_probe_selection,cost_budget,economic_game_benchmark,evidence_index
+Logic-LM,P,E,U,U,E,P,E,U,U,U,U,P,U,U,U,U,U,U,U,docs/literature_review.md; docs/reproducibility_review.md
+Logic-LM++,U,E,U,U,U,U,E,E,U,U,U,P,U,P,U,U,U,U,U,docs/literature_review.md; docs/reproducibility_review.md
+CLOVER,P,E,E,U,U,E,E,E,E,U,U,U,U,U,U,U,U,P,U,docs/literature_review.md; docs/reproducibility_review.md
+VERGE,E,E,U,U,U,U,E,E,U,U,U,P,U,E,U,U,U,P,U,docs/literature_review.md; docs/reproducibility_review.md
+Hedge,U,U,E,U,U,U,U,U,P,U,U,E,E,P,U,U,U,E,U,docs/literature_review.md; docs/reproducibility_review.md
+PrefRAG,U,E,U,U,U,U,U,E,U,U,P,P,U,P,U,U,U,U,U,docs/literature_review.md; docs/reproducibility_review.md
+RuleArena,U,P,U,U,E,E,P,U,U,U,U,U,U,U,U,U,U,U,U,docs/literature_review.md; docs/reproducibility_review.md
+Metamorphic testing survey,U,U,U,U,U,U,U,P,U,E,P,U,U,U,U,U,U,U,U,docs/literature_review.md; docs/reproducibility_review.md
+Mutation testing survey,U,U,U,U,U,U,U,U,U,U,E,U,U,U,U,U,U,P,U,docs/literature_review.md; docs/reproducibility_review.md
+DMN decision tables,U,E,U,P,E,U,U,P,U,U,U,U,U,U,U,U,U,U,U,docs/literature_review.md; docs/reproducibility_review.md
+GameRule-NS proposed,C,C,C,U,C,C,C,C,U,U,U,C,U,C,U,U,U,U,U,docs/literature_review.md; docs/reproducibility_review.md
+CGPR proposed,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,docs/literature_review.md; docs/reproducibility_review.md
+NIST SP800-142,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,docs/novelty_followup_20261213.md
+Fraser Zeller ISSTA2010,U,U,U,U,U,U,U,U,U,U,E,U,E,U,U,U,U,P,U,docs/novelty_followup_20261213.md
+Banking MR 2023,U,U,U,U,U,U,U,U,U,E,U,U,U,U,U,P,U,U,U,docs/novelty_followup_20261213.md
+Contrapuntal Languages,U,E,U,U,U,U,U,E,U,U,U,U,U,U,U,U,U,U,U,docs/novelty_followup_20261213.md

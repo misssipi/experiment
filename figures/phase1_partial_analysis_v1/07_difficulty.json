@@ -1,0 +1,70 @@
+{
+  "caption": "Observed accuracy by difficulty (associations, not causal effects); n labels are received responses/pairs; 95% template-cluster intervals where estimable",
+  "data": {
+    "categories": [
+      "base_low",
+      "composed_high",
+      "composed_medium"
+    ],
+    "series": {
+      "Direct": [
+        {
+          "rate": 0.6776315789473685,
+          "ci95": [
+            0.5985130111524164,
+            0.7541528239202658
+          ],
+          "n": 304,
+          "templates": 17
+        },
+        {
+          "rate": 0.4956521739130435,
+          "ci95": [
+            0.4188034188034188,
+            0.5726495726495726
+          ],
+          "n": 115,
+          "templates": 6
+        },
+        {
+          "rate": 0.5470737913486005,
+          "ci95": [
+            0.4876847290640394,
+            0.6106870229007634
+          ],
+          "n": 393,
+          "templates": 21
+        }
+      ],
+      "Stepwise": [
+        {
+          "rate": 0.9868421052631579,
+          "ci95": [
+            0.9709677419354839,
+            1.0
+          ],
+          "n": 304,
+          "templates": 17
+        },
+        {
+          "rate": 0.8782608695652174,
+          "ci95": [
+            0.8103448275862069,
+            0.9401709401709402
+          ],
+          "n": 115,
+          "templates": 6
+        },
+        {
+          "rate": 0.9260204081632653,
+          "ci95": [
+            0.8863636363636364,
+            0.9619952494061758
+          ],
+          "n": 392,
+          "templates": 21
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "enabled": false,
+  "authorization_status": "pending",
+  "plan_sha256": "cc584755773272db96068810c0bff69a8a571235cf6addbdad0fde31b7d12e2e",
+  "normal_calls": 6156,
+  "attempt_cap": 6772,
+  "cost_cap_cny": "145",
+  "provider_limits": {
+    "deepseek_official": {
+      "normal_calls": 2098,
+      "attempt_cap": 2308,
+      "cost_cap_cny": "40"
+    },
+    "qianwen": {
+      "normal_calls": 4058,
+      "attempt_cap": 4464,
+      "cost_cap_cny": "105"
+    }
+  },
+  "approval_record": null
+}

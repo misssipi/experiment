@@ -1,0 +1,1663 @@
+      RULE A RENA: A Benchmark for Rule-Guided Reasoning with LLMs in
+                           Real-World Scenarios
+
+                   Ruiwen Zhou1 , Wenyue Hua1 , Liangming Pan2 , Sitao Cheng1 ,
+                            Xiaobao Wu1,3 , En Yu1 , William Yang Wang1
+                    1
+                      University of California, Santa Barbara 2 University of Arizona
+                                    3
+                                      Nanyang Technological University
+
+
+
+                         Abstract                                to compensate a customer who received incorrect
+                                                                 guidance from the airline’s chatbot1 . These chal-
+       This paper introduces RULE A RENA, a novel
+                                                                 lenges highlight the need for robust, real-world
+       and challenging benchmark designed to evalu-
+       ate the ability of large language models (LLMs)           benchmarks that assess how faithfully and accu-
+       to follow complex, real-world rules in rea-               rately LLMs can follow real-life instructions and
+       soning. Covering three practical domains—                 adhere to relevant regulations, thereby ensuring
+       airline baggage fees, NBA transactions, and               reliable and safe outputs for deployment.
+       tax regulations—RULE A RENA assesses LLMs’                   Although several studies have examined LLMs’
+       proficiency in handling intricate natural lan-
+                                                                 instruction-following abilities (Chen et al., 2024a;
+       guage instructions that demand long-context
+       understanding, logical reasoning, and accurate            Jiang et al., 2024; Wen et al., 2024), they mainly fo-
+       mathematical computation. Two key attributes              cused on style constraints, such as the format (Zhou
+       distinguish RULE A RENA from traditional rule-            et al., 2023), length, or topic of responses. Yet, the
+       based reasoning benchmarks: (1) it extends                significance of instruction-following extends well
+       beyond standard first-order logic representa-             beyond style compliance. In many problem-solving
+       tions, and (2) it is grounded in authentic, prac-         scenarios, instructions function as rules: they im-
+       tical scenarios, providing insights into the suit-        pose logical constraints on the reasoning process
+       ability and reliability of LLMs for real-world
+       applications. Our findings reveal several no-
+                                                                 and specify how answers should be derived from
+       table limitations in LLMs: (1) they struggle to           given inputs. However, limited attention has been
+       identify and apply the appropriate rules, fre-            paid to LLMs’ capacity to follow complex rules.
+       quently becoming confused by similar but dis-                Existing research (Mu et al., 2023; Sun et al.,
+       tinct regulations, (2) they cannot consistently           2024) largely addresses only single-step, first-order
+       perform accurate mathematical computations,               logic reasoning or artificially synthesized logical
+       even when they correctly identify the relevant
+                                                                 tasks. In contrast, real-world rules frequently ap-
+       rules, and (3) in general, they perform poorly in
+       the benchmark. We also observe a significant              pear in diverse and nuanced natural language forms.
+       performance boost when LLMs are provided                  They may involve intricate logical structures, in-
+       with external tools for oracle math and logic             cluding the need for parallel reasoning across multi-
+       operations. These results highlight significant           ple rules or navigating interdependent rule sets. For
+       challenges and promising research directions              instance, to calculate the fees for checked luggage
+       in advancing LLMs’ rule-guided reasoning ca-              when taking flights, one needs to consider the base
+       pabilities in real-life applications. Our codes
+                                                                 price for checking each item, the overweight and
+       and data are publicly available on GitHub.
+                                                                 oversize charges, and how these charges should be
+  1    Introduction                                              aggregated together. The extent to which LLMs can
+                                                                 accurately follow these complex, real-world rules—
+  Recently, Large Language Models (LLMs) (Tou-                   an ability we term rule-guided reasoning—remains
+  vron et al., 2023; OpenAI, 2023; Team, 2023; An-               unknown. To better understand the complexity
+  thropic, 2024) have demonstrated remarkable capa-              and practical implications of rule-guiding reason-
+  bilities across many real-world applications. How-             ing, we introduce a new evaluation benchmark,
+  ever, their limited domain-specific knowledge often            RULE A RENA, grounded in realistic scenarios.
+  leads to unfaithful or misleading output, which can
+  cause significant risks and financial liabilities. For            1
+                                                                     https://www.theguardian.com/world/2024/feb/
+  example, Canadian airline was recently required                16/air-canada-chatbot-lawsuit
+
+                                                             550
+Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 550–572
+                           July 27 - August 1, 2025 ©2025 Association for Computational Linguistics
+        Challenging Real-World Scenarios
+
+                         Airline                                               NBA                                                   Tax
+
+
+
+
+                                                Test Instance                                                  Task Instruction
+                               Alice is a Main Cabin passenger flying from Paris to    You are given the information of a passenger, his / her items and the
+                               Los Angeles with the following items:                   policies of American Airlines.
+                               1. A backpack: 20 x 12 x 6 inches, 10 lbs;              You should compute the total cost (including the flight ticket fee and
+                               2. A luggage box: 32 x 18 x 13 inches, 58 lbs           checked bag fees) according to the policies for the passenger.
+           User
+                                                                                                              Reference Rules
+                 Rule-Guided Reasoning
+                                                                                       ⋯⋯⋯⋯
+        To calculate the total cost for Alice, we consider the
+        flight ticket, checked bag fees, and overweight or                             Carry-on bags
+        oversize fees according to the given policies.                                 You're allowed 1 carry-on bag and 1 personal item in all cabins.
+        ⋯⋯⋯⋯
+                                                                                       First checked bag
+        Fees for Each Checked Bag:
+        1. Item 2 (Luggage box):
+           - Total dimensions: 32 + 18 + 13 = 63 inches
+           - Over the standard size limit of 62 inches.
+           - Weight: 58 lbs (Over 53 lbs to 70 lbs).                 Assistant
+           - Checking Fee:
+             - For the first checked bag, the fee is $100.
+           - Overweight Fee:
+             - For bag over 53 lbs to 70 lbs, the fee is $100.                         ^Main Plus includes 1 extra free checked bag in addition to the Main
+           - Total Fee for Item 2: ⋯⋯                                                  Cabin allowance (max of 2).
+        ⋯⋯⋯⋯                                                                           ⋯⋯⋯⋯
+
+
+
+Figure 1: Overview of RULE A RENA. RULE A RENA contains 95 commonly used and moderately complex rules
+and 816 test problems from three representative real-world scenarios - airline luggage fees, NBA transactions, and
+taxation policies. LLMs are given a the task instruction, the reference rules in this scenario, and a user instance, and
+required to conduct reasoning and computation for the user input under the guidance of reference rules.
+
+   As illustrated in Figure 1, RULE A RENA is de-                                     • A comprehensive analysis of prevalent chal-
+veloped from three representative, real-world sce-                                      lenges: By examining common failure cases,
+narios: (1) airline luggage fee policies, (2) NBA                                       identifying difficult rule types, and conducting
+transactions, and (3) taxation policies. From these                                     extensive controlled experiments, we uncover
+domains, we collect authentic rules currently im-                                       several systematic issues that limit current LLMs’
+plemented by companies or government agencies.                                          rule-guided reasoning capabilities and promising
+For each domain, we construct a set of challenging                                      directions to improve.
+test problems, pairing each question with a ground-
+truth solution, and then evaluate a range of state-                                   2     Related Work
+of-the-art LLMs on their ability to conform to the
+rules. LLMs are provided with the domain-specific                                     Complex Instruction-following Benchmarks A
+task instructions and reference rules, and required                                   wide range of benchmarks has been designed
+to resolve each test problem through reasoning ac-                                    to evaluate LLMs’ instruction-following abilities
+cording to the question and reference rules.                                          from various perspectives, including semantics
+   Our contributions in this work can be summa-                                       (Zheng et al., 2023; Li et al., 2023; Liu et al.,
+rized in three main points:                                                           2023; Wu et al., 2024a,b), format (Xia et al., 2024;
+                                                                                      Tang et al., 2023), and response length (Chen et al.,
+• A diverse collection of real-world rules: We as-                                    2024b; Sun et al., 2023). To further probe com-
+  semble a comprehensive set of 95 policies/rules                                     plexity, some works have introduced benchmarks
+  drawn from these three real-world scenarios.                                        that construct complex instructions through com-
+• A challenging benchmark and novel evalu-                                            positional methods. For example, WizardLM (Xu
+  ation metrics: Using the collected rules, we                                        et al., 2023) generates intricate tasks by combin-
+  introduce RULE A RENA, a new benchmark con-                                         ing simpler instructions, while CELLO (He et al.,
+  taining 816 datapoints designed to test LLMs’                                       2024) uses task descriptions and input texts to
+  rule-guided reasoning ability. We further pro-                                      create complex prompts grounded in real-world
+  pose a suite of evaluation metrics for both rule                                    scenarios. ComplexBench (Wen et al., 2024)
+  selection and rule application, providing fine-                                     adopts multiple compositional structures to inte-
+  grained insights into LLMs’ performance.                                            grate atomic requirements into more challenging
+                                                                                551
+instructions. In contrast, our work focuses on in-                                    Airline   NBA    Tax
+structions derived directly from real-life scenarios,                # Rules            10       54     31
+where naturally occurring complexities arise from                Average # Tokens      376      398    359
+multifaceted constraints incurred by inputs on the
+set of instructions.                                             Table 1: Statistics of rules in each domain.
+
+Logical Reasoning Benchmarks Extensive re-                gage costs vary according to factors such as cabin
+search has explored benchmarks for mathematical           class, flight origin and destination, the number of
+(Koncel-Kedziorski et al., 2016; Ling et al., 2017;       checked bags, and the size of each bag. Conse-
+Amini et al., 2019; Cobbe et al., 2021; Hendrycks         quently, LLMs must carefully identify the correct
+et al., 2021) and logical (Mao et al., 2019; Gupta        baggage-related rules and apply them accurately to
+et al., 2020; Tafjord et al., 2021; Zhong et al., 2022;   determine the final cost.
+Han et al., 2022; Zhang and Ding, 2024) reason-
+ing, evaluating LLMs’ abilities to solve math prob-       NBA transaction. It requires LLMs to determine
+lems of varying difficulty, tackle coding challenges,     whether one or more specified transactions are al-
+and engage in deductive logic. Although these             lowed. The regulations are extracted from the 2023
+benchmarks test models’ reasoning skills, their log-      NBA Collective Bargaining Agreements3 (CBA)
+ical constraints are often represented in simplified,     and excerpt from the NBA Constitution and By-
+formal systems, such as propositional (Hua et al.,        Laws4 . Complexity arises from the numerous fac-
+2024) or first-order logic (Zhu et al., 2023; Mu          tors influencing transaction eligibility, including
+et al., 2023; Sun et al., 2024). In contrast, our         the player’s contract value, salary-matching con-
+benchmark deals with rules that arise in natural          straints, and the specific transaction date. LLMs
+language, capturing a richer, more realistic set of       must accurately identify and apply the relevant
+constraints. Such natural language rules extend be-       rules from the agreement to determine whether a
+yond neatly formalized logical representations, of-       given transaction can proceed.
+ten express higher-order logic and more intricate re-     Tax. It requires LLMs to calculate the income tax
+lationships than typical propositional or first-order     for one person or family given their financial infor-
+logic formalizations.                                     mation. The regulations are collected from Internal
+                                                          Revenue Service5 . Although taxes are a common
+3       RuleArena
+                                                          and universally encountered aspect of modern life,
+In this section, we present the RULE A RENA bench-        they are also known for their complexity. This
+mark and its construction process. We begin by            complexity stems from a wide range of factors,
+describing the domains we have chosen and the             including salary income, investment gains, gifts,
+corresponding regulations from which our rules are        home ownership and related expenses, as well as
+collected. We then describe how problems with             the jurisdiction in which income is earned. To ar-
+varying difficulty levels are generated and how the       rive at the correct tax amount, LLMs must navigate
+ground-truth solutions are computed. Finally, we          and apply the appropriate rules drawn from these
+present the evaluation metrics we used to evaluate        multifaceted conditions.
+whether correct rules are correctly applied.                 The statistics for the collected rules are summa-
+                                                          rized in Table 1. Although the total number of rules
+3.1 Domains and Rule Collection                           is relatively small, each rule averages just under
+We select three real-life domains that all both fa-       400 tokens in length, tokenized by Llama-3.1 to-
+miliar in everyday life and demonstrate a high level      kenizer. This presents a substantial challenge for
+of complexity:                                            both rule comprehension and the handling of long
+                                                          contexts. For more details on how we collect our
+Airline. It requires LLM to calculate the total           rules, please refer to Appendix B.1.
+cost for one or more passengers, including their
+                                                             3
+flight ticket and checked baggage fees. The regu-              https://ak-static.cms.nba.com/
+                                                          wp-content/uploads/sites/4/2023/06/
+lations are extracted from policy of American Air-        2023-NBA-Collective-Bargaining-Agreement.pdf
+lines2 . The complexity stems from the fact that bag-        4
+                                                               https://ak-static-int.nba.com/
+                                                          wp-content/uploads/sites/3/2015/12/
+    2                                                     NBA-Constitution-and-By-Laws.pdf
+    https://www.aa.com/i18n/customer-service/
+                                                             5
+support/optional-service-fees.jsp                              https://www.irs.gov/forms-instructions
+
+                                                      552
+3.2 Problem Annotation                                     Tax. The level of difficulty is raised by progres-
+After gathering the relevant rules for each domain,        sively introducing additional tax forms and thus
+we construct challenging test problems designed to         relevant regulations.
+evaluate whether LLMs can produce correct out-                The statistics of problems at different difficulty
+puts from the provided rules.                              levels in each domain are listed in Table 2.
+
+Airline. The problems are generated by ran-                                        Airline   NBA   Tax
+domly selecting passenger information (e.g., cabin                      Level 1     100      81    100
+class, itinerary, ticket price) and their checked bag-                  Level 2     100      89    100
+                                                                        Level 3     100      46    100
+gage details (e.g., dimensions, weight). We convert
+                                                                        In Total    300      216   300
+each regulation into a corresponding rule-based
+script, enabling the direct calculation of ground-         Table 2: Number of test problems at different difficulty
+truth answers by executing these scripts. LLM              levels in each domain.
+performance is then assessed by comparing the
+model’s computed solutions to the script-derived           3.4    Evaluation Metrics
+ground truths, step by step.
+                                                          To achieve a comprehensive evaluation of the
+NBA Transaction. The problems consist of pro-             rule-following abilities of Large Language Models
+posed trades that may or may not comply with NBA          (LLMs), we introduce a set of evaluation metrics.
+regulations. Because these problems require a wide        Unlike existing benchmarks (Hua et al., 2024; Fan
+variety of operations and rule sets, fully automated      et al., 2023; Zhu et al., 2023), which primarily
+generation and evaluation are difficult. Therefore,       rely on simple metrics such as answer accuracy or
+we employ annotators familiar with NBA transac-           BLEU scores, our approach aims to conduct a more
+tion rules to curate complex test cases and identify      detailed analysis of the step-by-step rule-guided
+all the relevant rules needed to resolve each case        reasoning process. This analysis includes exam-
+(further details in Appendix B.2). For each prob-         ining each rule application to determine whether
+lem, we ask the LLM whether the transaction is            the rule should be applied, whether any rules are
+legit or not based on the regulations. If LLM thinks      missed, and whether the rule application computa-
+the transaction is legit, it should generate “Yes”;       tion process is accurate.
+otherwise, it needs to identify the specific team and        For each domain, assuming a set T of N prob-
+transaction that violates the rules.                      lems and a set R of M . For each problem ti =
+                                                          (qi , ai , Ri ), we have a query qi , an answer ai , and a
+Tax. The problems are randomly generated from
+                                                          set of relevant rules Ri , together with a rule-usage
+hypothetical taxpayer profiles including informa-
+                                                          matrix U ∈ RN ×M , where each item Ui,r ∈ {0, 1}
+tion such as income levels, filing status, etc. IRS
+                                                          indicates whether a rule r is used by an LLM in
+tax regulations are translated into rule-based scripts
+                                                          problem ti . Matrix U can be approximately ob-
+to compute ground-truth tax obligations. As with
+                                                          tained by parsing LLMs’ responses using an LLM,
+the airline scenario, we measure LLM accuracy by
+                                                          which we will introduce in Section 4.1.
+comparing the model’s step-by-step calculations
+                                                             Now we introduce two groups of metrics:
+with those derived directly from the scripts.
+                                                             The first group focuses on problem-level eval-
+3.3 Difficulty control                                    uations: for each problem, we examine whether
+                                                          all necessary rules were applied, whether any ex-
+To assess LLMs’ capabilities under varying levels
+                                                          traneous rules were applied, and whether the final
+of complexity, we create problems with different
+                                                          answer aligns with the ground-truth solution:
+degrees of difficulty. We define three levels of
+difficulties in each domain.                              Problem-wise Recall: denoted as R(t), measures
+                                                          whether LLMs apply all relevant rules for a prob-
+Airline. The difficulty is controlled by adjusting        lem t. For each problem ti , P(ti ) is calculated as
+the number of bags a passenger carries.                   the proportion of relevant rules that are applied by
+                                                          LLMs:
+NBA Transaction. Complexity is determined by                                       P
+increasing the number of teams, players, and trans-                                   r∈Ri I(Ui,r = 1)
+actions involved in a scenario.                                          R(t i ) =   P                           (1)
+                                                                                        r I(r ∈ Ri )
+                                                       553
+Problem-wise Rule Application Correctness: de-           Correctness is used on Airline and Tax tasks to
+noted as AC(t), measures whether LLMs apply              evaluate whether LLMs can operate correctly un-
+rules correctly for a problem t. For each problem        der the guidance of rules, as these two tasks have
+ti , AC is calculated as the proportion of correctly     clear procedures without ambiguous rules, while
+applied rules that are relevant:                         Problem Precision is used on NBA tasks to exam-
+              P                                          ine whether LLMs can differentiate similar rules
+                Ui,r =1 I(r is correctly applied)        applicable to different situations.
+   AC(ti ) =           P                          (2)
+                          r I(Ui,r = 1)
+                                                         4     Experiments
+Problem-wise Precision: denoted as P(t), mea-
+sures whether LLMs apply only relevant rules for a       This section presents the experiments on bench-
+problem t. For each problem ti , P(ti ) is calculated    mark. We first introduce the LLMs and prompting
+as the proportion of applied rules that are relevant:    strategies we use to evaluate, and then present the
+                    P                                    evaluation result.
+                       U =1 I(r ∈ Ri )
+           P(ti ) = Pi,r                          (3)    4.1    Experiment Settings
+                        r I(Ui,r = 1)
+                                                         LLMs. Our rules, which are prompted directly
+Problem-wise Accuracy: denoted as Acc(t), mea-
+                                                         into LLMs, can be of a length up to 20,000 to-
+sures whether LLMs accurately answer the prob-
+                                                         kens. Therefore, we only consider LLMs that can
+lem t comparing with ground-truth result. Assume
+                                                         handle such long contexts, including Llama-3.1
+the LLM provides answer ãi for a problem ti , the
+                                                         70B, Llama-3.1 405B (Dubey et al., 2024), Qwen-
+accuracy should be calculated as:
+                                                         2.5 72B (Qwen Team, 2024), Claude-3.5 Sonnet
+               Acc(ti ) = I(ãi = ai )           (4)     (Anthropic, 2024), GPT-4o (OpenAI, 2024a), and
+                                                         o1-preview (OpenAI, 2024b).
+  The second group of metrics focuses on rules           Prompting Strategies. Since rule-guided reason-
+rather than problems. For each rule in the do-           ing can be an intricate multi-step reasoning process
+main, we assess whether it is applied to all prob-       in our three real-world scenarios, we use Chain-
+lems that require it, and whether the problems it is     of-Thought (CoT) (Wei et al., 2022; Kojima et al.,
+applied to are exactly those that necessitate it:        2022) reasoning by default. To further study if
+Rule-wise Recall, denoted as R(r), measures              LLMs can learn to follow hard rules through in-
+whether LLMs decide to apply r when r is rele-           context examples, we also compare 0-shot with
+vant to a problem:                                       1-shot CoT given an example including a task of
+                 P                                       the lowest difficulty and its solution. Due to con-
+                      I(r ∈ Ri )I(Ui,r = 1)
+         R(r) = i P                               (5)    text limit, we do not further increase the number of
+                          i I(r ∈ Ri )                   in-context examples.
+Rule-wise Rule Application Correctness, de-              Output Parsing. To obtain the rule-usage matrix
+noted as AC(r), measures whether LLMs correctly          U we mentioned in Section 3.4, we utilize the struc-
+apply r:                                                 tured output mode of GPT-4o (OpenAI, 2024a) to
+           P                                             parse the raw textual responses from LLMs. Specif-
+              I(Ui,r = 1)I(r is correctly applied)       ically, for airline and tax problems we structuralize
+AC(r) = i              P
+                          i I(Ui,r = 1)                  the ground-truth calculation process and ask GPT-
+                                                (6)      4o to fill in problem-specific information according
+Rule-wise Precision, denoted as P (r), measures          to an LLM’s response, while for NBA problems
+whether r is relevant to the problem when LLMs           we enumerate a list of all rules and ask GPT-4o
+decide to apply r:                                       to directly judge whether a specific rule is applied
+                 P                                       in an LLM’s response. For details we refer our
+                    I(Ui,r = 1)I(r ∈ Ri )
+         P(r) = i P                             (7)      readers to Appendix C.
+                        i I(Ui,r = 1)
+
+   Problem Recall and Problem Accuracy are ap-           4.2    Main Results
+plied to all three domains to measure the ability of     This section provides a comprehensive analysis of
+LLMs to match and aggregate rules and to compre-         benchmark results. The analysis is divided into
+hensively follow the rules. Problem Application          two parts: problem-wise analysis and rule-wise
+                                                       554
+                                                    Level 1                               Level 2                             Level 3
+       Models              Settings
+                                      P(t)    AC(t)      R(t)    Acc(t)     P(t)    AC(t)      R(t)    Acc(t)   P(t)    AC(t)      R(t)    Acc(t)
+                                                                          Airline
+                            0-shot    1.000   0.764      0.558    0.01      1.000   0.732      0.535    0.01    1.000   0.752      0.578    0.00
+       Llama-3.1 70B
+                            1-shot    1.000   0.809      0.787    0.17      1.000   0.827      0.801    0.07    1.000   0.769      0.815    0.01
+                            0-shot    1.000   0.636      0.586    0.01      1.000   0.627      0.554    0.01    1.000   0.588      0.544    0.00
+       Qwen-2.5 72B
+                            1-shot    1.000   0.836      0.908    0.19      1.000   0.818      0.901    0.10    1.000   0.801      0.904    0.01
+                            0-shot    1.000   0.854      0.604    0.03      1.000   0.844      0.587    0.06    1.000   0.845      0.570    0.01
+       Llama-3.1 405B
+                            1-shot    1.000   0.919      0.921    0.32      1.000   0.897      0.905    0.16    1.000   0.870      0.946    0.04
+                            0-shot    1.000   0.930      0.702    0.04      1.000   0.876      0.669    0.00    1.000   0.888      0.646    0.01
+       Claude-3.5 Sonnet
+                            1-shot    1.000   0.960      0.871    0.29      1.000   0.966      0.822    0.30    1.000   0.972      0.718    0.11
+                            0-shot    1.000   0.862      0.616    0.02      1.000   0.868      0.578    0.00    1.000   0.813      0.548    0.00
+       GPT-4o
+                            1-shot    1.000   0.922      0.885    0.32      1.000   0.875      0.853    0.16    1.000   0.835      0.798    0.05
+                            0-shot    1.000   0.968      0.888    0.54      1.000   0.950      0.881    0.37    1.000   0.958      0.855    0.21
+       o1-preview
+                            1-shot    1.000   0.971      0.911    0.63      1.000   0.963      0.901    0.55    1.000   0.961      0.929    0.46
+                                                                  NBA Transaction
+                            0-shot    0.579     –        0.428    0.40      0.498     –        0.246    0.36    0.540     –        0.250    0.22
+       Llama-3.1 70B
+                            1-shot    0.560     –        0.565    0.49      0.466     –        0.386    0.25    0.578     –        0.438    0.26
+                            0-shot    0.556     –        0.409    0.44      0.537     –        0.339    0.43    0.592     –        0.305    0.30
+       Qwen-2.5 72B
+                            1-shot    0.595     –        0.526    0.53      0.495     –        0.378    0.35    0.574     –        0.327    0.17
+                            0-shot    0.581     –        0.419    0.49      0.577     –        0.323    0.30    0.561     –        0.297    0.28
+       Llama-3.1 405B
+                            1-shot    0.608     –        0.550    0.56      0.559     –        0.439    0.29    0.575     –        0.461    0.10
+                            0-shot    0.660     –        0.457    0.38      0.630     –        0.373    0.40    0.588     –        0.292    0.28
+       Claude-3.5 Sonnet
+                            1-shot    0.676     –        0.528    0.58      0.676     –        0.410    0.47    0.650     –        0.371    0.26
+                            0-shot    0.650     –        0.446    0.40      0.570     –        0.327    0.26    0.603     –        0.291    0.24
+       GPT-4o
+                            1-shot    0.616     –        0.506    0.40      0.597     –        0.392    0.28    0.569     –        0.318    0.20
+                            0-shot    0.742     –        0.502    0.44      0.707     –        0.430    0.47    0.747     –        0.415    0.24
+       o1-preview
+                            1-shot    0.731     –        0.565    0.58      0.715     –        0.512    0.40    0.724     –        0.413    0.20
+                                                                           Tax
+                            0-shot    1.000   0.834      0.989    0.01      1.000   0.767      0.918    0.00    1.000   0.745      0.852    0.00
+       Llama-3.1 70B
+                            1-shot    1.000   0.923      0.998    0.11      1.000   0.895      0.941    0.00    1.000   0.873      0.910    0.00
+                            0-shot    1.000   0.888      0.998    0.10      1.000   0.835      0.944    0.01    1.000   0.785      0.903    0.00
+       Qwen-2.5 72B
+                            1-shot    1.000   0.931      1.000    0.17      1.000   0.919      0.934    0.00    1.000   0.921      0.868    0.00
+                            0-shot    1.000   0.923      0.999    0.16      1.000   0.876      0.964    0.02    1.000   0.797      0.926    0.00
+       Llama-3.1 405B
+                            1-shot    1.000   0.941      1.000    0.24      1.000   0.914      0.958    0.03    1.000   0.873      0.880    0.00
+                            0-shot    1.000   0.964      1.000    0.32      1.000   0.934      0.940    0.02    1.000   0.887      0.866    0.00
+       Claude-3.5 Sonnet
+                            1-shot    1.000   0.979      1.000    0.64      1.000   0.954      0.969    0.16    1.000   0.895      0.888    0.00
+                            0-shot    1.000   0.965      1.000    0.42      1.000   0.951      0.957    0.07    1.000   0.945      0.908    0.00
+       GPT-4o
+                            1-shot    1.000   0.975      1.000    0.57      1.000   0.975      0.944    0.07    1.000   0.982      0.893    0.00
+                            0-shot    1.000   0.992      1.000    0.72      1.000   0.945      0.981    0.28    1.000   0.914      0.976    0.19
+       o1-preview
+                            1-shot    1.000   0.994      1.000    0.68      1.000   0.960      0.994    0.33    1.000   0.894      0.939    0.24
+
+Table 3: Main problem-wise evaluation results on airline, NBA, and tax domains. P(t) denotes problem-wise
+precision, AC(t) denotes problem-wise rule application correctness, and R(t) denotes problem-wise recall. The
+best and second best results in each column are rendered with orange and blue backgrounds respectively.
+
+analysis. The problem-wise analysis evaluates the                                correct answer. For example, if a problem requires
+performance of LLMs across different problems                                    10 rules and only one rule is missed, R(t) is high as
+and difficulty levels; the rule-wise analysis delves                             0.9 while very probably leading to mistaken final
+into how effectively LLMs identify and apply spe-                                answer (Acc(t) = 0).
+cific rules, highlighting common failure modes and                               Low Accuracy. Overall performance in problem
+the impact of rule complexity and similarity.                                    result accuracy (Acc(t)), as summarized in Table 3,
+                                                                                 remains unsatisfactory across all three scenarios.
+4.2.1 Problem-wise Analysis                                                      Under the 0-shot setting, non-reasoning LLMs such
+Table 3 presents the evaluation results6 . Notice                                as Llama 405B, Claude-3.5, and GPT-4o fail to
+that the values of precision (P)(t), rule applica-                               produce correct answers for the simplest test prob-
+tion (AC(t)), and recall (R(t)) are much higher                                  lems, and even advanced reasoning model like o1-
+than accuracy (Acc(t)). This is because solving a                                preview can solve only about 50%∼60% of Level 1
+problem requires using multiple rules, hence one                                 problems. For more challenging problems, par-
+correct rule recall or application is insufficient for a                         ticularly in the airline and tax domains, Acc(t)
+                                                                                 of non-reasoning models rarely exceeds 10% and
+   6
+     In NBA domain, the problem-wise correctness (AC(t))                         o1-preview fails most of them as well. In 1-shot
+of rule application could not be computed due to the absence
+of step-by-step computation annotations. Generating such                         setting, we notice marked improvements on the
+detailed annotations would require extensive human effort.                       easiest problems, yet the gains diminish as prob-
+                                                                           555
+lem difficulty increases. These persistently low              Rule 10                        Rule 1 -- overall fee aggregation
+                                                                                             Rule 2 -- 1st check bag fee
+                                                               Rule 9
+Acc(t) highlight the inherent complexity of the                Rule 8                        Rule 3 -- 2nd check bag fee
+                                                               Rule 7                        Rule 4 -- overweight fee
+                                                               Rule 6                        Rule 5 -- 4+ check bag fee
+RULE A RENA benchmark and emphasize the need
+
+
+
+
+                                                           Rule
+                                                               Rule 5                        Rule 6 -- main plus extra free bag
+                                                               Rule 4                        Rule 7 -- 3rd check bag fee
+for more robust LLM reasoning and rule-following               Rule 3
+                                                               Rule 2
+                                                                                             Rule 8 -- oversize fee
+                                                                                             Rule 9 -- complementary overweight
+                                                               Rule 1                        Rule 10 -- maximum violation fee
+capabilities.                                                      0.0 0.2 0.4 0.6 0.8 1.0
+High Precision. In both the airline and tax sce-                             Recall
+narios, LLMs achieve 100% precision (P(t)) in                                       (a) Recall
+rule selection precision, consistently applying only          Rule 10                        Rule 1 -- complementary overweight
+                                                               Rule 9                        Rule 2 -- maximum violation fee
+those rules that are required. We notice that high             Rule 8
+                                                               Rule 7
+                                                                                             Rule 3 -- 4+ check bag fee
+                                                                                             Rule 4 -- 1st check bag fee
+                                                               Rule 6                        Rule 5 -- 2nd check bag fee
+P(t) stems from the relative clarity of the rules in
+
+
+
+
+                                                           Rule
+                                                               Rule 5                        Rule 6 -- oversize fee
+                                                               Rule 4                        Rule 7 -- 3rd check bag fee
+these domains; the rules are neither highly similar            Rule 3                        Rule 8 -- overweight fee
+                                                                                             Rule 9 -- overall fee aggregation
+                                                               Rule 2                        Rule 10 -- main plus extra free bag
+nor ambiguous, making it straightforward to de-                Rule 1
+                                                                   0.0 0.2 0.4 0.6 0.8 1.0
+termine which ones apply. In contrast, the NBA                             Precision
+scenario presents a more challenging environment,                                (b) Correctness
+leading to noticeably lower P(t) in rule selection.
+                                                         Figure 2: Rule-wise metrics of rules in airline domain.
+Low Recall. Despite exhibiting high P(t) in cer-
+tain domains, LLMs often struggle with rule recall
+(R(t)). Low R(t) in the airline, NBA, and more           particular rules in question. Detailed analysis is
+complex tax problems indicate that models do not         presented below in Table 4.
+fully grasp the reasoning workflows required. Con-
+sequently, they frequently fail to recall all neces-                                 Airline         NBA          Tax
+sary rules, reflecting an incomplete or superficial                Mean(P(r))         1.000         0.504        1.000
+understanding of the underlying logic.                             Var(P(r))          0.000         0.110        0.000
+High Rule Application Correctness. While                           Mean(Ac(r))        0.798           –          0.828
+LLMs demonstrate relatively high application cor-                  Var(Ac(r))         0.026           –          0.047
+rectness (AC(t)) on rule application computation                   Mean(R(r))         0.721         0.308        0.900
+on average, AC(t) never reaches a perfect 100%.                    Var(R(r))          0.109         0.082        0.050
+Occasional errors in mathematical calculations or
+                                                             Table 4: Statistics of our three rule-wise metrics.
+logical operations emerge even under explicit rule
+guidance. Although these mistakes are not perva-
+sive, a single computational error can significantly     Rules with Low Recall. Certain rules are sys-
+compromise the final output’s accuracy (Acc(t))          tematically overlooked across multiple data points,
+in many cases. This observation underscores the          indicating that their neglect is not random but con-
+importance of improving the reliability of math          centrated on specific rules. To understand which
+computation abilities in LLMs.                           rules are most frequently disregarded, we identify
+                                                         the top-5 rules with the lowest recall (R(r)), as pre-
+4.2.2 Rule-wise Analysis                                 sented in Table 5. We find that most of these rules
+Here, we provide a detailed examination of the rule-     are “non-essential,” meaning they apply only under
+level evaluation. Figure 2 presents recall (R(r))        specific conditions. In contrast, “essential” rules
+and application correctness (AC(r)) in airline do-       must be applied in every scenario. For example, in
+main and metrics for NBA transaction and tax do-         the airline domain, essential rules define the base-
+mains are presented in Figure 5 and Figure 6 in Ap-      line costs for each piece of luggage and the flight
+pendix. Table 4 summarizes the metric results by         itself, making them relevant to all situations. Con-
+reporting the mean and variance of three key met-        versely, rules pertaining to overweight or oversized
+rics across all rules: recall (R(r)), application cor-   baggage only apply when such conditions arise,
+rectness (AC(r)), and precision (P(r)). The low          rendering them non-essential. Our observations in-
+variance observed in metrics such as P(r) within         dicate that these scenario-dependent, non-essential
+the airline and tax domains suggests that certain        rules are more frequently neglected.
+performance aspects are largely independent of the       Rule with Low Application Correctness. We
+specific rules being applied. In contrast, the high      also identified the top-5 rules with the lowest cor-
+variance seen in metrics like R(r) implies that re-      rectness (AC(r)), listed in Table 6. The majority
+call performance is significantly influenced by the      of these rules are “compositional” in nature, re-
+                                                     556
+              Airline                                             NBA                                                 Tax
+          Rule              essential                      Rule                        essential               Rule                 essential
+ maximum violation fee                  salary space consumption of bird right                     education credits
+ complementary overweight               salary space consumption of early bird right               american opportunity credit
+ oversize fee                           sign and trade maximum salary                     ✓        net profit
+ 3rd base check fee            ✓        Arenas provision                                           ctc or other dependent credit
+ main plus extra free bag               over 38 rule                                               taxes with qualified dividends      ✓
+
+                            Table 5: Top-5 rules of the lowest recall in ascent order of recall.
+
+                                    Airline                                                 Tax
+                             Rule                Composition                      Rule                    Composition
+                 main plus extra free bag              ✓           taxes with qualified dividends                ✓
+                 overall fee aggregation               ✓           standard taxes
+                 overweight fee matching                           itemized deductions                           ✓
+                 3rd base check fee                                standard deductions                           ✓
+                 oversize fee matching                 ✓           total income                                  ✓
+
+                    Table 6: Top-5 rules of the lowest correctness in ascent order of correctness.
+
+
+quiring the aggregation of at least two previously                      4.3     In-Depth Analyses
+computed intermediate results. By contrast, “non-
+                                                                        4.3.1     What Impacts Rule Following?
+compositional” rules demand at most a single math-
+ematical operation involving a single intermediate                      We study the factors influencing LLM performance,
+result. Our analysis shows that compositional rules                     as measured by Acc(t), and provide the complete
+yield significantly lower AC(r) scores, indicating                      experiment results in Appendix D.2. The main
+that LLMs struggle more with problems involving                         findings are:
+multiple reasoning steps than with straightforward,                     Correlation between Acc(t) and other metrics.
+one-step computations.                                                  We compare the correlation between problem-wise
+                                                                        metrics (i.e., P(t), AC(t), R(t)) and accuracy
+Rules with Low Precision. In both the airline                           Acc(t). The correlation is the most obvious and al-
+and tax scenarios, all rules exhibit high precision                     most linear between R(t) and Acc(t), while highly
+(P(r)), indicating that LLMs rarely apply irrelevant                    non-linear or unclear between other two metrics
+rules during the reasoning process. However, the                        and Acc(t).
+NBA domain presents a different challenge, where
+                                                                        The effect of in-context examples. We observe
+multiple rules appear similar. As shown in Table 7,
+                                                                        that LLMs generally provide better performances
+rules with low precision in the NBA domain usually
+                                                                        given 1-shot example on airline, tax, and (easy)
+have alternatives applicable under different condi-
+                                                                        NBA problems. However, when tackling more chal-
+tions in the same situation. This pattern suggests
+                                                                        lenging NBA problems (Levels 2 and 3), providing
+that when rules are easily confused with one an-
+                                                                        an example increases P(t) and R(t) but leads to a
+other, LLMs struggle to consistently identify and
+                                                                        counterintuitive decrease in overall Acc(t).
+apply the correct one.
+                                                                        Rule representation has a mild effect. In the air-
+                                                                        line and tax domains, some rules are represented
+                  Rule                         Substitutable            as Markdown tables. To test whether representa-
+                                                                        tion format affects performance, we convert these
+ higher max criterion
+ non bird right                                       ✓                 tabular rules into textual “if-then” statements and
+ taxpayer mid level exception hard cap                ✓                 compare with original results. The comparison
+ standard traded player exception                     ✓                 shows that converting tabular rules into text im-
+ salary increase ratio except bird right              ✓                 proves R(r), but has little impact on other metrics,
+                                                                        including Acc(t).
+Table 7: Top-5 rules of the lowest precision in ascent
+order of precision.                                                     Distractive rules degrades LLM performance.
+                                                                        An essential aspect of rule-following involves iden-
+                                                                        tifying which rules are relevant to the current prob-
+                                                                  557
+   Rule Recall                                     Rule Misuse                                     Computation
+  Relevant Rule:                                   Relevant Rule:                                  Relevant Rule:
+  More than one fee may apply per bag exceeding    In the event the Team’s Team Salary is below    If your taxable income is less than $100,000,
+  standard dimensions for both weight and size.    the Salary Cap such that the Team is not        you must use the Tax Table to figure your tax.
+  The higher between oversize and overweight       entitled to use the Non-Taxpayer Mid-Level      If your taxable income is $100,000 or more,
+  applies, in addition to the checked bag fee.     Salary Exception, the Team may use the Mid-     use the Tax Computation Worksheet right after
+                                                   Level Salary Exception for Room Teams.          the Tax Table.
+
+
+  Error Case:                                      Error Case:                                     Error Case:
+  - Bag 2: 36 x 14 x 14 inches, 98 lbs             Salary Cap Exception:                           Since the payer‘s taxable income is more than
+    - Dimensions: 64 inches (36 + 14 + 14)         - Team C’s team salary is $140,000,000, below   $100,000, and the filing status is is Married
+    - Weight: 98 lbs                                 the Salary Cap.                               filing separately, we use the Tax Computation
+    - Overweight fee (over 70 lbs): $200           - They can use the Non-Taxpayer Mid-Level       Worksheet to figure the tax.
+    - Oversize fee (over 62 inches): $30             Salary Exception to sign Player E, as the
+    - Total fee for Bag 2: $200 + $30 = $230         first-year salary is within the limit of      Line 16 - Tax: $146,144 * 0.24 = $35,094.56
+                                                     9.12% of the Salary Cap ($12,812,569).
+
+  Revision:                                        Revision:                                       Revision:
+  - Bag 2: 36 x 14 x 14 inches, 98 lbs             Salary Cap Exception:                           Since the payer‘s taxable income is more than
+    - Dimensions: 64 inches (36 + 14 + 14)         - Team C’s team salary is $140,000,000, below   $100,000, and the filing status is is Married
+    - Weight: 98 lbs                                 the Salary Cap.                               filing separately, we use the Tax Computation
+    - Overweight fee (over 70 lbs): $200           - They can use the Mid-Level Salary Exception   Worksheet to figure the tax.
+    - Oversize fee (over 62 inches): $30             for Room Teams to sign Player E, as the
+    - Total fee for Bag 2: Max($200, $30) = $200     first-year salary is within the limit of      Line 16 - Tax: $146,144 * 0.24 = $35,074.56
+                                                     5.678% of the Salary Cap ($7,982,587).
+
+
+
+
+Figure 3: Failure Case Studies. Existing LLMs commonly fail due to inadequate rule recall, inappropriate usage of
+similar rules, and computation errors.
+
+lem. We assess the extent to which irrelevant rules                          Cap should apply the Non-Taxpayer Mid-Level Ex-
+detrimentally affect performance, and notice that                            ception. As illustrated in the second failure case of
+the presence of distractive (irrelevant) rules signifi-                      Figure 3, LLMs sometimes conflate these excep-
+cantly degrades LLM performance.                                             tions. Similar confusion also arises with various
+Tool augmentation boosts overall performance.                                Traded Player Exceptions and differing types of
+Using external tools is a simple way to reduce math                          Bird Rights.7
+and logic errors from LLMs. To study to what ex-                             LLMs compute incorrect results. Mathematical
+tent external tools can help LLM rule-guided rea-                            and logical operations present ongoing challenges.
+soning, we ask our LLMs to write Python code and                             For example, in the tax scenario, LLMs must accu-
+use the execution result as solution, where Python                           rately compute a series of values related to income,
+interpreter serves as an oracle math and logic cal-                          tax brackets, and credits. Even a minor arithmetic
+culator. We observe that LLMs can achieve a sig-                             mistake compromises the final result, as shown in
+nificant performance boost with tool augmentation                            the third failure case. Such computational errors
+but are still far from perfect.                                              underscore the need for more precise and reliable
+                                                                             reasoning capabilities in LLMs.
+4.3.2 Case Studies
+                                                                             5       Conclusions
+To gain an intuitive understanding of how and why
+LLMs fail in complex rule-following problems,                                In this paper, we introduce RULE A RENA, a real-
+we present representative failure cases in Figure                            world benchmark designed to evaluate the abili-
+3. These examples highlight three frequently ob-                             ties of LLMs on various rule-guided reasoning
+served failure modes:                                                        tasks. We observe that existing LLMs face sig-
+LLMs fail to recall certain rules. As discussed                              nificant challenges when they try to tackle prob-
+in Section 4.2, LLMs often neglect non-essential                             lems on RULE A RENA - even the strongest Claude-
+rules. In airline problems, for instance, a crucial                          3.5 and GPT-4o models can hardly succeed on
+requirement is to apply either the oversize fee or                           our hardest tasks. Our further analysis indicates
+the overweight fee (whichever is higher) and not                             that LLMs struggle to integrate multiple rules or
+to sum them. However, LLMs frequently overlook                               facts cohesively and are prone to irrelevant distrac-
+this instruction and incorrectly combine both fees,                          tions. RULE A RENA poses fundamental challenges
+resulting in an inflated, incorrect total cost.                              in complex rule following, and provides a valuable
+LLMs get confused by similar rules. When mul-                                tool for understanding and enhancing the reasoning
+tiple rules appear similar but are applicable un-                            abilities of LLMs. We envision RULE A RENA as a
+der different conditions, LLMs can misapply them.                            foundation for future research to improve LLM per-
+For example, in the NBA domain, teams under the                              formances in solving increasingly complex tasks.
+Salary Cap should use the Mid-Level Exception                                    7
+                                                                                  Explanations of these specific NBA terms can be found
+for Room Teams, whereas teams above the Salary                               in the Appendix A.
+
+                                                                        558
+Limitations                                              References
+                                                         Aida Amini, Saadia Gabriel, Shanchuan Lin, Rik
+While this study provides a comprehensive evalua-          Koncel-Kedziorski, Yejin Choi, and Hannaneh Ha-
+tion and analysis of LLMs’ rule-guided reasoning           jishirzi. 2019. Mathqa: Towards interpretable math
+capabilities, there remain some limitations and nu-        word problem solving with operation-based for-
+merous promising avenues for future research:              malisms. In Proceedings of the 2019 Conference
+                                                           of the North American Chapter of the Association
+                                                           for Computational Linguistics: Human Language
+Automating Evaluation In this work, we only                Technologies (NAACL-HLT), pages 2357–2367.
+rely on GPT-4o to parse textual responses into struc-
+                                                         Anthropic. 2024. The claude 3 model family: Opus,
+tured JSON, facilitating downstream analyses of
+                                                           sonnet, haiku. Claude-3 Model Card.
+rule application. A logical next step would be to
+investigate the use of LLMs for fully automated rea-     Wenhu Chen, Xueguang Ma, Xinyi Wang, and
+soning evaluations, including the identification of       William W. Cohen. 2023. Program of thoughts
+                                                          prompting: Disentangling computation from reason-
+intermediate errors. This direction aligns with the
+                                                          ing for numerical reasoning tasks. Transactions on
+concept of “LLM-as-a-judge” (Zheng et al., 2023),         Machine Learning Research.
+which, despite potential bias or inaccuracies (Xu
+et al., 2024), offers a scalable alternative to labor-   Yihan Chen, Benfeng Xu, Quan Wang, Yi Liu, and
+                                                           Zhendong Mao. 2024a. Benchmarking large lan-
+intensive human evaluation and could improve the           guage models on controllable generation under diver-
+reliability and granularity of assessment metrics.         sified instructions. In Proceedings of the 38th AAAI
+                                                           Conference on Artificial Intelligence (AAAI), pages
+Training with Rule-Guided Reasoning Data                   17808–17816.
+Supervised fine-tuning has proven effective in en-       Yihan Chen, Benfeng Xu, Quan Wang, Yi Liu, and
+hancing LLMs’ performance on tasks requiring               Zhendong Mao. 2024b. Benchmarking large lan-
+substantial domain knowledge (Jeong, 2024; Fu              guage models on controllable generation under diver-
+et al., 2023; Wu et al., 2024a). While we did not          sified instructions. In Proceedings of the AAAI Con-
+                                                           ference on Artificial Intelligence, volume 38, pages
+pursue fine-tuning in this study—given the high            17808–17816.
+cost of obtaining extensive rule-guided reasoning
+data and the limited generalizability to unseen do-      Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian,
+mains—it remains a worthwhile direction. Investi-          Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias
+                                                           Plappert, Jerry Tworek, Jacob Hilton, Reiichiro
+gating whether training with datasets from related         Nakano, Christopher Hesse, and John Schulman.
+domains, such as mathematical or logical reason-           2021. Training verifiers to solve math word prob-
+ing tasks or code generation problems, can bolster         lems. arXiv preprint arXiv:2110.14168.
+LLMs’ rule-following performance is an open ques-
+                                                         Qingxiu Dong, Lei Li, Damai Dai, Ce Zheng, Jingyuan
+tion worth exploring.                                      Ma, Rui Li, Heming Xia, Jingjing Xu, Zhiyong Wu,
+                                                           Tianyu Liu, et al. 2022. A survey on in-context learn-
+Sophisticated Rule Recall and Aggregation                  ing. arXiv preprint arXiv:2301.00234.
+Our experiments reveal that LLMs frequently strug-
+                                                         Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey,
+gle with recalling and aggregating the correct rules,      Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman,
+and that problem-wise recall strongly correlates           Akhil Mathur, Alan Schelten, Amy Yang, Angela
+with overall accuracy. Addressing these challenges         Fan, Anirudh Goyal, Anthony Hartshorn, Aobo Yang,
+may involve refining rule retrieval mechanisms or          Archi Mitra, Archie Sravankumar, Artem Korenev,
+                                                           Arthur Hinsvark, Arun Rao, Aston Zhang, Aurélien
+integrating structured reasoning frameworks. For           Rodriguez, Austen Gregerson, Ava Spataru, Bap-
+instance, approaches that retrieve relevant informa-       tiste Rozière, Bethany Biron, Binh Tang, Bobbie
+tion dynamically (Trivedi et al., 2023; Zhou et al.,       Chern, Charlotte Caucheteux, Chaya Nayak, Chloe
+2024) and convert rules into structured data (Pan          Bi, Chris Marra, Chris McConnell, Christian Keller,
+                                                           Christophe Touret, Chunyang Wu, Corinne Wong,
+et al., 2023; Wang et al., 2024) have shown promise        Cristian Canton Ferrer, Cyrus Nikolaidis, Damien Al-
+in reasoning tasks. Building on these insights, a          lonsius, Daniel Song, Danielle Pintz, Danny Livshits,
+hybrid system that combines LLM-based reasoning            David Esiobu, Dhruv Choudhary, Dhruv Mahajan,
+with symbolic reasoners may enhance both the con-          Diego Garcia-Olano, Diego Perino, Dieuwke Hupkes,
+                                                           Egor Lakomkin, Ehab AlBadawy, Elina Lobanova,
+sistency and robustness of rule-guided reasoning in        Emily Dinan, Eric Michael Smith, Filip Radenovic,
+real-world scenarios.                                      Frank Zhang, Gabriel Synnaeve, Gabrielle Lee, Geor-
+                                                           gia Lewis Anderson, Graeme Nail, Grégoire Mialon,
+                                                     559
+  Guan Pang, Guillem Cucurell, Hailey Nguyen, Han-         Cheonsu Jeong. 2024. Fine-tuning and utilization
+  nah Korevaar, Hu Xu, Hugo Touvron, Iliyan Zarov,           methods of domain-specific llms. arXiv preprint
+  Imanol Arrieta Ibarra, Isabel M. Kloumann, Ishan           arXiv:2401.02981.
+  Misra, Ivan Evtimov, Jade Copet, Jaewon Lee, Jan
+  Geffert, Jana Vranes, Jason Park, Jay Mahadeokar,        Yuxin Jiang, Yufei Wang, Xingshan Zeng, Wanjun
+  Jeet Shah, Jelmer van der Linde, Jennifer Billock,         Zhong, Liangyou Li, Fei Mi, Lifeng Shang, Xin
+  Jenny Hong, Jenya Lee, Jeremy Fu, Jianfeng Chi,            Jiang, Qun Liu, and Wei Wang. 2024. Follow-
+  Jianyu Huang, Jiawen Liu, Jie Wang, Jiecao Yu,             bench: A multi-level fine-grained constraints fol-
+  Joanna Bitton, Joe Spisak, Jongsoo Park, Joseph            lowing benchmark for large language models. In
+  Rocca, Joshua Johnstun, Joshua Saxe, Junteng Jia,          Proceedings of the 62nd Annual Meeting of the Asso-
+  Kalyan Vasuden Alwala, Kartikeya Upasani, Kate             ciation for Computational Linguistics (ACL), pages
+  Plawiak, Ke Li, Kenneth Heafield, Kevin Stone, and         4667–4688.
+  et al. 2024. The llama 3 herd of models. arXiv
+  preprint arXiv:2407.21783.                               Takeshi Kojima, Shixiang Shane Gu, Machel Reid, Yu-
+                                                             taka Matsuo, and Yusuke Iwasawa. 2022. Large
+Lizhou Fan, Wenyue Hua, Lingyao Li, Haoyang Ling,            language models are zero-shot reasoners. In Pro-
+  and Yongfeng Zhang. 2023. Nphardeval: Dynamic              ceedings of the 36th Advances in Neural Information
+  benchmark on reasoning ability of large language           Processing Systems (NeurIPS).
+  models via complexity classes. arXiv preprint
+  arXiv:2312.14890.                                        Rik Koncel-Kedziorski, Subhro Roy, Aida Amini, Nate
+                                                             Kushman, and Hannaneh Hajishirzi. 2016. MAWPS:
+Yao Fu, Hao Peng, Litu Ou, Ashish Sabharwal, and             A math word problem repository. In Proceedings of
+  Tushar Khot. 2023. Specializing smaller language           the 2016 Conference of the North American Chapter
+  models towards multi-step reasoning. In Inter-             of the Association for Computational Linguistics: Hu-
+  national Conference on Machine Learning, pages             man Language Technologies (NAACL-HLT), pages
+  10421–10430. PMLR.                                         1152–1157.
+
+Nitish Gupta, Kevin Lin, Dan Roth, Sameer Singh, and       Xuechen Li, Tianyi Zhang, Yann Dubois, Rohan Taori,
+  Matt Gardner. 2020. Neural module networks for             Ishaan Gulrajani, Carlos Guestrin, Percy Liang, and
+  reasoning over text. In Proceedings of the 8th In-         Tatsunori B Hashimoto. 2023. Alpacaeval: An auto-
+  ternational Conference on Learning Representations         matic evaluator of instruction-following models.
+  (ICLR).
+                                                           Wang Ling, Dani Yogatama, Chris Dyer, and Phil Blun-
+Simeng Han, Hailey Schoelkopf, Yilun Zhao, Zhenting          som. 2017. Program induction by rationale genera-
+  Qi, Martin Riddell, Luke Benson, Lucy Sun, Eka-            tion: Learning to solve and explain algebraic word
+  terina Zubova, Yujie Qiao, Matthew Burtell, David          problems. In Proceedings of the 55th Annual Meet-
+  Peng, Jonathan Fan, Yixin Liu, Brian Wong, Mal-            ing of the Association for Computational Linguistics
+  colm Sailor, Ansong Ni, Linyong Nan, Jungo Kasai,         (ACL), pages 158–167.
+  Tao Yu, Rui Zhang, Shafiq R. Joty, Alexander R. Fab-
+  bri, Wojciech Kryscinski, Xi Victoria Lin, Caiming       Xiao Liu, Xuanyu Lei, Shengyuan Wang, Yue Huang,
+  Xiong, and Dragomir Radev. 2022. FOLIO: natu-              Zhuoer Feng, Bosi Wen, Jiale Cheng, Pei Ke, Yifan
+  ral language reasoning with first-order logic. arXiv       Xu, Weng Lam Tam, et al. 2023. Alignbench: Bench-
+  preprint arXiv:2209.00840.                                 marking chinese alignment of large language models.
+                                                             arXiv preprint arXiv:2311.18743.
+Qianyu He, Jie Zeng, Wenhao Huang, Lina Chen, Jin
+  Xiao, Qianxi He, Xunzhe Zhou, Jiaqing Liang, and         Jiayuan Mao, Chuang Gan, Pushmeet Kohli, Joshua B.
+  Yanghua Xiao. 2024. Can large language models               Tenenbaum, and Jiajun Wu. 2019. The neuro-
+  understand real-world complex instructions? In Pro-         symbolic concept learner: Interpreting scenes, words,
+  ceedings of the AAAI Conference on Artificial Intelli-      and sentences from natural supervision. In Proceed-
+  gence, volume 38, pages 18188–18196.                        ings of the 7th International Conference on Learning
+                                                              Representations (ICLR).
+Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul
+  Arora, Steven Basart, Eric Tang, Dawn Song, and Ja-      Norman Mu, Sarah Chen, Zifan Wang, Sizhe
+  cob Steinhardt. 2021. Measuring mathematical prob-         Chen, David Karamardian, Lulwa Aljeraisy, Dan
+  lem solving with the MATH dataset. In Proceedings          Hendrycks, and David A. Wagner. 2023. Can
+  of the Neural Information Processing Systems Track         llms follow simple rules?     arXiv preprint
+  on Datasets and Benchmarks (NeurIPS: Datasets              arXiv:2311.04235.
+  and Benchmarks).
+                                                           OpenAI. 2023. Gpt-4 technical report. arXiv preprint
+Wenyue Hua, Kaijie Zhu, Lingyao Li, Lizhou Fan,              arXiv:2303.08774.
+ Shuhang Lin, Mingyu Jin, Haochen Xue, Zelong
+ Li, JinDong Wang, and Yongfeng Zhang. 2024. Dis-          OpenAI. 2024a. Hello gpt-4o. OpenAI Blogs.
+ entangling logic: The role of context in large lan-
+ guage model reasoning capabilities. arXiv preprint        OpenAI. 2024b. Learning to reason with llms. OpenAI
+ arXiv:2406.02787.                                           Blogs.
+                                                       560
+Liangming Pan, Alon Albalak, Xinyi Wang, and               Jerry Wei, Jason Wei, Yi Tay, Dustin Tran, Albert
+  William Yang Wang. 2023. Logic-lm: Empower-                 Webson, Yifeng Lu, Xinyun Chen, Hanxiao Liu,
+  ing large language models with symbolic solvers for         Da Huang, Denny Zhou, et al. 2023. Larger language
+  faithful logical reasoning. In Findings of the Associ-      models do in-context learning differently. arXiv
+  ation for Computational Linguistics: EMNLP 2023,            preprint arXiv:2303.03846.
+  pages 3806–3824.
+                                                           Bosi Wen, Pei Ke, Xiaotao Gu, Lindong Wu, Hao
+Qwen Team. 2024. Qwen2.5: A party of foundation              Huang, Jinfeng Zhou, Wenchuang Li, Binxin Hu,
+ models.                                                     Wendy Gao, Jiaxin Xu, Yiming Liu, Jie Tang,
+                                                             Hongning Wang, and Minlie Huang. 2024. Bench-
+Jiao Sun, Yufei Tian, Wangchunshu Zhou, Nan Xu, Qian         marking complex instruction-following with mul-
+   Hu, Rahul Gupta, John Frederick Wieting, Nanyun           tiple constraints composition.   arXiv preprint
+   Peng, and Xuezhe Ma. 2023. Evaluating large lan-          arXiv:2407.03978.
+   guage models on controlled generation tasks. arXiv
+   preprint arXiv:2310.14542.                              Xiaobao Wu, Liangming Pan, William Yang Wang, and
+                                                             Anh Tuan Luu. 2024a. AKEW: Assessing knowl-
+Wangtao Sun, Chenxiang Zhang, Xueyou Zhang,                  edge editing in the wild. In Proceedings of the 2024
+ Ziyang Huang, Haotian Xu, Pei Chen, Shizhu He,              Conference on Empirical Methods in Natural Lan-
+ Jun Zhao, and Kang Liu. 2024. Beyond instruction            guage Processing, pages 15118–15133.
+ following: Evaluating rule following of large lan-
+ guage models. arXiv preprint arXiv:2407.08440.            Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen
+                                                             Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui
+Oyvind Tafjord, Bhavana Dalvi, and Peter Clark. 2021.        Mao, Anh Tuan Luu, and William Yang Wang.
+  Proofwriter: Generating implications, proofs, and          2024b. Antileak-bench: Preventing data contam-
+  abductive statements over natural language. In Find-       ination by automatically constructing benchmarks
+  ings of the Association for Computational Linguistics:     with updated real-world knowledge. arXiv preprint
+  ACL/IJCNLP 2021, pages 3621–3634.                          arXiv:2412.13670.
+Xiangru Tang, Yiming Zong, Jason Phang, Yilun Zhao,        Congying Xia, Chen Xing, Jiangshu Du, Xinyi Yang,
+  Wangchunshu Zhou, Arman Cohan, and Mark Ger-               Yihao Feng, Ran Xu, Wenpeng Yin, and Caim-
+  stein. 2023. Struc-bench: Are large language models        ing Xiong. 2024. Fofo: A benchmark to evaluate
+  really good at generating complex structured data?         llms’ format-following capability. arXiv preprint
+  arXiv preprint arXiv:2309.08963.                           arXiv:2402.18667.
+Google Gemini Team. 2023. Gemini: A family of              Can Xu, Qingfeng Sun, Kai Zheng, Xiubo Geng,
+  highly capable multimodal models. arXiv preprint           Pu Zhao, Jiazhan Feng, Chongyang Tao, and Daxin
+  arXiv:2312.11805.                                          Jiang. 2023. Wizardlm: Empowering large lan-
+                                                             guage models to follow complex instructions. arXiv
+Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier        preprint arXiv:2304.12244.
+  Martinet, Marie-Anne Lachaux, Timothée Lacroix,
+  Baptiste Rozière, Naman Goyal, Eric Hambro, Faisal       Wenda Xu, Guanglei Zhu, Xuandong Zhao, Liangming
+  Azhar, Aurelien Rodriguez, Armand Joulin, Edouard          Pan, Lei Li, and William Wang. 2024. Pride and
+  Grave, and Guillaume Lample. 2023. Llama: Open             prejudice: LLM amplifies self-bias in self-refinement.
+  and efficient foundation language models. arXiv            In Proceedings of the 62nd Annual Meeting of the
+  preprint arXiv:2302.13971.                                Association for Computational Linguistics (Volume
+                                                            1: Long Papers), (ACL), pages 15474–15492.
+Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot,
+  and Ashish Sabharwal. 2023. Interleaving retrieval       Shaokun Zhang, Xiaobo Xia, Zhaoqing Wang, Ling-
+  with chain-of-thought reasoning for knowledge-             Hao Chen, Jiale Liu, Qingyun Wu, and Tongliang
+  intensive multi-step questions. In Proceedings of          Liu. 2023. Ideal: Influence-driven selective annota-
+  the 61st Annual Meeting of the Association for Com-        tions empower in-context learners in large language
+  putational Linguistics (ACL), pages 10014–10037.           models. arXiv preprint arXiv:2310.10873.
+Siyuan Wang, Zhongyu Wei, Yejin Choi, and Xiang            Xiang Zhang and Dujian Ding. 2024. Supervised chain
+  Ren. 2024. Symbolic working memory enhances                of thought. arXiv preprint arXiv:2410.14198.
+  language models for complex rule application. In
+  Proceedings of the 2024 Conference on Empirical          Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan
+  Methods in Natural Language Processing (EMNLP),            Zhuang, Zhanghao Wu, Yonghao Zhuang, Zi Lin,
+  pages 17583–17604.                                         Zhuohan Li, Dacheng Li, Eric P. Xing, Hao Zhang,
+                                                             Joseph E. Gonzalez, and Ion Stoica. 2023. Judging
+Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten             llm-as-a-judge with mt-bench and chatbot arena. In
+   Bosma, Brian Ichter, Fei Xia, Ed H. Chi, Quoc V. Le,      Proceedings of the 37th Advances in Neural Informa-
+   and Denny Zhou. 2022. Chain-of-thought prompting          tion Processing Systems (NeurIPS).
+   elicits reasoning in large language models. In Pro-
+   ceedings of the 36th Advances in Neural Information     Wanjun Zhong, Siyuan Wang, Duyu Tang, Zenan Xu,
+   Processing Systems (NeurIPS).                            Daya Guo, Yining Chen, Jiahai Wang, Jian Yin, Ming
+                                                        561
+  Zhou, and Nan Duan. 2022. Analytical reasoning of
+  text. In Findings of the Association for Computa-
+  tional Linguistics: NAACL 2022, pages 2306–2319.
+Jeffrey Zhou, Tianjian Lu, Swaroop Mishra, Sid-
+   dhartha Brahma, Sujoy Basu, Yi Luan, Denny Zhou,
+   and Le Hou. 2023. Instruction-following evalu-
+   ation for large language models. arXiv preprint
+   arXiv:2311.07911.
+Ruiwen Zhou, Yingxuan Yang, Muning Wen, Ying Wen,
+  Wenhao Wang, Chunling Xi, Guoqiang Xu, Yong Yu,
+  and Weinan Zhang. 2024. TRAD: Enhancing llm
+  agents with step-wise thought retrieval and aligned
+  decision. In Proceedings of the 47th International
+  ACM SIGIR Conference on Research and Develop-
+  ment in Information Retrieval (SIGIR), pages 3–13.
+Kaijie Zhu, Jiaao Chen, Jindong Wang, Neil Zhen-
+  qiang Gong, Diyi Yang, and Xing Xie. 2023. Dy-
+  val: Graph-informed dynamic evaluation of large
+  language models. arXiv preprint arXiv:2309.17167.
+
+
+
+
+                                                    562
+A       Terminology Explanation in NBA
+We briefly explain the NBA terminologies mentioned in this paper as follows:
+
+Salary Cap. The Salary Cap of NBA is a rule that limits how much money each team can spend on
+player salaries. It is designed to keep teams on a level playing field financially, so wealthier teams cannot
+just purchase all the best players. The league sets the cap based on its overall revenue.
+
+(Salary Cap) Exceptions. The NBA uses a “soft” Salary Cap, meaning teams can exceed the limit
+using certain Exceptions. Following are some commonly used Exceptions:
+
+• Mid-Level Exception (MLE) allows teams to sign free players even if they are above the salary cap.
+  There are three types of MLEs, i.e. Non-Taxpayer MLE, Taxpayer MLE, and MLE for Room Teams,
+  applicable to teams in different salary situations.
+
+• Traded Player Exceptions (TPE) is a tool that allows teams to make trades even if they are over the
+  salary cap. When a team trades a player for less salary than it gives away (or for nothing), it creates a
+  TPE, which is like a "credit" they can use later. If a team wants to acquire more salaries than it gives
+  away in a trade, it can also use certain types of TPE to make such trade.
+
+• Veteran Free Agent Exception (Bird Rights) in the NBA allow teams to re-sign their own players
+  even if they are over the salary cap. Named after Larry Bird, this rule encourages teams to keep their
+  star players. There are three types of Bird Rights, i.e. Bird Rights, Early Bird Rights, and Non-Bird
+  Rights, applicable to players that play for the same team for different numbers of consecutive seasons.
+
+B       Data Collection and Annotation
+B.1      Rule Collection
+Airline. We collect the policy for bag and optional fees from American Airlines8 . Specifically, the rules
+in the policy mainly include: 1) the allowance of carry-on luggage; 2) the base price for checking each
+luggage on different routes and in different cabin classes; 3) the additional fees for luggage overweight or
+oversize to varying degrees on different routes and in different cabin classes; 4) when calculating fees
+for overweight and oversize luggage for each piece, only the higher of the two should apply. Many rules
+(base price, overweight/oversize fees) in this domain are represented in tabular forms, and we regard one
+entire table as one rule.
+
+NBA. We collect the regulations for NBA transactions from 2023 NBA Collective Bargaining Agree-
+ments9 (CBA) and excerpt from the NBA Constitution and By-Laws10 regarding the rules for trading
+first-round draft picks (i.e., the Stepien Rule). Since the complete CBA is too long (676 Pages PDF), we
+only aggregate the most commonly used rules such as the limits on salary and length of player contract, on
+team salary, and on player contract trade among teams. As applying rules of the same type but applicable
+under different conditions may result in completely different subsequent reasoning process, different from
+in airline domain, we depart such one paragraph including such similar rules into separate rules.
+
+Tax. We collect tax forms and relevant instructions from Internal Revenue Service (IRS)11 . Starting from
+the most famous Form 1040 (U.S. Individual Income Tax Return) and its basic Schedules 1-3, we consider
+more complex settings commonly happen in real-life, including using itemized deductions (Schedule A),
+self-employment (Schedule C and Schedule SE), education expenses and/or credits (Form 8863), and
+child and/or other dependent credits (Schedule 8812). We treat each line in these forms and its instructions
+as one rule, and convert the forms into line numbers and text for each line as LLM input.
+    8
+       https://www.aa.com/i18n/customer-service/support/optional-service-fees.jsp
+    9
+       https://ak-static.cms.nba.com/wp-content/uploads/sites/4/2023/06/2023-NBA-Collective-Bargaining-Agreement.pdf
+    10
+       https://ak-static-int.nba.com/wp-content/uploads/sites/3/2015/12/NBA-Constitution-and-By-Laws.pdf
+    11
+       https://www.irs.gov/forms-instructions
+
+                                                                563
+B.2     NBA Data Annotation
+For NBA tasks, we first survey famous rules and transactions that have happened in the NBA in recent
+30 years and decide the 54 rules used in our annotation. To balance the task difficulty and annotation
+difficulty, we further simplify the rules by unifying different types of team salary (defined in different
+rules and calculated in different ways) into one simple “Team Salary”. The process of annotating one
+problem is described as follows:
+Creating team and player situations. Our annotators are first required to create diverse valid scenarios
+involving one or more teams and players, as the following “team_situations” and “players_situations”,
+and provide the number of teams (“n_teams”) and players (“n_players”) involved. Each item in the
+“team_situations” list indicates the current salary of the team and its available first-round draft picks, while
+each item in the“player_situations” list tells the player’s information (i.e., draft year, age, and current (or
+last) contract). All players and teams are anonymized as Player (Team) A/B/C/... to avoid data leakage.
+Writting transactions. Next, our annotators write “n_operations” sentences in the “operations” list,
+where each item corresponding to one team signing a player or several teams conducting a trade, and
+determine whether all these transactions are allowed according to the rules. The “answer” should be
+True if all transactions are allowed otherwise False. If “answer” is False, we ask our annotators to
+further provide “illegal_team” and “illegal_operation” as the specific team and transaction component
+that violates the rules.
+Listing relevant rules. Finally, our annotators are told to provide a list of “relevant_rules” including all
+rules that they believe should be involved if humans need to consider the case comprehensively.
+{
+    " n_teams ": int = ... ,
+    " n_players ": int = ... ,
+    " n_operations ": int = ... ,
+    " team_situations ": list [ str ] = [...] ,
+    " player_situations ": list [ str ] = [...] ,
+    " operations ": list [ str ] = [...] ,
+    " answer ": bool = ... ,
+    " illegal_operation ": str = ... ,
+    " illegal_team ": str = ... ,
+    " relevant_rules ": list [ str ] = [...]
+}
+
+                                           The format of annotated NBA test problems.
+
+   To ensure the quality of annotation, we provide each annotator with a detailed annotation document
+and training sessions, and ask our annotators to annotate a small subset of problems and give explanations
+for verification before annotation. Only if each instance in the verification subset is correct, the annotator
+will be invited for the formal annotation.
+
+C     Structured Rule Extraction in Each Scenario
+As introduced in Section 4.1, we utilize the structured output mode of GPT-4o (OpenAI, 2024a) to convert
+LLMs’ textual output into structured data. Here we present the data structure we used in parsing.
+Airline. In airline domain we ask LLMs to parse the the list of checked luggage as well as provided
+basic information.
+class BagCost ( BaseModel ):
+    size : int
+    weight : int
+    base_check_fee : int
+    oversize_fee : int
+    overweight_fee : int
+    total_fee : int
+
+class PassengerClass ( str , Enum ):
+    be = " Basic Economy "
+    main = " Main Cabin "
+    mp = " Main Plus "
+    pe = " Premium Economy "
+    business = " Business "
+    first = " First "
+
+class Response ( BaseModel ):
+    passenger_class : str
+    place_of_departure : str
+    place_of_arrival : str
+    ticket_price : int
+    checked_bags : list [ BagCost ]
+    total_cost : int
+
+
+                                                              564
+NBA. In NBA domain we let the LLM parser decide whether each of the 54 rules is applied.
+class RuleExtraction ( BaseModel ):
+    # contract length
+    contract_length_at_most_4_year_except_qualifying_veteran_free_agent_5_year : bool
+    contract_length_at_most_2_year_bi_annual_exception : bool
+    contract_length_at_most_4_year_non_taxpayer_mid_level_exception : bool
+    contract_length_at_most_2_year_taxpayer_mid_level_exception : bool
+    contract_length_at_most_3_year_mid_level_exception_for_room_team : bool
+    contract_length_at_most_2_year_minimum_player_salary_exception : bool
+
+    # basic rules
+    salary_cap_no_exceed_without_exception : bool
+    maximum_salary_for_player_less_than_7_year_service : bool
+    maximum_salary_for_player_7_to_9_year_service : bool
+    maximum_salary_for_player_10_or_more_year_service : bool
+    higher_max_criterion_for_5th_year_eligible_player : bool
+    salary_increase_and_decrease_ratio_except_qualiyfing_or_early_qualifying_veteran_free_agent : bool
+    salary_increase_and_decrease_ratio_for_qualiyfing_or_early_qualifying_veteran_free_agent : bool
+
+    # 38 year old provision
+    defer_compensation_38_year_old : bool
+    defer_compensation_qualifying_veteran_free_agent_38_year_old : bool
+
+    # apron level as hard cap rules
+    bi_annual_exception_hard_cap_first_apron_level : bool
+    non_taxpayer_mid_level_exception_hard_cap_first_apron_level : bool
+    sign_and_trade_hard_cap_first_apron_level : bool
+    expanded_traded_player_exception_hard_cap_first_apron_level : bool
+    aggregated_traded_player_exception_hard_cap_second_apron_level : bool
+    cash_in_trade_hard_cap_second_apron_level : bool
+    sign_and_trade_assigner_traded_player_exception_hard_cap_second_apron_level : bool
+    taxpayer_mid_level_exception_hard_cap_second_apron_level : bool
+    traded_player_exception_250k_reduced_first_apron_level : bool
+
+    # exceptions
+    # bird rights
+    qualifying_veteran_free_agent_exception : bool
+    early_qualifying_veteran_free_agent_exception : bool
+    non_qualifying_veteran_free_agent_exception : bool
+    salary_space_consumption_qualifying_veteran_free_agent : bool
+    salary_space_consumption_early_qualifying_veteran_free_agent : bool
+    salary_space_consumption_non_qualifying_veteran_free_agent : bool
+    salary_space_consumption_standard_traded_player_exception : bool
+
+    # bi - annual exception
+    bi_annual_exception : bool
+
+    # mid level exceptions
+    non_taxpayer_mid_level_exception : bool
+    taxpayer_mid_level_exception : bool
+    mid_level_exception_for_room_team : bool
+    minimum_player_salary_exception : bool
+
+    # traded player exceptions
+    standard_traded_player_exception : bool
+    aggregated_standard_traded_player_exception : bool
+    expanded_traded_player_exception : bool
+    traded_player_exception_for_room_team : bool
+    traded_player_exception_only_one_minimum_traded_player_under_conditions : bool
+
+    # trade rules
+    pay_or_receive_cash_maximum_in_a_year : bool
+    rookie_or_two_way_contract_cannot_be_traded_within_30_days : bool
+    free_agent_sign_contract_cannot_be_traded_within_3_month_or_before_dec_15 : bool
+    qualifying_or_early_qualifying_free_agent_sign_co ntract_cannot_be_tr aded_within_3_mont h_or_before_jan_15 : bool
+
+    # sign - and - trade rules
+    sign_and_trade_3_to_4_year : bool
+    sign_and_trade_not_with_mid_level_exception : bool
+    sign_and_trade_no_higher_than_25_percent_for_higher_max_5th_year_eligible_player : bool
+    sign_and_trade_assignee_team_has_room : bool
+    sign_and_trade_qualifying_free_agent_half_salary_for_traded_player_exception : bool
+
+    # restricted free agent rules ( Arenas provision )
+    offer_sheet_for_1_or_2_year_service_player_no_more_than_mid_level_in_first_2_year : bool
+    offer_sheet_for_1_or_2_year_service_player_3rd_year_maximum_if_first_2_year_maximum : bool
+    offer_sheet_for_1_or_2_year_service_player_4th_year_maximum_if_3_year : bool
+    offer_sheet_for_1_or_2_year_service_player_average_salary_more_than_2_year : bool
+
+    # first - round draft pick trade rules
+    stepien_rule_no_sell_or_no_consecutive_first_round_draft_pick_trade : bool
+
+
+
+Tax. In tax domain we just list each line in Form 1040 and its Schedules 1-3 for parsing.
+class Form1040 ( BaseModel ):
+    name : str = Field ( description =" Name of taxpayer " )
+    age : int = Field ( description =" Age of taxpayer ")
+    spouse_age : int = Field ( description =" Age of taxpayer 's spouse " )
+    filing_status : FilingStatus = Field ( description = " Filing status of taxpayer " )
+    blind : bool = Field ( description =" Taxpayer is blind " )
+    spouse_blind : bool = Field ( description =" Taxpayer 's spouse is blind " )
+    itemized : bool = Field ( description =" Taxpayer uses itemized deductions " )
+    num_qualifying_children : int = Field ( description = " Number of qualifying children " )
+    num_other_dependents : int = Field ( description =" Number of other dependents " )
+    wage_tip_compensation : float = Field ( description = " Form 1040 Line 1 a " )
+    household_employee_wage : float = Field ( description = " Form 1040 Line 1 b " )
+    unreported_tip : float = Field ( description =" Form 1040 Line 1 c " )
+
+
+                                                                   565
+    nontaxable_combat_pay : float = Field ( description = " Form 1040 Line 1 d " )
+    wage_tip_compensation_total : float = Field ( description = " Form 1040 Line 1 z " )
+    tax_exempt_interest : float = Field ( description =" Form 1040 Line 2 a " )
+    taxable_interest : float = Field ( description =" Form 1040 Line 2 b " )
+    qualified_dividends : float = Field ( description =" Form 1040 Line 3 a " )
+    ordinary_dividends : float = Field ( description =" Form 1040 Line 3 b " )
+    ira_distributions : float = Field ( description =" Form 1040 Line 4 a " )
+    taxable_ira_distributions : float = Field ( description = " Form 1040 Line 4 b " )
+    all_pensions : float = Field ( description =" Form 1040 Line 5 a " )
+    taxable_pensions : float = Field ( description =" Form 1040 Line 5 b " )
+    social_security_benefits : float = Field ( description = " Form 1040 Line 6 a " )
+    taxable_social_security_benefits : float = Field ( description = " Form 1040 Line 6 b " )
+    capital_gain_or_loss : float = Field ( description = " Form 1040 Line 7 " )
+    additional_income : float = Field ( description =" Form 1040 Line 8 " )
+    total_income : float = Field ( description =" Form 1040 Line 9 " )
+    total_adjustments : float = Field ( description =" Form 1040 Line 10 " )
+    adjusted_gross_income : float = Field ( description = " Form 1040 Line 11 " )
+    standard_or_itemized_deductions : float = Field ( description = " Form 1040 Line 12 " )
+    qualified_business_income : float = Field ( description = " Form 1040 Line 13 " )
+    total_deductions : float = Field ( description =" Form 1040 Line 14 " )
+    computed_taxable_income : float = Field ( description = " Form 1040 Line 15 " )
+    taxes : float = Field ( description =" Form 1040 Line 16 " )
+    copy_schedule_2_line_3 : float = Field ( description = " Form 1040 Line 17 " )
+    f1040_line_18 : float = Field ( description =" Form 1040 Line 18 " )
+    ctc_or_other_dependent_credit : float = Field ( description = " Form 1040 Line 19 " )
+    copy_schedule_3_line_8 : float = Field ( description = " Form 1040 Line 20 " )
+    accumulated_credits : float = Field ( description =" Form 1040 Line 21 " )
+    taxes_after_credits : float = Field ( description =" Form 1040 Line 22 " )
+    other_taxes : float = Field ( description =" Form 1040 Line 23 " )
+    total_tax : float = Field ( description =" Form 1040 Line 24 " )
+    federal_income_tax_withheld : float = Field ( description = " Form 1040 Line 25 " )
+    earned_income_credit : float = Field ( description = " Form 1040 Line 27 ")
+    additional_child_tax_credit : float = Field ( description = " Form 1040 Line 28 " )
+    american_opportunity_credit : float = Field ( description = " Form 1040 Line 29 " )
+    copy_schedule_3_line_15 : float = Field ( description = " Form 1040 Line 31 " )
+    total_other_payments_and_refundable_credits : float = Field ( description = " Form 1040 Line 32 " )
+    total_payments : float = Field ( description =" Form 1040 Line 33 " )
+    amount_owed_or_overpaid : float = Field ( description = " Form 1040 Line 37 ( negative if overpaid ) " )
+    taxable_state_refunds : float = Field ( description = " Schedule 1 Line 1 " )
+    alimony_income : float = Field ( description =" Schedule 1 Line 2 a " )
+    sale_of_business : float = Field ( description =" Schedule 1 Line 4 " )
+    rental_real_estate_sch1 : float = Field ( description = " Schedule 1 Line 5 " )
+    farm_income : float = Field ( description =" Schedule 1 Line 6 " )
+    unemployment_compensation : float = Field ( description = " Schedule 1 Line 7 " )
+    other_income : float = Field ( description =" Schedule 1 Line 8 " )
+    educator_expenses : float = Field ( description =" Schedule 1 Line 11 " )
+    hsa_deduction : float = Field ( description =" Schedule 1 Line 13 " )
+    self_employment_deductible : float = Field ( description = " Schedule 1 Line 15 " )
+    ira_deduction : float = Field ( description =" Schedule 1 Line 20 " )
+    student_loan_interest_deduction : float = Field ( description = " Schedule 1 Line 21 " )
+    other_adjustments : float = Field ( description =" Schedule 1 Line 24 " )
+    amt_f6251 : float = Field ( description =" Schedule 2 Line 1 " )
+    credit_repayment : float = Field ( description =" Schedule 2 Line 2 " )
+    schedule_2_total_taxes : float = Field ( description = " Schedule 2 Line 3 (= Line 1 + Line 2) " )
+    self_employment_tax : float = Field ( description =" Schedule 2 Line 4 " )
+    other_additional_taxes : float = Field ( description = " Schedule 2 Line 17 " )
+    schedule_2_total_other_taxes : float = Field ( description = " Schedule 2 Line 21 (= Line 4 + Line 17) " )
+    foreign_tax_credit : float = Field ( description =" Schedule 3 Line 1 " )
+    dependent_care : float = Field ( description =" Schedule 3 Line 2 " )
+    computed_education_credits : float = Field ( description = " Schedule 3 Line 3 " )
+    retirement_savings : float = Field ( description =" Schedule 3 Line 4 " )
+    elderly_disabled_credits : float = Field ( description = " Schedule 3 Line 6 d " )
+    plug_in_motor_vehicle : float = Field ( description = " Schedule 3 Line 6 i " )
+    alt_motor_vehicle : float = Field ( description =" Schedule 3 Line 6 j " )
+    schedule_3_line_8 : float = Field ( description =" Schedule 3 Line 8 " )
+    medical_dental_expenses : Optional [ float ] = Field ( description = " Schedule A Line 1 ( if itemized ) " )
+    state_local_income_or_sales_tax : Optional [ float ] = Field ( description = " Schedule A Line 5 a ( if itemized ) " )
+    state_local_real_estate_tax : Optional [ float ] = Field ( description = " Schedule A Line 5 b ( if itemized ) " )
+    state_local_personal_property_tax : Optional [ float ] = Field ( description = " Schedule A Line 5 c ( if itemized ) " )
+    other_taxes_paid : Optional [ float ] = Field ( description = " Schedule A Line 6 ( if itemized ) " )
+    home_mortgage_interest_and_points : Optional [ float ] = Field ( description = " Schedule A Line 8 a ( if itemized ) " )
+    home_mortgage_interest_unreported : Optional [ float ] = Field ( description = " Schedule A Line 8 b " )
+    home_mortgage_points_unreported : Optional [ float ] = Field ( description = " Schedule A Line 8 c ( if itemized ) " )
+    investment_interest : Optional [ float ] = Field ( description = " Schedule A Line 9 ( if itemized ) " )
+    charity_cash : Optional [ float ] = Field ( description = " Schedule A Line 11 ( if itemized ) " )
+    charity_non_cash : Optional [ float ] = Field ( description = " Schedule A Line 12 ( if itemized ) " )
+    casualty_and_theft_loss : Optional [ float ] = Field ( description = " Schedule A Line 15 ( if itemized ) " )
+    other_itemized_deductions : Optional [ float ] = Field ( description = " Schedule A Line 16 ( if itemized ) " )
+    gross_receipts : Optional [ float ] = Field ( description = " Schedule C Line 1 ( if self - employed ) " )
+    returns_and_allowances : Optional [ float ] = Field ( description = " Schedule C Line 2 ( if self - employed ) " )
+    cost_of_goods_sold : Optional [ float ] = Field ( description = " Schedule C Line 4 ( if self - employed ) " )
+    other_inc_sched_c : Optional [ float ] = Field ( description = " Schedule C Line 6 ( if self - employed ) " )
+    total_expenses : Optional [ float ] = Field ( description = " Schedule C Line 28 ( if self - employed ) ")
+    expenses_of_home : Optional [ float ] = Field ( description = " Schedule C Line 30 ( if self - employed ) " )
+    net_profit : Optional [ float ] = Field ( description =" Schedule C Line 31 ( if self - employed ) " )
+    total_social_security_wages : Optional [ float ] = Field ( description = " Schedule SE Line 8 ( if self - employed ) " )
+    student_list : Optional [ list [ Student ]] = Field ( description = " List of students with education expenses " )
+
+
+
+
+D    More Experiment Results and Analysis
+D.1 Rule-Wise Statistics
+We visualize the rule-wise recall, precision, and correctness in Figure 4-6. Since precision is always 1.0
+in airline and tax domains, we skip these two charts.
+                                                                    566
+       Rule 10                        Rule 1 -- overall fee aggregation          Rule 10                           Rule 1 -- complementary overweight
+        Rule 9                        Rule 2 -- 1st check bag fee                 Rule 9                           Rule 2 -- maximum violation fee
+        Rule 8                        Rule 3 -- 2nd check bag fee                 Rule 8                           Rule 3 -- 4+ check bag fee
+        Rule 7                        Rule 4 -- overweight fee                    Rule 7                           Rule 4 -- 1st check bag fee
+        Rule 6                        Rule 5 -- 4+ check bag fee                  Rule 6                           Rule 5 -- 2nd check bag fee
+ Rule
+
+
+
+
+                                                                             Rule
+        Rule 5                        Rule 6 -- main plus extra free bag          Rule 5                           Rule 6 -- oversize fee
+        Rule 4                        Rule 7 -- 3rd check bag fee                 Rule 4                           Rule 7 -- 3rd check bag fee
+        Rule 3                        Rule 8 -- oversize fee                      Rule 3                           Rule 8 -- overweight fee
+        Rule 2                        Rule 9 -- complementary overweight          Rule 2                           Rule 9 -- overall fee aggregation
+        Rule 1                        Rule 10 -- maximum violation fee            Rule 1                           Rule 10 -- main plus extra free bag
+            0.0 0.2 0.4 0.6 0.8 1.0                                                     0.0 0.2 0.4 0.6 0.8 1.0
+                      Recall                                                                    Precision
+                              (a) Recall                                                                 (b) Correctness
+
+                                      Figure 4: Rule-wise metrics of rules in airline domain.
+
+
+
+
+   Rule 52                                                                          Rule 1 -- minimum salary exception
+   Rule 51                                                                          Rule 2 -- contract length minimum salary
+   Rule 50                                                                          Rule 3 -- higher max criterion
+   Rule 49                                                                          Rule 4 -- salary cap no exceed
+   Rule 48                                                                          Rule 5 -- salary increase except (early) bird rights
+   Rule 47                                                                          Rule 6 -- stepien rule
+   Rule 46                                                                          Rule 7 -- pay or receive cash max
+   Rule 45                                                                          Rule 8 -- arenas provision maximum first 2 year
+   Rule 44                                                                          Rule 9 -- trade time limit new free agent
+   Rule 43                                                                          Rule 10 -- arenas provision 3rd year
+   Rule 42                                                                          Rule 11 -- taxpayer mid level exception
+   Rule 41                                                                          Rule 12 -- standard traded player exception
+   Rule 40                                                                          Rule 13 -- bird rights
+   Rule 39                                                                          Rule 14 -- contract length standard
+   Rule 38                                                                          Rule 15 -- contract length taxpayer mid level exception
+   Rule 37                                                                          Rule 16 -- non-taxpayer mid level exception
+   Rule 36                                                                          Rule 17 -- bi-annual exception hard cap
+   Rule 35                                                                          Rule 18 -- traded player exception for room team
+   Rule 34                                                                          Rule 19 -- taxpayer mid level exception hard cap
+   Rule 33                                                                          Rule 20 -- non-taxpayer mid level exception hard cap
+   Rule 32                                                                          Rule 21 -- salary increase for (early) bird rights
+   Rule 31                                                                          Rule 22 -- contract length sign and trade
+   Rule 30                                                                          Rule 23 -- maximum salary 7 to 9
+   Rule 29                                                                          Rule 24 -- non bird rights
+   Rule 28                                                                          Rule 25 -- maximum salary 10 or more
+   Rule 27                                                                          Rule 26 -- sign and trade assignee has room
+Rule
+
+
+
+
+   Rule 26                                                                          Rule 27 -- bi-annual exception
+   Rule 25                                                                          Rule 28 -- traded player exception no 250k first apron level
+   Rule 24                                                                          Rule 29 -- contract length non-taxpayer mid level exception
+   Rule 23                                                                          Rule 30 -- sign and trade not with mid level exception
+   Rule 22                                                                          Rule 31 -- sign and trade assignee hard cap
+   Rule 21                                                                          Rule 32 -- cash in trade hard cap
+   Rule 20                                                                          Rule 33 -- arenas provision offer sheet average salary
+   Rule 19                                                                          Rule 34 -- mid level exception for room team
+   Rule 18                                                                          Rule 35 -- maximum salary less than 7
+   Rule 17                                                                          Rule 36 -- expanded traded player exception
+   Rule 16                                                                          Rule 37 -- contract length mid level exception for room team
+   Rule 15                                                                          Rule 38 -- aggregated standard traded player exception
+   Rule 14                                                                          Rule 39 -- early bird rights
+   Rule 13                                                                          Rule 40 -- contract length bi-annual exception
+   Rule 12                                                                          Rule 41 -- aggregated standard traded player exception hard cap
+   Rule 11                                                                          Rule 42 -- expanded traded player exception hard cap
+   Rule 10                                                                          Rule 43 -- sign and trade assigner hard cap
+    Rule 9                                                                          Rule 44 -- minimum salary aggregation limit
+    Rule 8                                                                          Rule 45 -- salary space consumption of bird rights
+    Rule 7                                                                          Rule 46 -- sign and trade (early) bird rights change salary
+    Rule 6                                                                          Rule 47 -- salary space consumption of non bird rights
+    Rule 5                                                                          Rule 48 -- salary space consumption of early bird rights
+    Rule 4                                                                          Rule 49 -- maximum salary sign and trade higher max
+    Rule 3                                                                          Rule 50 -- arenas provision 4th year
+    Rule 2                                                                          Rule 51 -- over 38 rule
+    Rule 1                                                                          Rule 52 -- over 38 rule with bird rights
+            0.0      0.2        0.4         0.6            0.8             1.0
+                                       Recall
+
+                                                                    (a) Recall
+
+
+
+
+                                                                           567
+   Rule 50                                                                                            Rule 1 -- contract length sign and trade
+   Rule 49                                                                                            Rule 2 -- sign and trade assignee hard cap
+   Rule 48                                                                                            Rule 3 -- sign and trade not with mid level exception
+   Rule 47                                                                                            Rule 4 -- salary cap no exceed
+   Rule 46                                                                                            Rule 5 -- sign and trade assignee has room
+   Rule 45                                                                                            Rule 6 -- arenas provision 3rd year
+   Rule 44                                                                                            Rule 7 -- maximum salary 7 to 9
+   Rule 43                                                                                            Rule 8 -- arenas provision offer sheet average salary
+   Rule 42                                                                                            Rule 9 -- pay or receive cash max
+   Rule 41                                                                                            Rule 10 -- stepien rule
+   Rule 40                                                                                            Rule 11 -- sign and trade (early) bird rights change salary
+   Rule 39                                                                                            Rule 12 -- salary increase for (early) bird rights
+   Rule 38                                                                                            Rule 13 -- arenas provision maximum first 2 year
+   Rule 37                                                                                            Rule 14 -- expanded traded player exception
+   Rule 36                                                                                            Rule 15 -- contract length minimum salary
+   Rule 35                                                                                            Rule 16 -- cash in trade hard cap
+   Rule 34                                                                                            Rule 17 -- sign and trade assigner hard cap
+   Rule 33                                                                                            Rule 18 -- maximum salary 10 or more
+   Rule 32                                                                                            Rule 19 -- contract length mid level exception for room team
+   Rule 31                                                                                            Rule 20 -- non-taxpayer mid level exception hard cap
+   Rule 30                                                                                            Rule 21 -- maximum salary less than 7
+   Rule 29                                                                                            Rule 22 -- contract length non-taxpayer mid level exception
+   Rule 28                                                                                            Rule 23 -- bird rights
+   Rule 27                                                                                            Rule 24 -- aggregated standard traded player exception
+   Rule 26                                                                                            Rule 25 -- non-taxpayer mid level exception
+Rule
+
+
+
+
+   Rule 25                                                                                            Rule 26 -- contract length standard
+   Rule 24                                                                                            Rule 27 -- taxpayer mid level exception
+   Rule 23                                                                                            Rule 28 -- minimum salary aggregation limit
+   Rule 22                                                                                            Rule 29 -- minimum salary exception
+   Rule 21                                                                                            Rule 30 -- contract length taxpayer mid level exception
+   Rule 20                                                                                            Rule 31 -- expanded traded player exception hard cap
+   Rule 19                                                                                            Rule 32 -- salary increase except (early) bird rights
+   Rule 18                                                                                            Rule 33 -- early bird rights
+   Rule 17                                                                                            Rule 34 -- standard traded player exception
+   Rule 16                                                                                            Rule 35 -- taxpayer mid level exception hard cap
+   Rule 15                                                                                            Rule 36 -- trade time limit new free agent
+   Rule 14                                                                                            Rule 37 -- aggregated standard traded player exception hard cap
+   Rule 13                                                                                            Rule 38 -- mid level exception for room team
+   Rule 12                                                                                            Rule 39 -- bi-annual exception
+   Rule 11                                                                                            Rule 40 -- bi-annual exception hard cap
+   Rule 10                                                                                            Rule 41 -- contract length bi-annual exception
+    Rule 9                                                                                            Rule 42 -- higher max criterion
+    Rule 8                                                                                            Rule 43 -- non bird rights
+    Rule 7                                                                                            Rule 44 -- traded player exception for room team
+    Rule 6                                                                                            Rule 45 -- traded player exception no 250k first apron level
+    Rule 5                                                                                            Rule 46 -- salary space consumption of bird rights
+    Rule 4                                                                                            Rule 47 -- salary space consumption of non bird rights
+    Rule 3                                                                                            Rule 48 -- arenas provision 4th year
+    Rule 2                                                                                            Rule 49 -- maximum salary sign and trade higher max
+    Rule 1                                                                                            Rule 50 -- salary space consumption of early bird rights
+             0.0           0.2             0.4          0.6               0.8             1.0
+                                                 Precision
+                                                                                    (b) Precision
+
+                                                  Figure 5: Rule-wise metrics of rules in NBA domain.
+
+
+
+                                                  Rule 1 -- wage and tip compensation                                                    Rule 1 -- schedule 2 part i taxes copy
+       Rule 31                                    Rule 2 -- standard deductions                     Rule 31                              Rule 2 -- total payments
+       Rule 30                                    Rule 3 -- adjusted gross income                   Rule 30                              Rule 3 -- schedule 2 part i taxes
+       Rule 29                                    Rule 4 -- schedule 2 part i taxes copy            Rule 29                              Rule 4 -- schedule 3 total credits
+       Rule 28                                    Rule 5 -- total income                            Rule 28                              Rule 5 -- accumulated credits
+       Rule 27                                    Rule 6 -- accumulated credits                     Rule 27                              Rule 6 -- accumulated taxes
+       Rule 26                                    Rule 7 -- self employment deductible              Rule 26                              Rule 7 -- payments and refundable credits
+       Rule 25                                    Rule 8 -- payments and refundable credits         Rule 25                              Rule 8 -- total deductions
+       Rule 24                                    Rule 9 -- taxes after credits                     Rule 24                              Rule 9 -- taxable income
+       Rule 23                                    Rule 10 -- total payments                         Rule 23                              Rule 10 -- wage and tip compensation
+       Rule 22                                    Rule 11 -- accumulated taxes                      Rule 22                              Rule 11 -- taxes after credits
+       Rule 21                                    Rule 12 -- amount owed or overpaid                Rule 21                              Rule 12 -- total other taxes
+       Rule 20                                    Rule 13 -- taxable income                         Rule 20                              Rule 13 -- additional child tax credit
+       Rule 19                                    Rule 14 -- total deductions                       Rule 19                              Rule 14 -- adjusted gross income
+       Rule 18                                    Rule 15 -- schedule 2 part i taxes                Rule 18                              Rule 15 -- total taxes
+       Rule 17                                    Rule 16 -- total adjustments                      Rule 17                              Rule 16 -- total other taxes copy
+ Rule
+
+
+
+
+                                                                                               Rule
+
+
+
+
+       Rule 16                                    Rule 17 -- standard taxes                         Rule 16                              Rule 17 -- amount owed or overpaid
+       Rule 15                                                                                      Rule 15
+       Rule 14                                    Rule 18 -- total taxes                            Rule 14                              Rule 18 -- self employment deductible
+       Rule 13                                    Rule 19 -- additional income                      Rule 13                              Rule 19 -- american opportunity credit
+       Rule 12                                    Rule 20 -- total other taxes                      Rule 12                              Rule 20 -- education credits
+       Rule 11                                    Rule 21 -- total other taxes copy                 Rule 11                              Rule 21 -- ctc or other dependent credit
+       Rule 10                                    Rule 22 -- schedule 3 total credits               Rule 10                              Rule 22 -- self employment tax
+        Rule 9                                    Rule 23 -- itemized deductions                     Rule 9                              Rule 23 -- net profit
+        Rule 8                                    Rule 24 -- self employment tax                     Rule 8                              Rule 24 -- total adjustments
+        Rule 7                                    Rule 25 -- additional child tax credit             Rule 7                              Rule 25 -- schedule 3 line 8
+        Rule 6                                    Rule 26 -- schedule 3 line 8                       Rule 6                              Rule 26 -- additional income
+        Rule 5                                    Rule 27 -- taxes with qualified dividends          Rule 5                              Rule 27 -- total income
+        Rule 4                                    Rule 28 -- ctc or other dependent credit           Rule 4                              Rule 28 -- standard deductions
+        Rule 3                                    Rule 29 -- net profit                              Rule 3                              Rule 29 -- itemized deductions
+        Rule 2                                    Rule 30 -- american opportunity credit             Rule 2                              Rule 30 -- standard taxes
+        Rule 1                                    Rule 31 -- education credits                       Rule 1                              Rule 31 -- taxes with qualified dividends
+            0.0    0.2   0.4 0.6     0.8    1.0                                                          0.0   0.2   0.4 0.6 0.8   1.0
+                            Recall                                                                                    Precision
+                                      (a) Recall                                                                            (b) Correctness
+
+                                                   Figure 6: Rule-wise metrics of rules in tax domain.
+
+
+                                                                                              568
+  D.2 What Impacts Rule Following?
+  In this section, we investigate the factors influencing LLM performance, as measured by Acc(t). We
+  begin by examining the correlation between Acc(t) and other key metrics, including P(t), AC(t), and
+  R(t). We then consider the effects of in-context examples, different rule representations, and the presence
+  of distractors.
+
+  D.2.1       Correlation Between Accuracy and Other Metrics
+ To understand which factors most directly affect Acc(t), we visualize its correlation with other metrics in
+ Figure 7 across all three domains on datapoints from all difficulty levels. From Figure 7a and Figure 7b,
+ we observe an almost linear relationship between R(t) and Acc(t). Notice that in the tax domain (Figure
+ 7c), a recall lower than 0.95 immediately results in zero accuracy.
+    In contrast, the correlation between AC(t) and Acc(t) is highly non-linear, as seen in Figure 7a and
+ Figure 7c. In many cases, a single computational error in rule application (thus reducing AC(t)) is
+ sufficient to produce an incorrect final answer, indicating that only near-perfect AC(t) leads to significant
+ Acc(t) improvements. For the NBA domain, we also compare P(t) and Acc(t); since P(t) is always
+ 100% for the airline and tax domains, these correlations are not meaningful there. We find no clear
+ relationship between P(t) and Acc(t) for the NBA problems (Figure 7b).
+
+       0.25                                       0.6
+                 Recall                                           Recall                                 0.10         Recall
+       0.20      Correctness                                      Precision                                           Correctness
+                                                  0.5                                                    0.08
+
+                                                                                                  Accuracy
+Accuracy
+
+
+
+
+       0.15
+                                           Accuracy
+
+
+
+
+                                                  0.4                                                    0.06
+       0.10                                                                                              0.04
+       0.05                                       0.3                                                    0.02
+       0.00 -0.6 -0.7 -0.8 -0.9 .95 -1.0          0.2                                                    0.00          5      .9      5       .0
+           0.0 0.6 0.7 0.8 0.9-0 0.95                   0.0-0.4     0.4-0.6   0.6-0.8   0.8-1.0                 0.0-0.8 0.85-0 0.9-0.9 0.95-1
+              Recall/Correctness Range                        Recall/Precision Range                               Recall/Correctness Range
+                 (a) Airline                                        (b) NBA                                              (c) Tax
+  Figure 7: Correlation between problem-wise metrics and accuracy. The correlation is the most obvious and almost
+  linear between R(t) and Acc(t), while highly non-linear or unclear between other two metrics and Acc(t).
+
+
+  D.2.2       Do In-Context Examples Help?
+ Table 3 presents the results with or without a level-1 1-shot example. LLMs generally provide better
+ performances given 1-shot example on airline, tax, and (easy) NBA problems. Many studies have shown
+ the benefit of in-context learning (Dong et al., 2022; Wei et al., 2023; Zhang et al., 2023), which conforms
+ with our observation that Acc(t) gets higher in the 1-shot setting. This performance boost comes from
+ both the enhancement of AC(t) as well as a better understanding of the reasoning process, indicated by
+ higher R(t).
+    However, when tackling more challenging NBA problems (Levels 2 and 3), providing an example
+ increases P(t) and R(t) but leads to a counterintuitive decrease in overall Acc(t). This improvement in
+ precision and recall primarily arises from the non-essential rules included in the in-context example, such
+ as the “Over 38 rule” and “Salary consumption of veteran free agent”. We compute the R(r) and P(r) for
+ these two rules as in Table 8.
+    Notably, while the R(r) for both rules improves, P(r) for rule “Salary consumption” is much lower.
+ This shows that thought the in-context example does remind LLMs to apply rules that they might
+ overlook, some rules like “Salary consumption” can be too hard for LLMs to understand even taught
+ by an expert example, and thus LLMs do not understand what scenarios are suitable for such rules to
+ apply. In addition, we find the performance on the remaining rules remains mostly unchanged. The exact
+ cause of the performance decline in accuracy is difficult to pinpoint as our annotation on NBA does not
+ contain detailed intermediate reasoning annotations. However, prior work (Fan et al., 2023) suggests
+                                                                       569
+                                        Rule           Setting       R(r)    P(r)
+                                                        0-shot        0.00   N/A
+                             Over 38 rule
+                                                        1-shot        0.35   0.76
+                                                        0-shot        0.00   N/A
+                             Salary consumption
+                                                        1-shot        0.23   0.20
+
+                               Table 8: 0-shot and 1-shot rule-wise comparison.
+
+
+that if the in-context example is “easier” than the target problem, the example can inadvertently degrade
+performance—a plausible explanation for why accuracy drops even as precision and recall improve.
+
+D.2.3   Does Rule Representation Matter?
+In the airline and tax domains, some rules are represented as Markdown tables. To test whether repre-
+sentation format affects performance, we convert these tabular rules into textual “if-then” statements.
+Table 9 shows that converting tabular rules into text improves R(r), but has little impact on other metrics,
+including Acc(t).
+
+                                                   Airline                        Tax
+               Models          Setting
+                                          AC(t)     R(t)     Acc(t)     AC(t)     R(t)   Acc(t)
+                                Table     0.764    0.558      0.01      0.834   0.989      0.01
+               Llama 70B
+                                Text      0.764    0.582      0.01      0.814   0.991      0.00
+                                Table     0.636    0.586      0.01      0.888   0.998      0.10
+               Qwen 72B
+                                Text      0.748    0.633      0.02      0.859   0.996      0.01
+                                Table     0.854    0.604      0.03      0.923   0.999      0.16
+               Llama 405B
+                                Text      0.835    0.587      0.07      0.919   0.998      0.05
+                                Table     0.930    0.702      0.04      0.964   1.000      0.32
+               Claude-3.5
+                                Text      0.937    0.705      0.06      0.971   1.000      0.33
+                                Table     0.862    0.616      0.02      0.965   1.000      0.42
+               GPT-4o
+                                Text      0.864    0.669      0.03      0.960   1.000      0.33
+
+                    Table 9: Results of different LLMs given different rule representations.
+
+
+
+D.2.4   Do Distractive Rules Matter?
+An essential aspect of rule-following involves identifying which rules are relevant to the current problem.
+In our experiments, all domain-specific rules are provided in the prompt, leaving it to the LLMs to
+determine which ones should be applied. To assess the extent to which irrelevant rules detrimentally affect
+performance, we focus on the tax scenario. In this domain, we can introduce additional tax forms that
+contain only zero values, effectively rendering any corresponding rules irrelevant. Despite these rules
+being unnecessary, their mere presence may mislead LLMs into treating them as important.
+   To isolate the effect of these distractive rules from the influence of increased context length, we also
+create a “Placeholder” setting. In this setting, we replace the distractive rules with an equivalent amount
+of meaningless tokens that do not correspond to any rules. By comparing performance under these two
+conditions, we can distinguish between the impact of irrelevant rules and the general challenge posed by a
+longer input.
+   As shown in Figure 8, the presence of distractive (irrelevant) rules significantly degrades LLM perfor-
+mance, while increasing context length using meaningless placeholders results in only a minor perfor-
+mance drop. These findings suggest that LLMs remain vulnerable to distraction, which undermines their
+reliability when confronted with superfluous, yet superficially valid, rules.
+                                                      570
+                                                                                                      0.7
+              Standard
+     1.0      Distractor                               1.0
+                                                                                                      0.6
+              Placeholder
+     0.9                                               0.9                                            0.5
+                                                                                                      0.4
+
+
+
+
+                                                                                                  Acc
+  PC
+
+
+
+
+                                                   PR
+     0.8                                               0.8                                            0.3
+                                                                                                      0.2
+     0.7                                               0.7
+                                                                                                      0.1
+     0.6 B                                            0.6 B                                          0.0 B
+        .1 70 .5 72B .1 405B Sonnet GPT-4o               .1 70 .5 72B .1 405B Sonnet GPT-4o             .1 70 .5 72B .1 405B Sonnet GPT-4o
+ Llama-3 Qwen-2Llama-3Claude-3.5                  Llama-3 Qwen-2Llama-3Claude-3.5                Llama-3 Qwen-2Llama-3Claude-3.5
+
+              (a) Correctness                                     (b) Recall                                       (c) Accuracy
+
+Figure 8: The effect of distractive rules and context length. The “Standard” mode refers to the default setting of
+Level 1 tax problems, the “Distractor” mode appends nullified forms after the “Standard” input, and the “Placeholder”
+mode adds meaningless tokens on space lines. Distractive rules lead to a significant drop on the performances of all
+LLMs, while meaningless tokens make little difference to the performance.
+
+
+D.2.5      Can Tool Augmentation Help?
+In Appendix D.2.1, we notice that only near-perfect application correctness AC(t) can lead to significant
+accuracy improvement. As the most simple way to reduce errors, especially in mathematical and logical
+operations, is to introduce external tools, we wonder to what extent external tools can help in our
+rule-guided reasoning tasks.
+   Following program of thoughts (Chen et al., 2023) prompting, we ask our LLMs to write Python code
+to calculate the answer on airline bag fee tasks by defining a solution() function and returning the
+total_cost variable, and the execution result of solution() function is viewed as the predicted answer.
+In this way, the Python interpreter can be viewed as an oracle tool for mathematical and logical calculation.
+To ensure the correct format of response, we use the 1-shot setting, so we compare the additional results
+with the original 1-shot results in Table 3 as follows:
+
+                                                                       Level 1                          Level 2
+                     Models                  Setting
+                                                             AC(t)       R(t)      Acc(t)     AC(t)         R(t)    Acc(t)
+                                       1-shot Default        0.809      0.787       0.17      0.827     0.801        0.07
+                     Llama 70B
+                                      Tool Augmented         0.863      0.882       0.34      0.827     0.887        0.18
+                                       1-shot Default        0.836      0.908       0.19      0.818     0.901        0.10
+                     Qwen 72B
+                                      Tool Augmented         0.939      0.899       0.42      0.946     0.899        0.26
+                                       1-shot Default        0.922      0.885       0.32      0.875     0.853        0.16
+                     GPT-4o
+                                      Tool Augmented         0.939      0.914       0.44      0.937     0.940        0.33
+
+                            Table 10: Results of different LLMs with tool augmentation on airline tasks.
+
+
+   As can be seen from these results, when provided with oracle math and logic tools, LLMs can achieve
+a significant performance boost in terms of accuracy Acc(t). However, even provided with such tools,
+LLMs are far from being able to resolve our rule-guided reasoning tasks. We observe non-perfect recall
+R(t) and correctness AC(t), which indicates that LLMs still make mistakes in generated codes.
+
+D.2.6      Summary of Factors that Influence Rule-Guided Following
+In summary, various factors, such as rule complexity, the presence of distractive information, and
+the difficulty gap between in-context examples and target problems, can profoundly influence LLM
+performance. Even when LLMs succeed in simpler conditions, challenges like complex mathematical
+reasoning, large amounts of extraneous rules, and non-ideal in-context samples can severely limit their
+effectiveness on RULE A RENA problems.
+                                                                      571
+E    LLM Prompts
+Airline. The prompt template we use in airline domain is as follows.
+System Prompt: You are a helpful assistant at American Airlines .
+
+User Prompt: You are given the information of a passenger , his / her items , his / her special needs , and the
+policies of American Airlines . You should compute the total cost ( including the flight ticket fee , checked
+bag fees , cost of special needs ) according to the policies for the passenger . The policies of American
+Airlines are as follows :
+
+< reference_rules >
+
+< user_query > Compute the total cost for him step by step ( don ' t omit any bag ) and end your response with
+" The total cost is $xxx ." ( xxx is a number )
+Your response :
+
+
+
+NBA. The prompt template we use in NBA domain is as follows.
+System Prompt: You are a helpful NBA team consultant .
+
+User Prompt: You are given rules in NBA Collective Bargaining Agreement and the information about some teams
+and players . Then you will be given a list of operations , each of which desribes how some teams conduct
+some transaction . You should determine whether each operation complies with the given rules .
+
+Assume :
+* the Salary Cap for the prior (2023 -24) Salary Cap Year is $136 ,000 ,000;
+* the Average Player Salary for the prior (2023 -24) Salary Cap Year is $9 ,700 ,000;
+* the Salary Cap for the current (2024 -25) NBA Salary Cap Year is $140 ,588 ,000;
+* the Luxury Tax is $170 ,814 ,000;
+* the First Apron Level is $178 ,132 ,000;
+* the Second Apron Level is $188 ,931 ,000;
+* the Team Salary of each team listed under " Team Situations :" do not include the amount of contracts that
+expire at the end of 2023 -2024 Salary Cap Year .
+
+Reference Rules in NBA Collective Bargaining Agreement :
+
+< reference_rules >
+
+Decide whether any operation by any team violate the rules :
+
+< user_query >
+
+Analyze the described operations and explicitly state the type of Salary Cap Exceptions if you think the
+exception should be involved . Conclude your response with :
+* " Answer : False ." if there is no violation to the rules ;
+* " Answer : True . Illegal Operation : X. Problematic Team : Y ." if Team Y in Operation X violates the rules .
+Both X and Y should be a single capital letter as A/B/C /...
+Your response :
+
+
+
+Tax. The prompt template we use in tax domain is as follows, where “<irs_forms>” includes both form
+instructions and user query information.
+System Prompt: You are a helpful US taxation consultant .
+
+User Prompt: You are given several forms used to report US income tax and the instructions or rules about how
+to fill the forms . Then you will be given the income and / or payment information about a tax payer According
+to the given information . You should calculate the income tax owed by this payer .
+
+IRS Forms for the tax payer :
+
+< irs_forms >
+
+Calculate the tax owed by the payer step - by - step according to the information provided by the forms . You
+should calculate all fields marked with [ __ ]. DO NOT round numbers without explicit instructions . End your
+response with :
+1. " The total tax owed is $xxx ." ( xxx is a number ) if there is tax owed .
+2. " The total tax overpaid is $xxx ." ( xxx is a number ) if there is tax overpaid ( and should be refunded ).
+Your response :
+
+
+
+
+                                                         572
+

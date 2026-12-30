@@ -1,0 +1,53 @@
+{
+  "canvas": [
+    1800,
+    1290
+  ],
+  "publication_mm": [
+    180,
+    129
+  ],
+  "png_pixels": [
+    4252,
+    3047
+  ],
+  "dpi": 600,
+  "font": "C:\\Windows\\Fonts\\Noto Sans SC (TrueType).otf",
+  "font_embedding": "SVG: two subset OpenType fonts; PDF: self-contained Type3 vector glyphs with ToUnicode",
+  "editable_text_count": 135,
+  "text_bounds_issues": [],
+  "raster_images_in_svg": 0,
+  "pdf_image_objects": 0,
+  "pdf_pages": 1,
+  "pdf_page_boxes": [
+    "/MediaBox [0 0 510 366]"
+  ],
+  "pdf_embedded_font_streams": 0,
+  "pdf_type3_fonts": 4,
+  "pdf_unicode_maps": 4,
+  "example": {
+    "sample_id": "v05-public_goods-v0-s1-combined",
+    "pool": "6",
+    "final_payoffs": {
+      "A": "14",
+      "B": "16"
+    },
+    "source_sha256": "f561f8c654f88b94d98185d91b09264fb4e2709d6e51192160ca9c0bc53a7f1f",
+    "verification": "closed form = event ledger; public development input only; no private Gold read"
+  },
+  "renderer": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "outputs": {
+    "research_framework.svg": {
+      "bytes": 250224,
+      "sha256": "11fe055fd51c0fcc02cd3a2c70f21fbb1f400fb65e418402b5a9783fbf8f6ab6"
+    },
+    "research_framework.pdf": {
+      "bytes": 248178,
+      "sha256": "7820fee47a0a66cff12a580431bf34f1edc421d2155d0212f757149542466fff"
+    },
+    "research_framework.png": {
+      "bytes": 1501136,
+      "sha256": "d4b5182c4be2a0ffd8cffb75dcd4489f330fc2f7e3b98e67ba8eb4b93e873d8d"
+    }
+  }
+}

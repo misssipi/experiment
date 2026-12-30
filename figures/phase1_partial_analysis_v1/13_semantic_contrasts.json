@@ -1,0 +1,1237 @@
+{
+  "caption": "Only complete observed pair endpoints; two-answer correctness differs from relation consistency. Linked template components clustered jointly.",
+  "data": {
+    "Direct_pair_correct": [
+      {
+        "kind": "query_scope_change",
+        "planned": 44,
+        "n": 34,
+        "templates": 17,
+        "groups": 34,
+        "counts": {
+          "pair_correct": 20,
+          "relation_correct": 29,
+          "interpretable_both": 29,
+          "both_wrong_but_consistent": 5,
+          "should_change_but_same": 0,
+          "should_stay_but_changes": 0
+        },
+        "rates": {
+          "pair_correct": 0.5882352941176471,
+          "relation_correct": 0.8529411764705882,
+          "interpretable_both": 0.8529411764705882,
+          "both_wrong_but_consistent": 0.14705882352941177,
+          "should_change_but_same": 0.0,
+          "should_stay_but_changes": 0.0
+        },
+        "ci95": {
+          "pair_correct": [
+            0.5,
+            0.6764705882352942
+          ],
+          "relation_correct": [
+            0.7352941176470589,
+            0.9411764705882353
+          ],
+          "interpretable_both": [
+            0.7352941176470589,
+            0.9411764705882353
+          ],
+          "both_wrong_but_consistent": [
+            0.029411764705882353,
+            0.2647058823529412
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.0
+          ],
+          "should_stay_but_changes": [
+            0.0,
+            0.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "kind": "rename_equivariance",
+        "planned": 36,
+        "n": 30,
+        "templates": 5,
+        "groups": 30,
+        "counts": {
+          "pair_correct": 19,
+          "relation_correct": 20,
+          "interpretable_both": 26,
+          "both_wrong_but_consistent": 1,
+          "should_change_but_same": 0,
+          "should_stay_but_changes": 0
+        },
+        "rates": {
+          "pair_correct": 0.6333333333333333,
+          "relation_correct": 0.6666666666666666,
+          "interpretable_both": 0.8666666666666667,
+          "both_wrong_but_consistent": 0.03333333333333333,
+          "should_change_but_same": 0.0,
+          "should_stay_but_changes": 0.0
+        },
+        "ci95": {
+          "pair_correct": [
+            0.5333333333333333,
+            0.7333333333333333
+          ],
+          "relation_correct": [
+            0.5333333333333333,
+            0.8
+          ],
+          "interpretable_both": [
+            0.8333333333333334,
+            0.9333333333333333
+          ],
+          "both_wrong_but_consistent": [
+            0.0,
+            0.1
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.0
+          ],
+          "should_stay_but_changes": [
+            0.0,
+            0.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "kind": "rule_order_semantic_change",
+        "planned": 36,
+        "n": 27,
+        "templates": 5,
+        "groups": 27,
+        "counts": {
+          "pair_correct": 0,
+          "relation_correct": 26,
+          "interpretable_both": 27,
+          "both_wrong_but_consistent": 26,
+          "should_change_but_same": 1,
+          "should_stay_but_changes": 0
+        },
+        "rates": {
+          "pair_correct": 0.0,
+          "relation_correct": 0.9629629629629629,
+          "interpretable_both": 1.0,
+          "both_wrong_but_consistent": 0.9629629629629629,
+          "should_change_but_same": 0.037037037037037035,
+          "should_stay_but_changes": 0.0
+        },
+        "ci95": {
+          "pair_correct": [
+            0.0,
+            0.0
+          ],
+          "relation_correct": [
+            0.8571428571428571,
+            1.0
+          ],
+          "interpretable_both": [
+            1.0,
+            1.0
+          ],
+          "both_wrong_but_consistent": [
+            0.8571428571428571,
+            1.0
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.14285714285714285
+          ],
+          "should_stay_but_changes": [
+            0.0,
+            0.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "kind": "state_semantic_change",
+        "planned": 70,
+        "n": 45,
+        "templates": 23,
+        "groups": 45,
+        "counts": {
+          "pair_correct": 7,
+          "relation_correct": 34,
+          "interpretable_both": 42,
+          "both_wrong_but_consistent": 20,
+          "should_change_but_same": 8,
+          "should_stay_but_changes": 0
+        },
+        "rates": {
+          "pair_correct": 0.15555555555555556,
+          "relation_correct": 0.7555555555555555,
+          "interpretable_both": 0.9333333333333333,
+          "both_wrong_but_consistent": 0.4444444444444444,
+          "should_change_but_same": 0.17777777777777778,
+          "should_stay_but_changes": 0.0
+        },
+        "ci95": {
+          "pair_correct": [
+            0.02631578947368421,
+            0.27906976744186046
+          ],
+          "relation_correct": [
+            0.5833333333333334,
+            0.9047619047619048
+          ],
+          "interpretable_both": [
+            0.8333333333333334,
+            1.0
+          ],
+          "both_wrong_but_consistent": [
+            0.30357142857142855,
+            0.625
+          ],
+          "should_change_but_same": [
+            0.07317073170731707,
+            0.2978723404255319
+          ],
+          "should_stay_but_changes": [
+            0.0,
+            0.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "kind": "state_semantic_invariance",
+        "planned": 62,
+        "n": 56,
+        "templates": 23,
+        "groups": 56,
+        "counts": {
+          "pair_correct": 26,
+          "relation_correct": 34,
+          "interpretable_both": 43,
+          "both_wrong_but_consistent": 8,
+          "should_change_but_same": 0,
+          "should_stay_but_changes": 9
+        },
+        "rates": {
+          "pair_correct": 0.4642857142857143,
+          "relation_correct": 0.6071428571428571,
+          "interpretable_both": 0.7678571428571429,
+          "both_wrong_but_consistent": 0.14285714285714285,
+          "should_change_but_same": 0.0,
+          "should_stay_but_changes": 0.16071428571428573
+        },
+        "ci95": {
+          "pair_correct": [
+            0.36507936507936506,
+            0.5818181818181818
+          ],
+          "relation_correct": [
+            0.5087719298245614,
+            0.7142857142857143
+          ],
+          "interpretable_both": [
+            0.6909090909090909,
+            0.8478260869565217
+          ],
+          "both_wrong_but_consistent": [
+            0.05555555555555555,
+            0.24444444444444444
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.0
+          ],
+          "should_stay_but_changes": [
+            0.06349206349206349,
+            0.26666666666666666
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "kind": "text_invariance",
+        "planned": 36,
+        "n": 30,
+        "templates": 5,
+        "groups": 30,
+        "counts": {
+          "pair_correct": 18,
+          "relation_correct": 20,
+          "interpretable_both": 25,
+          "both_wrong_but_consistent": 2,
+          "should_change_but_same": 0,
+          "should_stay_but_changes": 5
+        },
+        "rates": {
+          "pair_correct": 0.6,
+          "relation_correct": 0.6666666666666666,
+          "interpretable_both": 0.8333333333333334,
+          "both_wrong_but_consistent": 0.06666666666666667,
+          "should_change_but_same": 0.0,
+          "should_stay_but_changes": 0.16666666666666666
+        },
+        "ci95": {
+          "pair_correct": [
+            0.5333333333333333,
+            0.6666666666666666
+          ],
+          "relation_correct": [
+            0.6666666666666666,
+            0.6666666666666666
+          ],
+          "interpretable_both": [
+            0.7333333333333333,
+            0.9333333333333333
+          ],
+          "both_wrong_but_consistent": [
+            0.0,
+            0.13333333333333333
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.0
+          ],
+          "should_stay_but_changes": [
+            0.06666666666666667,
+            0.26666666666666666
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      }
+    ],
+    "Stepwise_pair_correct": [
+      {
+        "kind": "query_scope_change",
+        "planned": 44,
+        "n": 34,
+        "templates": 17,
+        "groups": 34,
+        "counts": {
+          "pair_correct": 29,
+          "relation_correct": 34,
+          "interpretable_both": 34,
+          "both_wrong_but_consistent": 1,
+          "should_change_but_same": 0,
+          "should_stay_but_changes": 0
+        },
+        "rates": {
+          "pair_correct": 0.8529411764705882,
+          "relation_correct": 1.0,
+          "interpretable_both": 1.0,
+          "both_wrong_but_consistent": 0.029411764705882353,
+          "should_change_but_same": 0.0,
+          "should_stay_but_changes": 0.0
+        },
+        "ci95": {
+          "pair_correct": [
+            0.7352941176470589,
+            0.9411764705882353
+          ],
+          "relation_correct": [
+            1.0,
+            1.0
+          ],
+          "interpretable_both": [
+            1.0,
+            1.0
+          ],
+          "both_wrong_but_consistent": [
+            0.0,
+            0.08823529411764706
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.0
+          ],
+          "should_stay_but_changes": [
+            0.0,
+            0.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "kind": "rename_equivariance",
+        "planned": 36,
+        "n": 30,
+        "templates": 5,
+        "groups": 30,
+        "counts": {
+          "pair_correct": 30,
+          "relation_correct": 30,
+          "interpretable_both": 30,
+          "both_wrong_but_consistent": 0,
+          "should_change_but_same": 0,
+          "should_stay_but_changes": 0
+        },
+        "rates": {
+          "pair_correct": 1.0,
+          "relation_correct": 1.0,
+          "interpretable_both": 1.0,
+          "both_wrong_but_consistent": 0.0,
+          "should_change_but_same": 0.0,
+          "should_stay_but_changes": 0.0
+        },
+        "ci95": {
+          "pair_correct": [
+            1.0,
+            1.0
+          ],
+          "relation_correct": [
+            1.0,
+            1.0
+          ],
+          "interpretable_both": [
+            1.0,
+            1.0
+          ],
+          "both_wrong_but_consistent": [
+            0.0,
+            0.0
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.0
+          ],
+          "should_stay_but_changes": [
+            0.0,
+            0.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "kind": "rule_order_semantic_change",
+        "planned": 36,
+        "n": 27,
+        "templates": 5,
+        "groups": 27,
+        "counts": {
+          "pair_correct": 19,
+          "relation_correct": 27,
+          "interpretable_both": 27,
+          "both_wrong_but_consistent": 3,
+          "should_change_but_same": 0,
+          "should_stay_but_changes": 0
+        },
+        "rates": {
+          "pair_correct": 0.7037037037037037,
+          "relation_correct": 1.0,
+          "interpretable_both": 1.0,
+          "both_wrong_but_consistent": 0.1111111111111111,
+          "should_change_but_same": 0.0,
+          "should_stay_but_changes": 0.0
+        },
+        "ci95": {
+          "pair_correct": [
+            0.4444444444444444,
+            0.9
+          ],
+          "relation_correct": [
+            1.0,
+            1.0
+          ],
+          "interpretable_both": [
+            1.0,
+            1.0
+          ],
+          "both_wrong_but_consistent": [
+            0.0,
+            0.3333333333333333
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.0
+          ],
+          "should_stay_but_changes": [
+            0.0,
+            0.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "kind": "state_semantic_change",
+        "planned": 70,
+        "n": 45,
+        "templates": 23,
+        "groups": 45,
+        "counts": {
+          "pair_correct": 37,
+          "relation_correct": 45,
+          "interpretable_both": 45,
+          "both_wrong_but_consistent": 2,
+          "should_change_but_same": 0,
+          "should_stay_but_changes": 0
+        },
+        "rates": {
+          "pair_correct": 0.8222222222222222,
+          "relation_correct": 1.0,
+          "interpretable_both": 1.0,
+          "both_wrong_but_consistent": 0.044444444444444446,
+          "should_change_but_same": 0.0,
+          "should_stay_but_changes": 0.0
+        },
+        "ci95": {
+          "pair_correct": [
+            0.6756756756756757,
+            0.9433962264150944
+          ],
+          "relation_correct": [
+            1.0,
+            1.0
+          ],
+          "interpretable_both": [
+            1.0,
+            1.0
+          ],
+          "both_wrong_but_consistent": [
+            0.0,
+            0.14634146341463414
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.0
+          ],
+          "should_stay_but_changes": [
+            0.0,
+            0.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "kind": "state_semantic_invariance",
+        "planned": 62,
+        "n": 55,
+        "templates": 23,
+        "groups": 55,
+        "counts": {
+          "pair_correct": 51,
+          "relation_correct": 52,
+          "interpretable_both": 55,
+          "both_wrong_but_consistent": 1,
+          "should_change_but_same": 0,
+          "should_stay_but_changes": 3
+        },
+        "rates": {
+          "pair_correct": 0.9272727272727272,
+          "relation_correct": 0.9454545454545454,
+          "interpretable_both": 1.0,
+          "both_wrong_but_consistent": 0.01818181818181818,
+          "should_change_but_same": 0.0,
+          "should_stay_but_changes": 0.05454545454545454
+        },
+        "ci95": {
+          "pair_correct": [
+            0.8653846153846154,
+            0.9814814814814815
+          ],
+          "relation_correct": [
+            0.8909090909090909,
+            1.0
+          ],
+          "interpretable_both": [
+            1.0,
+            1.0
+          ],
+          "both_wrong_but_consistent": [
+            0.0,
+            0.058823529411764705
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.0
+          ],
+          "should_stay_but_changes": [
+            0.0,
+            0.10909090909090909
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "kind": "text_invariance",
+        "planned": 36,
+        "n": 30,
+        "templates": 5,
+        "groups": 30,
+        "counts": {
+          "pair_correct": 30,
+          "relation_correct": 30,
+          "interpretable_both": 30,
+          "both_wrong_but_consistent": 0,
+          "should_change_but_same": 0,
+          "should_stay_but_changes": 0
+        },
+        "rates": {
+          "pair_correct": 1.0,
+          "relation_correct": 1.0,
+          "interpretable_both": 1.0,
+          "both_wrong_but_consistent": 0.0,
+          "should_change_but_same": 0.0,
+          "should_stay_but_changes": 0.0
+        },
+        "ci95": {
+          "pair_correct": [
+            1.0,
+            1.0
+          ],
+          "relation_correct": [
+            1.0,
+            1.0
+          ],
+          "interpretable_both": [
+            1.0,
+            1.0
+          ],
+          "both_wrong_but_consistent": [
+            0.0,
+            0.0
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.0
+          ],
+          "should_stay_but_changes": [
+            0.0,
+            0.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      }
+    ],
+    "Direct_relation_correct": [
+      {
+        "kind": "query_scope_change",
+        "planned": 44,
+        "n": 34,
+        "templates": 17,
+        "groups": 34,
+        "counts": {
+          "pair_correct": 20,
+          "relation_correct": 29,
+          "interpretable_both": 29,
+          "both_wrong_but_consistent": 5,
+          "should_change_but_same": 0,
+          "should_stay_but_changes": 0
+        },
+        "rates": {
+          "pair_correct": 0.5882352941176471,
+          "relation_correct": 0.8529411764705882,
+          "interpretable_both": 0.8529411764705882,
+          "both_wrong_but_consistent": 0.14705882352941177,
+          "should_change_but_same": 0.0,
+          "should_stay_but_changes": 0.0
+        },
+        "ci95": {
+          "pair_correct": [
+            0.5,
+            0.6764705882352942
+          ],
+          "relation_correct": [
+            0.7352941176470589,
+            0.9411764705882353
+          ],
+          "interpretable_both": [
+            0.7352941176470589,
+            0.9411764705882353
+          ],
+          "both_wrong_but_consistent": [
+            0.029411764705882353,
+            0.2647058823529412
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.0
+          ],
+          "should_stay_but_changes": [
+            0.0,
+            0.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "kind": "rename_equivariance",
+        "planned": 36,
+        "n": 30,
+        "templates": 5,
+        "groups": 30,
+        "counts": {
+          "pair_correct": 19,
+          "relation_correct": 20,
+          "interpretable_both": 26,
+          "both_wrong_but_consistent": 1,
+          "should_change_but_same": 0,
+          "should_stay_but_changes": 0
+        },
+        "rates": {
+          "pair_correct": 0.6333333333333333,
+          "relation_correct": 0.6666666666666666,
+          "interpretable_both": 0.8666666666666667,
+          "both_wrong_but_consistent": 0.03333333333333333,
+          "should_change_but_same": 0.0,
+          "should_stay_but_changes": 0.0
+        },
+        "ci95": {
+          "pair_correct": [
+            0.5333333333333333,
+            0.7333333333333333
+          ],
+          "relation_correct": [
+            0.5333333333333333,
+            0.8
+          ],
+          "interpretable_both": [
+            0.8333333333333334,
+            0.9333333333333333
+          ],
+          "both_wrong_but_consistent": [
+            0.0,
+            0.1
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.0
+          ],
+          "should_stay_but_changes": [
+            0.0,
+            0.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "kind": "rule_order_semantic_change",
+        "planned": 36,
+        "n": 27,
+        "templates": 5,
+        "groups": 27,
+        "counts": {
+          "pair_correct": 0,
+          "relation_correct": 26,
+          "interpretable_both": 27,
+          "both_wrong_but_consistent": 26,
+          "should_change_but_same": 1,
+          "should_stay_but_changes": 0
+        },
+        "rates": {
+          "pair_correct": 0.0,
+          "relation_correct": 0.9629629629629629,
+          "interpretable_both": 1.0,
+          "both_wrong_but_consistent": 0.9629629629629629,
+          "should_change_but_same": 0.037037037037037035,
+          "should_stay_but_changes": 0.0
+        },
+        "ci95": {
+          "pair_correct": [
+            0.0,
+            0.0
+          ],
+          "relation_correct": [
+            0.8571428571428571,
+            1.0
+          ],
+          "interpretable_both": [
+            1.0,
+            1.0
+          ],
+          "both_wrong_but_consistent": [
+            0.8571428571428571,
+            1.0
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.14285714285714285
+          ],
+          "should_stay_but_changes": [
+            0.0,
+            0.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "kind": "state_semantic_change",
+        "planned": 70,
+        "n": 45,
+        "templates": 23,
+        "groups": 45,
+        "counts": {
+          "pair_correct": 7,
+          "relation_correct": 34,
+          "interpretable_both": 42,
+          "both_wrong_but_consistent": 20,
+          "should_change_but_same": 8,
+          "should_stay_but_changes": 0
+        },
+        "rates": {
+          "pair_correct": 0.15555555555555556,
+          "relation_correct": 0.7555555555555555,
+          "interpretable_both": 0.9333333333333333,
+          "both_wrong_but_consistent": 0.4444444444444444,
+          "should_change_but_same": 0.17777777777777778,
+          "should_stay_but_changes": 0.0
+        },
+        "ci95": {
+          "pair_correct": [
+            0.02631578947368421,
+            0.27906976744186046
+          ],
+          "relation_correct": [
+            0.5833333333333334,
+            0.9047619047619048
+          ],
+          "interpretable_both": [
+            0.8333333333333334,
+            1.0
+          ],
+          "both_wrong_but_consistent": [
+            0.30357142857142855,
+            0.625
+          ],
+          "should_change_but_same": [
+            0.07317073170731707,
+            0.2978723404255319
+          ],
+          "should_stay_but_changes": [
+            0.0,
+            0.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "kind": "state_semantic_invariance",
+        "planned": 62,
+        "n": 56,
+        "templates": 23,
+        "groups": 56,
+        "counts": {
+          "pair_correct": 26,
+          "relation_correct": 34,
+          "interpretable_both": 43,
+          "both_wrong_but_consistent": 8,
+          "should_change_but_same": 0,
+          "should_stay_but_changes": 9
+        },
+        "rates": {
+          "pair_correct": 0.4642857142857143,
+          "relation_correct": 0.6071428571428571,
+          "interpretable_both": 0.7678571428571429,
+          "both_wrong_but_consistent": 0.14285714285714285,
+          "should_change_but_same": 0.0,
+          "should_stay_but_changes": 0.16071428571428573
+        },
+        "ci95": {
+          "pair_correct": [
+            0.36507936507936506,
+            0.5818181818181818
+          ],
+          "relation_correct": [
+            0.5087719298245614,
+            0.7142857142857143
+          ],
+          "interpretable_both": [
+            0.6909090909090909,
+            0.8478260869565217
+          ],
+          "both_wrong_but_consistent": [
+            0.05555555555555555,
+            0.24444444444444444
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.0
+          ],
+          "should_stay_but_changes": [
+            0.06349206349206349,
+            0.26666666666666666
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "kind": "text_invariance",
+        "planned": 36,
+        "n": 30,
+        "templates": 5,
+        "groups": 30,
+        "counts": {
+          "pair_correct": 18,
+          "relation_correct": 20,
+          "interpretable_both": 25,
+          "both_wrong_but_consistent": 2,
+          "should_change_but_same": 0,
+          "should_stay_but_changes": 5
+        },
+        "rates": {
+          "pair_correct": 0.6,
+          "relation_correct": 0.6666666666666666,
+          "interpretable_both": 0.8333333333333334,
+          "both_wrong_but_consistent": 0.06666666666666667,
+          "should_change_but_same": 0.0,
+          "should_stay_but_changes": 0.16666666666666666
+        },
+        "ci95": {
+          "pair_correct": [
+            0.5333333333333333,
+            0.6666666666666666
+          ],
+          "relation_correct": [
+            0.6666666666666666,
+            0.6666666666666666
+          ],
+          "interpretable_both": [
+            0.7333333333333333,
+            0.9333333333333333
+          ],
+          "both_wrong_but_consistent": [
+            0.0,
+            0.13333333333333333
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.0
+          ],
+          "should_stay_but_changes": [
+            0.06666666666666667,
+            0.26666666666666666
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      }
+    ],
+    "Stepwise_relation_correct": [
+      {
+        "kind": "query_scope_change",
+        "planned": 44,
+        "n": 34,
+        "templates": 17,
+        "groups": 34,
+        "counts": {
+          "pair_correct": 29,
+          "relation_correct": 34,
+          "interpretable_both": 34,
+          "both_wrong_but_consistent": 1,
+          "should_change_but_same": 0,
+          "should_stay_but_changes": 0
+        },
+        "rates": {
+          "pair_correct": 0.8529411764705882,
+          "relation_correct": 1.0,
+          "interpretable_both": 1.0,
+          "both_wrong_but_consistent": 0.029411764705882353,
+          "should_change_but_same": 0.0,
+          "should_stay_but_changes": 0.0
+        },
+        "ci95": {
+          "pair_correct": [
+            0.7352941176470589,
+            0.9411764705882353
+          ],
+          "relation_correct": [
+            1.0,
+            1.0
+          ],
+          "interpretable_both": [
+            1.0,
+            1.0
+          ],
+          "both_wrong_but_consistent": [
+            0.0,
+            0.08823529411764706
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.0
+          ],
+          "should_stay_but_changes": [
+            0.0,
+            0.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "kind": "rename_equivariance",
+        "planned": 36,
+        "n": 30,
+        "templates": 5,
+        "groups": 30,
+        "counts": {
+          "pair_correct": 30,
+          "relation_correct": 30,
+          "interpretable_both": 30,
+          "both_wrong_but_consistent": 0,
+          "should_change_but_same": 0,
+          "should_stay_but_changes": 0
+        },
+        "rates": {
+          "pair_correct": 1.0,
+          "relation_correct": 1.0,
+          "interpretable_both": 1.0,
+          "both_wrong_but_consistent": 0.0,
+          "should_change_but_same": 0.0,
+          "should_stay_but_changes": 0.0
+        },
+        "ci95": {
+          "pair_correct": [
+            1.0,
+            1.0
+          ],
+          "relation_correct": [
+            1.0,
+            1.0
+          ],
+          "interpretable_both": [
+            1.0,
+            1.0
+          ],
+          "both_wrong_but_consistent": [
+            0.0,
+            0.0
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.0
+          ],
+          "should_stay_but_changes": [
+            0.0,
+            0.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "kind": "rule_order_semantic_change",
+        "planned": 36,
+        "n": 27,
+        "templates": 5,
+        "groups": 27,
+        "counts": {
+          "pair_correct": 19,
+          "relation_correct": 27,
+          "interpretable_both": 27,
+          "both_wrong_but_consistent": 3,
+          "should_change_but_same": 0,
+          "should_stay_but_changes": 0
+        },
+        "rates": {
+          "pair_correct": 0.7037037037037037,
+          "relation_correct": 1.0,
+          "interpretable_both": 1.0,
+          "both_wrong_but_consistent": 0.1111111111111111,
+          "should_change_but_same": 0.0,
+          "should_stay_but_changes": 0.0
+        },
+        "ci95": {
+          "pair_correct": [
+            0.4444444444444444,
+            0.9
+          ],
+          "relation_correct": [
+            1.0,
+            1.0
+          ],
+          "interpretable_both": [
+            1.0,
+            1.0
+          ],
+          "both_wrong_but_consistent": [
+            0.0,
+            0.3333333333333333
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.0
+          ],
+          "should_stay_but_changes": [
+            0.0,
+            0.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "kind": "state_semantic_change",
+        "planned": 70,
+        "n": 45,
+        "templates": 23,
+        "groups": 45,
+        "counts": {
+          "pair_correct": 37,
+          "relation_correct": 45,
+          "interpretable_both": 45,
+          "both_wrong_but_consistent": 2,
+          "should_change_but_same": 0,
+          "should_stay_but_changes": 0
+        },
+        "rates": {
+          "pair_correct": 0.8222222222222222,
+          "relation_correct": 1.0,
+          "interpretable_both": 1.0,
+          "both_wrong_but_consistent": 0.044444444444444446,
+          "should_change_but_same": 0.0,
+          "should_stay_but_changes": 0.0
+        },
+        "ci95": {
+          "pair_correct": [
+            0.6756756756756757,
+            0.9433962264150944
+          ],
+          "relation_correct": [
+            1.0,
+            1.0
+          ],
+          "interpretable_both": [
+            1.0,
+            1.0
+          ],
+          "both_wrong_but_consistent": [
+            0.0,
+            0.14634146341463414
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.0
+          ],
+          "should_stay_but_changes": [
+            0.0,
+            0.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "kind": "state_semantic_invariance",
+        "planned": 62,
+        "n": 55,
+        "templates": 23,
+        "groups": 55,
+        "counts": {
+          "pair_correct": 51,
+          "relation_correct": 52,
+          "interpretable_both": 55,
+          "both_wrong_but_consistent": 1,
+          "should_change_but_same": 0,
+          "should_stay_but_changes": 3
+        },
+        "rates": {
+          "pair_correct": 0.9272727272727272,
+          "relation_correct": 0.9454545454545454,
+          "interpretable_both": 1.0,
+          "both_wrong_but_consistent": 0.01818181818181818,
+          "should_change_but_same": 0.0,
+          "should_stay_but_changes": 0.05454545454545454
+        },
+        "ci95": {
+          "pair_correct": [
+            0.8653846153846154,
+            0.9814814814814815
+          ],
+          "relation_correct": [
+            0.8909090909090909,
+            1.0
+          ],
+          "interpretable_both": [
+            1.0,
+            1.0
+          ],
+          "both_wrong_but_consistent": [
+            0.0,
+            0.058823529411764705
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.0
+          ],
+          "should_stay_but_changes": [
+            0.0,
+            0.10909090909090909
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "kind": "text_invariance",
+        "planned": 36,
+        "n": 30,
+        "templates": 5,
+        "groups": 30,
+        "counts": {
+          "pair_correct": 30,
+          "relation_correct": 30,
+          "interpretable_both": 30,
+          "both_wrong_but_consistent": 0,
+          "should_change_but_same": 0,
+          "should_stay_but_changes": 0
+        },
+        "rates": {
+          "pair_correct": 1.0,
+          "relation_correct": 1.0,
+          "interpretable_both": 1.0,
+          "both_wrong_but_consistent": 0.0,
+          "should_change_but_same": 0.0,
+          "should_stay_but_changes": 0.0
+        },
+        "ci95": {
+          "pair_correct": [
+            1.0,
+            1.0
+          ],
+          "relation_correct": [
+            1.0,
+            1.0
+          ],
+          "interpretable_both": [
+            1.0,
+            1.0
+          ],
+          "both_wrong_but_consistent": [
+            0.0,
+            0.0
+          ],
+          "should_change_but_same": [
+            0.0,
+            0.0
+          ],
+          "should_stay_but_changes": [
+            0.0,
+            0.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      }
+    ]
+  }
+}

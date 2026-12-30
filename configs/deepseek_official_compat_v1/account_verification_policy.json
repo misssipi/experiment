@@ -1,0 +1,13 @@
+{
+  "shared_total_http_cap": 30,
+  "metadata_http_cap": 3,
+  "model_attempt_cap": 27,
+  "model_normal_calls": 24,
+  "cost_cap_cny": "1",
+  "metadata_endpoints": [
+    "GET https://api.deepseek.com/user/balance",
+    "GET https://api.deepseek.com/models"
+  ],
+  "balance_checks": "before and after; no unbounded polling",
+  "source": "docs/USER_DEEPSEEK_COMPAT_DIRECTIVE_20261214.md"
+}

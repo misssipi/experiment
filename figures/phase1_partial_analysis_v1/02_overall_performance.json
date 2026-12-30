@@ -1,0 +1,64 @@
+{
+  "caption": "DeepSeek observed performance: different estimands shown explicitly; n labels are received responses/pairs; 95% template-cluster intervals where estimable",
+  "data": {
+    "categories": [
+      "Overall micro",
+      "Core task macro",
+      "Auxiliary micro"
+    ],
+    "series": {
+      "Direct": [
+        {
+          "rate": 0.5886699507389163,
+          "ci95": [
+            0.5416666666666666,
+            0.636144578313253
+          ],
+          "n": 812
+        },
+        {
+          "rate": 0.3770756711224854,
+          "ci95": [
+            0.3156154089670122,
+            0.4391536823202245
+          ],
+          "n": 448
+        },
+        {
+          "rate": 0.9230769230769231,
+          "ci95": [
+            0.8934426229508197,
+            0.9489795918367347
+          ],
+          "n": 364
+        }
+      ],
+      "Stepwise": [
+        {
+          "rate": 0.9420468557336621,
+          "ci95": [
+            0.9148936170212766,
+            0.9639115250291036
+          ],
+          "n": 811
+        },
+        {
+          "rate": 0.9123080926359615,
+          "ci95": [
+            0.8731201218351418,
+            0.9464654816039686
+          ],
+          "n": 448
+        },
+        {
+          "rate": 0.9972451790633609,
+          "ci95": [
+            0.9915966386554622,
+            1.0
+          ],
+          "n": 363
+        }
+      ]
+    }
+  }
+}

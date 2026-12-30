@@ -1,0 +1,141 @@
+{
+  "version": "formal-A-v4-actual-billing-20261214",
+  "enabled": false,
+  "readiness": false,
+  "authorization_status": "pending_final_user_authorization",
+  "cohort_size": 6294,
+  "retained": 174,
+  "normal_calls": 6120,
+  "providers": {
+    "qianwen": {
+      "cost_cap_cny": "35",
+      "attempt_cap": 4440,
+      "rpm": 6
+    },
+    "deepseek_official": {
+      "cost_cap_cny": "100",
+      "attempt_cap": 2793,
+      "rpm": 6
+    }
+  },
+  "model_attempt_caps": {
+    "qianwen": 4440,
+    "deepseek_official": 2293
+  },
+  "metadata_attempt_cap": 500,
+  "attempt_cap": 7233,
+  "first_batch": {
+    "normal_calls": 120,
+    "attempt_cap": 160,
+    "cost_cap_cny": "5"
+  },
+  "history_formal_cny": "86.9411931",
+  "history_stage_cny": "88.2778535",
+  "original_history_formal_cny": "3.2811931",
+  "original_history_stage_cny": "4.6178535",
+  "additional_unattributed_pre_window_hold_cny": "83.66",
+  "formal_cumulative_cap_cny": "145",
+  "stage_cumulative_cap_cny": "150",
+  "rolling_funding": true,
+  "qianwen_minimum_balance_cny": "1",
+  "funding_review_every_qianwen_attempts": 50,
+  "verified_official_baseline_cny": "256.35",
+  "official_nominal_total_cny": "5.260564736489149263364175522",
+  "verified_nonholiday_dates": [
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31"
+  ],
+  "calibration": {
+    "qwen3.7-flash-2026-07-15|direct": {
+      "ratio": "0.2950086913334988825428358580",
+      "maxratio": "0.3189165574486675404106596767",
+      "outmean": "434.8333333333333333333333333",
+      "p95": "1266",
+      "meanbytes": "2349.083333333333333333333333"
+    },
+    "qwen3.7-flash-2026-07-15|step_by_step": {
+      "ratio": "0.2901161412657027731689973927",
+      "maxratio": "0.3127863390254060807996668055",
+      "outmean": "484.8333333333333333333333333",
+      "p95": "723",
+      "meanbytes": "2461.083333333333333333333333"
+    },
+    "deepseek-flash|direct": {
+      "ratio": "0.2895100925893078860548440881",
+      "maxratio": "0.3123634775010921799912625601",
+      "outmean": "18.25",
+      "p95": "25",
+      "meanbytes": "2349.083333333333333333333333"
+    },
+    "deepseek-flash|step_by_step": {
+      "ratio": "0.2848677750313208952696983036",
+      "maxratio": "0.3065389421074552269887546855",
+      "outmean": "118.8333333333333333333333333",
+      "p95": "202",
+      "meanbytes": "2461.083333333333333333333333"
+    },
+    "glm-5.1|direct": {
+      "ratio": "0.2889424952995849444818900990",
+      "maxratio": "0.3114897335080821319353429445",
+      "outmean": "65.08333333333333333333333333",
+      "p95": "171",
+      "meanbytes": "2349.083333333333333333333333"
+    },
+    "kimi-k2.6|direct": {
+      "ratio": "0.2824506012983788002412288481",
+      "maxratio": "0.3071210135430318916557448668",
+      "outmean": "16.41666666666666666666666667",
+      "p95": "24",
+      "meanbytes": "2349.083333333333333333333333"
+    }
+  },
+  "postprocessing_gold_permission": "explicit user permission: independent local scoring/statistics/errors/figures AFTER full collection; never inference/API",
+  "experimental_amendment": "Operational billing/funding/stop gate amendment after formal start; original full A research matrix restored; no scorer/prompt/data changes",
+  "pure_protocol_failures_do_not_stop": true,
+  "large_format_failure_rate_is_diagnostic_only": true,
+  "hash_scope": "configuration and public freeze at runtime; all44 checked offline; old result files immutable",
+  "hashes": {
+    "configs/formal_a_v4/cohort_requests.jsonl": "075f6146d349add6192c1f208bbe21802cb368fafc30eec9b8a9077bc2649560",
+    "configs/formal_a_v4/remaining_requests.jsonl": "944a062b2a49a536537cc3e671f43fbb83aa8c38821ef92650d44ec1a2fc975d",
+    "configs/formal_a_v4/retained_predictions.jsonl": "d4d0804a6d395d6fdf79d8cee1862dcd3773acbff0599a88c841298bda6e4d30",
+    "configs/formal_a_v4/tariff_sources.json": "640569f89d4af8488e26cb51c20a186b5e35577c8bdb25ab7e61bc344d262eb9"
+  },
+  "implementation_hashes": {
+    "src/formal_a_tariffs.py": "d9bd8db779c3cd942c6e8b517e850551682b7572a6f1521465fcfa10b2f5837b",
+    "src/formal_a_forecast.py": "5a3ef40acd751c5d45e86c175b1df038b54be7c6be6dcafb1fe3f1943c424fdb",
+    "src/formal_a_ledger.py": "1690494ed128ca756eb91d26ec7fa75e9b47fe2d277f5d08e34d9e1cee20db59",
+    "src/formal_a_funding.py": "2b2585c0474a48b2d0a4964a470af45b43eb285b317838994e3aa2987aa979dc",
+    "scripts/run_formal_a_v4.py": "0d5c6f25a3a981f67887d54950340f4d4910f91b5a5fed66e2f74aeb4e93fbc9",
+    "scripts/supervise_formal_a_v4.py": "0e9882eae678e9aae4eecc0f1c5d4ac6d629bfda69a7147ed4abbfc3a5c9176c",
+    "scripts/finalize_formal_a_v4.py": "33217e086a04ec3960fbb18bd2cacb3176dc6f401efb1f298fec6e913c761b5a",
+    "scripts/analyze_formal_a_v4.py": "004d18c3d5c03a65f3f0f95d3551ba8d7b2900724afa6d7b7daece3f487be77b",
+    "scripts/run_parallel_formal.py": "6b03ce18bc1479987adc42880b496e4d4e7e3218b83756bc45d56365f23f940b",
+    "src/provider_migration_client.py": "4b3411a1c82c986575381aba54d1a3168bce732e571a8998e1639e6b62f80ed8",
+    "src/provider_cohort_merge.py": "4bc0cda0347446ec12d4265db3bd939ccf97050a9ee6116cd143dc365ce9329b",
+    "scripts/supplement_formal_statistics.py": "643f0267d7a957b806423ba794f663b48689d7f6dfefffbd586ed98772445c92",
+    "scripts/plot_formal_v1.py": "920a809c03a2c51e16a3138541dd00f4e5e51bea1f7828efa45905245805c6c9",
+    "scripts/analyze_formal_v1_extended.py": "ba9b87303e5836a5608425398b31ead024538e016ffef9ac60c4fb14bf590676"
+  },
+  "offline_preparation_passed": true,
+  "readiness_blockers": [
+    "final_explicit_paid_execution_authorization",
+    "current_qianwen_balance_evidence_and_monitoring_available",
+    "startup_official_balance_must_match_verified_baseline"
+  ]
+}

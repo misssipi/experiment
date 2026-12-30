@@ -1,0 +1,47 @@
+{
+  "caption": "Core and auxiliary task micro averages; n labels are received responses/pairs; 95% template-cluster intervals where estimable",
+  "data": {
+    "categories": [
+      "Core micro",
+      "Auxiliary micro"
+    ],
+    "series": {
+      "Direct": [
+        {
+          "rate": 0.3169642857142857,
+          "ci95": [
+            0.2511737089201878,
+            0.38613861386138615
+          ],
+          "n": 448
+        },
+        {
+          "rate": 0.9230769230769231,
+          "ci95": [
+            0.8934426229508197,
+            0.9489795918367347
+          ],
+          "n": 364
+        }
+      ],
+      "Stepwise": [
+        {
+          "rate": 0.8973214285714286,
+          "ci95": [
+            0.849015317286652,
+            0.9372197309417041
+          ],
+          "n": 448
+        },
+        {
+          "rate": 0.9972451790633609,
+          "ci95": [
+            0.9915966386554622,
+            1.0
+          ],
+          "n": 363
+        }
+      ]
+    }
+  }
+}

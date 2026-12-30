@@ -1,0 +1,71 @@
+{
+  "official_real_usage_calibrated": true,
+  "official_calibration": {
+    "direct": {
+      "normal_calls": 1049,
+      "expected_input_tokens": "928920.0565114051580403703570",
+      "expected_output_tokens": "25800.59647380183759622547796",
+      "expected_peak_no_cache_cny": "2.064244884813225016850544538",
+      "conservative_cny": "3.329589027073300438293159447"
+    },
+    "step_by_step": {
+      "normal_calls": 1049,
+      "expected_input_tokens": "947493.2940439508346595334007",
+      "expected_output_tokens": "166025.9679228885201864580827",
+      "expected_peak_no_cache_cny": "3.223194331471009830810731463",
+      "conservative_cny": "6.055955374648727682103698010"
+    }
+  },
+  "official_remaining_normal_calls": 2098,
+  "qianwen_remaining_normal_calls": 4058,
+  "formal_remaining_normal_calls": 6156,
+  "official_remaining_estimates_cny": {
+    "expected_peak_no_cache_cny": "5.287439216284234847661276001",
+    "conservative_cny": "9.385544401722028120396857457"
+  },
+  "qianwen_remaining_estimates_cny": {
+    "expected_cny": "15.32685345260491285959750690",
+    "conservative_cny": "50.91366371790935448764613791",
+    "legacy5000_cny": "74.08201"
+  },
+  "formal_total_expected_cny": "20.61429266888914770725878290",
+  "formal_total_conservative_cny": "60.29920811963138260804299537",
+  "proposed_official_cap_cny": "40",
+  "proposed_qianwen_cap_cny": "105",
+  "proposed_formal_total_cap_cny": "145",
+  "formal_authorized": false,
+  "formal_proposed_attempt_cap": 6772,
+  "formal_attempts_started": 0,
+  "old_formal_successful_busy_original_estimate_cny": "0.4746925",
+  "old_formal_conservative_ledger_cny": "0.6677639",
+  "official_compatibility_cache_adjusted_peak_estimate_cny": "0.04555536",
+  "official_compatibility_conservative_ledger_cny": "0.046308",
+  "cumulative_old_formal_plus_this_compatibility_peak_estimate_cny": "0.52024786",
+  "cumulative_old_formal_plus_this_compatibility_conservative_ledger_cny": "0.7140719",
+  "budget_reset_or_transfer": false,
+  "old_unused_attempts_not_transferable": 6715,
+  "historical_and_current_cost_columns_are_alternative_estimates_not_addends": true,
+  "billing_reconciliation": {
+    "status": "unreconciled",
+    "observed_account_balance_decrease_cny": "0.60",
+    "batch_token_cache_adjusted_peak_estimate_cny": "0.04555536",
+    "difference_cny": "0.55444464",
+    "observed_to_estimate_ratio": "13.17078824533490680350237601",
+    "no_causal_attribution_to_batch": true,
+    "ordinary_cent_rounding_cannot_explain_entire_difference": true,
+    "alternative_causes_not_verified": [
+      "Other account activity",
+      "Delayed prior charges",
+      "Billing basis differs from documented model tariff"
+    ],
+    "no_extra_api_requests_for_reconciliation": true,
+    "official_billing_endpoint_not_verified": true,
+    "requires_control_panel_itemized_usage_for_same_key_and_time_interval": true,
+    "stress_only_official_formal_cny_if_entire_decrease_attributed_and_linear": "69.63974227775921227703536094",
+    "stress_is_not_revised_tariff_or_expected_cost": true,
+    "formal_budget_ready": false
+  },
+  "official_remaining_balance_cny": "342.55",
+  "authorization_ready": false,
+  "nominal_cost_estimates_are_conditional_until_billing_reconciled": true
+}

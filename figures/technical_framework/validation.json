@@ -1,0 +1,35 @@
+{
+  "canvas": [
+    2200,
+    1220
+  ],
+  "png_pixels": [
+    4400,
+    2440
+  ],
+  "core_width_share": 0.49818181818181817,
+  "editable_primitives": 203,
+  "svg_text_elements": 116,
+  "text_bounds_issues": [],
+  "formats_share_one_scene": true,
+  "svg_raster_images": 0,
+  "font": "C:\\Windows\\Fonts\\Noto Sans SC (TrueType).otf",
+  "files": {
+    "technical_framework.drawio": {
+      "bytes": 79944,
+      "sha256": "7342155b5fdf19bf31a104c7ba3d67e051f3791a4920ff0941e569a8f6aac180"
+    },
+    "technical_framework.svg": {
+      "bytes": 72119,
+      "sha256": "fcdc0be110c7d69c9f86af48ff6d7d850da21c54daeffffea3ecc09fd7c42dcc"
+    },
+    "technical_framework.pdf": {
+      "bytes": 133200,
+      "sha256": "4468f71f68735d2d455d0aa77c0b190f291e9840ba121af0bf79c41dca953399"
+    },
+    "technical_framework.png": {
+      "bytes": 1101053,
+      "sha256": "596ca32d660fbde073866d7ac06de402051f739b996ea785da1992486db1429d"
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "formal": {
+    "cells": {
+      "deepseek_official|deepseek-v4.1-flash-1017|direct": {
+        "calls": 1049,
+        "expected_cny": "2.070842297610178911395698081",
+        "conservative_cny": "3.343196190967017845792538638",
+        "legacy5000_cny": "11.7488",
+        "expected_input_tokens": "928920.0565114051580403703570",
+        "expected_output_tokens": "26625.27307342107441436967088"
+      },
+      "deepseek_official|deepseek-v4.1-flash-1017|step_by_step": {
+        "calls": 1049,
+        "expected_cny": "3.193388828113184121716949423",
+        "conservative_cny": "6.055955374648727682103698010",
+        "legacy5000_cny": "18.0428",
+        "expected_input_tokens": "947493.2940439508346595334007",
+        "expected_output_tokens": "162300.2800031603065497353277"
+      },
+      "qianwen|glm-5.1|direct": {
+        "calls": 1015,
+        "expected_cny": "7.584505704778459682855014349",
+        "conservative_cny": "20.38363891167282485859157544",
+        "legacy5000_cny": "34.104",
+        "expected_input_tokens": "905046.1986945262336372343817",
+        "expected_output_tokens": "89759.52135880426170965033579"
+      },
+      "qianwen|kimi-k2.6|direct": {
+        "calls": 1015,
+        "expected_cny": "6.361934040716236829969136929",
+        "conservative_cny": "10.32303708081096066220985627",
+        "legacy5000_cny": "37.09825",
+        "expected_input_tokens": "884711.8273794742630103941276",
+        "expected_output_tokens": "22641.00602776496742228055927"
+      },
+      "qianwen|qwen3.7-flash-2026-07-15|direct": {
+        "calls": 1014,
+        "expected_cny": "0.6640943601830501259356486514",
+        "conservative_cny": "11.91190421802570525753262466",
+        "legacy5000_cny": "1.13568",
+        "expected_input_tokens": "923413.7849515768562205115467",
+        "expected_output_tokens": "599264.5039909184433644329276"
+      },
+      "qianwen|qwen3.7-flash-2026-07-15|step_by_step": {
+        "calls": 1014,
+        "expected_cny": "0.7163193469271662208377069673",
+        "conservative_cny": "8.295083507399863709312081538",
+        "legacy5000_cny": "1.74408",
+        "expected_input_tokens": "941047.4064944299597060914923",
+        "expected_output_tokens": "660137.3320353502861206108360"
+      }
+    },
+    "providers": {
+      "deepseek_official": {
+        "expected_cny": "5.264231125723363033112647504",
+        "conservative_cny": "9.399151565615745527896236648",
+        "legacy5000_cny": "29.7916"
+      },
+      "qianwen": {
+        "expected_cny": "15.32685345260491285959750690",
+        "conservative_cny": "50.91366371790935448764613791",
+        "legacy5000_cny": "74.08201"
+      }
+    },
+    "basis": "Frozen 72 dev responses, per-cell token/UTF-8-byte calibration applied to each EXACT remaining request; peak no-cache prices. Official token counts/latency not yet measured. Conservative includes 10% retry scenario, not hard bound.",
+    "deepseek_idle_scenario_factor": "0.5",
+    "legacy5000_is_measured_average": false
+  },
+  "compatibility": {
+    "cells": {
+      "deepseek_official|deepseek-v4.1-flash-1017|direct": {
+        "calls": 12,
+        "expected_cny": "0.01832944399115494223515082715",
+        "conservative_cny": "0.03004429191677235887987625687",
+        "legacy5000_cny": "0.1344",
+        "expected_input_tokens": "8161.000000000000000000000000",
+        "expected_output_tokens": "250.9304988943677793938533942"
+      },
+      "deepseek_official|deepseek-v4.1-flash-1017|step_by_step": {
+        "calls": 12,
+        "expected_cny": "0.02915221438165216311696520278",
+        "conservative_cny": "0.05605689118792744470557667418",
+        "legacy5000_cny": "0.2064",
+        "expected_input_tokens": "8413.000000000000000000000001",
+        "expected_output_tokens": "1540.776797706520389620650347"
+      }
+    },
+    "providers": {
+      "deepseek_official": {
+        "expected_cny": "0.04748165837280710535211602993",
+        "conservative_cny": "0.08610118310469980358545293105",
+        "legacy5000_cny": "0.3408"
+      }
+    },
+    "basis": "Frozen 72 dev responses, per-cell token/UTF-8-byte calibration applied to each EXACT remaining request; peak no-cache prices. Official token counts/latency not yet measured. Conservative includes 10% retry scenario, not hard bound.",
+    "deepseek_idle_scenario_factor": "0.5",
+    "legacy5000_is_measured_average": false
+  },
+  "proposed_caps": {
+    "formal_deepseek_cny": "40",
+    "formal_qianwen_cny": "105",
+    "compat_deepseek_cny": "1",
+    "total_new_cny": "146"
+  },
+  "current_authorization": false,
+  "old_paid_attempts": 209,
+  "old_saved_responses": 208,
+  "old_upper_ledger_cny": "0.6677639",
+  "old_ledger_not_transferred": true,
+  "dispatch_floor_hours": {
+    "deepseek": 5.8277777777777775,
+    "qianwen": 11.272222222222222,
+    "total": 17.1,
+    "compatibility": 0.06666666666666667
+  },
+  "runtime_note": "Serial global6RPM; successful observed mean latencies below10s. Official latency unmeasured. 17.1h floor, about18-25h planning only, no finite completion guarantee; previous timeout lasted3075s. Retries/failures can extend this.",
+  "token_note": "5000 input tokens is an old planning scenario, NOT measured average; official tokenizer/usage still unverified. No cache/idle discount assumed."
+}

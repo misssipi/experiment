@@ -1,0 +1,40 @@
+{
+  "version": "phase1-dev-v0.3",
+  "seed": 20261213,
+  "records": 292,
+  "groups": 60,
+  "templates": 18,
+  "games": 6,
+  "canonical_records": 240,
+  "rule_order_variants": 52,
+  "rule_text_paraphrases": 0,
+  "by_game": {
+    "public_goods": 48,
+    "trust": 48,
+    "ultimatum": 48,
+    "prisoners_dilemma": 56,
+    "dictator": 44,
+    "auction": 48
+  },
+  "by_task": {
+    "identification": 73,
+    "single": 73,
+    "combined": 73,
+    "condition": 73
+  },
+  "semantic_block_distribution": {
+    "2": 12,
+    "3": 4,
+    "1": 2
+  },
+  "exact_question_duplicates": 0,
+  "duplicates_ignoring_rule_ids": 0,
+  "unique_game_state_pairs": 49,
+  "crosscheck_groups": 60,
+  "crosscheck_mismatches": 0,
+  "structure_count": null,
+  "atomic_rule_distribution": null,
+  "dependency_depth_distribution": null,
+  "formal_test_created": false,
+  "sha256": "4143f40e615e8f4412cbcdd38781a230ff346042893f9daac6fcd70e8b2b04ca"
+}

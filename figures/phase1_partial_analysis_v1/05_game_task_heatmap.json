@@ -1,0 +1,2685 @@
+{
+  "caption": "Game x task accuracy; gray/NA means no received data, not zero ability. Detailed cluster intervals in JSON.",
+  "data": {
+    "Direct": [
+      {
+        "game": "auction",
+        "task": "identification",
+        "n": 41,
+        "templates": 10,
+        "groups": 37,
+        "counts": {
+          "protocol_valid": 32,
+          "interpretable": 32,
+          "semantic_correct": 6,
+          "end_to_end_correct": 6
+        },
+        "rates": {
+          "protocol_valid": 0.7804878048780488,
+          "interpretable": 0.7804878048780488,
+          "semantic_correct": 0.14634146341463414,
+          "end_to_end_correct": 0.14634146341463414
+        },
+        "ci95": {
+          "protocol_valid": [
+            0.5681818181818182,
+            1.0
+          ],
+          "interpretable": [
+            0.5681818181818182,
+            1.0
+          ],
+          "semantic_correct": [
+            0.0,
+            0.3333333333333333
+          ],
+          "end_to_end_correct": [
+            0.0,
+            0.3333333333333333
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "auction",
+        "task": "single",
+        "n": 22,
+        "templates": 10,
+        "groups": 22,
+        "counts": {
+          "protocol_valid": 20,
+          "interpretable": 20,
+          "semantic_correct": 13,
+          "end_to_end_correct": 13
+        },
+        "rates": {
+          "protocol_valid": 0.9090909090909091,
+          "interpretable": 0.9090909090909091,
+          "semantic_correct": 0.5909090909090909,
+          "end_to_end_correct": 0.5909090909090909
+        },
+        "ci95": {
+          "protocol_valid": [
+            0.7727272727272727,
+            1.0
+          ],
+          "interpretable": [
+            0.7727272727272727,
+            1.0
+          ],
+          "semantic_correct": [
+            0.4,
+            0.8181818181818182
+          ],
+          "end_to_end_correct": [
+            0.4,
+            0.8181818181818182
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "auction",
+        "task": "combined",
+        "n": 43,
+        "templates": 10,
+        "groups": 43,
+        "counts": {
+          "protocol_valid": 43,
+          "interpretable": 43,
+          "semantic_correct": 7,
+          "end_to_end_correct": 7
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 0.16279069767441862,
+          "end_to_end_correct": 0.16279069767441862
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            0.021739130434782608,
+            0.36363636363636365
+          ],
+          "end_to_end_correct": [
+            0.021739130434782608,
+            0.36363636363636365
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "auction",
+        "task": "condition",
+        "n": 37,
+        "templates": 10,
+        "groups": 37,
+        "counts": {
+          "protocol_valid": 36,
+          "interpretable": 36,
+          "semantic_correct": 31,
+          "end_to_end_correct": 31
+        },
+        "rates": {
+          "protocol_valid": 0.972972972972973,
+          "interpretable": 0.972972972972973,
+          "semantic_correct": 0.8378378378378378,
+          "end_to_end_correct": 0.8378378378378378
+        },
+        "ci95": {
+          "protocol_valid": [
+            0.9166666666666666,
+            1.0
+          ],
+          "interpretable": [
+            0.9166666666666666,
+            1.0
+          ],
+          "semantic_correct": [
+            0.7222222222222222,
+            0.9411764705882353
+          ],
+          "end_to_end_correct": [
+            0.7222222222222222,
+            0.9411764705882353
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "auction",
+        "task": "subject",
+        "n": 26,
+        "templates": 10,
+        "groups": 22,
+        "counts": {
+          "protocol_valid": 26,
+          "interpretable": 26,
+          "semantic_correct": 26,
+          "end_to_end_correct": 26
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "auction",
+        "task": "binding",
+        "n": 22,
+        "templates": 10,
+        "groups": 22,
+        "counts": {
+          "protocol_valid": 21,
+          "interpretable": 21,
+          "semantic_correct": 21,
+          "end_to_end_correct": 21
+        },
+        "rates": {
+          "protocol_valid": 0.9545454545454546,
+          "interpretable": 0.9545454545454546,
+          "semantic_correct": 0.9545454545454546,
+          "end_to_end_correct": 0.9545454545454546
+        },
+        "ci95": {
+          "protocol_valid": [
+            0.85,
+            1.0
+          ],
+          "interpretable": [
+            0.85,
+            1.0
+          ],
+          "semantic_correct": [
+            0.85,
+            1.0
+          ],
+          "end_to_end_correct": [
+            0.85,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "dictator",
+        "task": "identification",
+        "n": 41,
+        "templates": 10,
+        "groups": 37,
+        "counts": {
+          "protocol_valid": 27,
+          "interpretable": 27,
+          "semantic_correct": 10,
+          "end_to_end_correct": 10
+        },
+        "rates": {
+          "protocol_valid": 0.6585365853658537,
+          "interpretable": 0.6585365853658537,
+          "semantic_correct": 0.24390243902439024,
+          "end_to_end_correct": 0.24390243902439024
+        },
+        "ci95": {
+          "protocol_valid": [
+            0.45454545454545453,
+            0.868421052631579
+          ],
+          "interpretable": [
+            0.45454545454545453,
+            0.868421052631579
+          ],
+          "semantic_correct": [
+            0.125,
+            0.38461538461538464
+          ],
+          "end_to_end_correct": [
+            0.125,
+            0.38461538461538464
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "dictator",
+        "task": "single",
+        "n": 22,
+        "templates": 10,
+        "groups": 22,
+        "counts": {
+          "protocol_valid": 20,
+          "interpretable": 20,
+          "semantic_correct": 18,
+          "end_to_end_correct": 18
+        },
+        "rates": {
+          "protocol_valid": 0.9090909090909091,
+          "interpretable": 0.9090909090909091,
+          "semantic_correct": 0.8181818181818182,
+          "end_to_end_correct": 0.8181818181818182
+        },
+        "ci95": {
+          "protocol_valid": [
+            0.7,
+            1.0
+          ],
+          "interpretable": [
+            0.7,
+            1.0
+          ],
+          "semantic_correct": [
+            0.6,
+            1.0
+          ],
+          "end_to_end_correct": [
+            0.6,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "dictator",
+        "task": "combined",
+        "n": 43,
+        "templates": 10,
+        "groups": 43,
+        "counts": {
+          "protocol_valid": 43,
+          "interpretable": 43,
+          "semantic_correct": 8,
+          "end_to_end_correct": 8
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 0.18604651162790697,
+          "end_to_end_correct": 0.18604651162790697
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            0.04081632653061224,
+            0.4
+          ],
+          "end_to_end_correct": [
+            0.04081632653061224,
+            0.4
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "dictator",
+        "task": "condition",
+        "n": 37,
+        "templates": 10,
+        "groups": 37,
+        "counts": {
+          "protocol_valid": 35,
+          "interpretable": 35,
+          "semantic_correct": 31,
+          "end_to_end_correct": 31
+        },
+        "rates": {
+          "protocol_valid": 0.9459459459459459,
+          "interpretable": 0.9459459459459459,
+          "semantic_correct": 0.8378378378378378,
+          "end_to_end_correct": 0.8378378378378378
+        },
+        "ci95": {
+          "protocol_valid": [
+            0.875,
+            1.0
+          ],
+          "interpretable": [
+            0.875,
+            1.0
+          ],
+          "semantic_correct": [
+            0.7631578947368421,
+            0.9166666666666666
+          ],
+          "end_to_end_correct": [
+            0.7631578947368421,
+            0.9166666666666666
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "dictator",
+        "task": "subject",
+        "n": 26,
+        "templates": 10,
+        "groups": 22,
+        "counts": {
+          "protocol_valid": 26,
+          "interpretable": 26,
+          "semantic_correct": 26,
+          "end_to_end_correct": 26
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "dictator",
+        "task": "binding",
+        "n": 22,
+        "templates": 10,
+        "groups": 22,
+        "counts": {
+          "protocol_valid": 22,
+          "interpretable": 22,
+          "semantic_correct": 22,
+          "end_to_end_correct": 22
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "prisoners_dilemma",
+        "task": "identification",
+        "n": 34,
+        "templates": 10,
+        "groups": 30,
+        "counts": {
+          "protocol_valid": 28,
+          "interpretable": 28,
+          "semantic_correct": 13,
+          "end_to_end_correct": 13
+        },
+        "rates": {
+          "protocol_valid": 0.8235294117647058,
+          "interpretable": 0.8235294117647058,
+          "semantic_correct": 0.38235294117647056,
+          "end_to_end_correct": 0.38235294117647056
+        },
+        "ci95": {
+          "protocol_valid": [
+            0.6904761904761905,
+            0.967741935483871
+          ],
+          "interpretable": [
+            0.6904761904761905,
+            0.967741935483871
+          ],
+          "semantic_correct": [
+            0.18421052631578946,
+            0.5769230769230769
+          ],
+          "end_to_end_correct": [
+            0.18421052631578946,
+            0.5769230769230769
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "prisoners_dilemma",
+        "task": "single",
+        "n": 22,
+        "templates": 10,
+        "groups": 22,
+        "counts": {
+          "protocol_valid": 20,
+          "interpretable": 20,
+          "semantic_correct": 17,
+          "end_to_end_correct": 17
+        },
+        "rates": {
+          "protocol_valid": 0.9090909090909091,
+          "interpretable": 0.9090909090909091,
+          "semantic_correct": 0.7727272727272727,
+          "end_to_end_correct": 0.7727272727272727
+        },
+        "ci95": {
+          "protocol_valid": [
+            0.7727272727272727,
+            1.0
+          ],
+          "interpretable": [
+            0.7727272727272727,
+            1.0
+          ],
+          "semantic_correct": [
+            0.6,
+            0.9166666666666666
+          ],
+          "end_to_end_correct": [
+            0.6,
+            0.9166666666666666
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "prisoners_dilemma",
+        "task": "combined",
+        "n": 38,
+        "templates": 10,
+        "groups": 38,
+        "counts": {
+          "protocol_valid": 38,
+          "interpretable": 38,
+          "semantic_correct": 13,
+          "end_to_end_correct": 13
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 0.34210526315789475,
+          "end_to_end_correct": 0.34210526315789475
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            0.13333333333333333,
+            0.6206896551724138
+          ],
+          "end_to_end_correct": [
+            0.13333333333333333,
+            0.6206896551724138
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "prisoners_dilemma",
+        "task": "condition",
+        "n": 30,
+        "templates": 10,
+        "groups": 30,
+        "counts": {
+          "protocol_valid": 28,
+          "interpretable": 28,
+          "semantic_correct": 26,
+          "end_to_end_correct": 26
+        },
+        "rates": {
+          "protocol_valid": 0.9333333333333333,
+          "interpretable": 0.9333333333333333,
+          "semantic_correct": 0.8666666666666667,
+          "end_to_end_correct": 0.8666666666666667
+        },
+        "ci95": {
+          "protocol_valid": [
+            0.7857142857142857,
+            1.0
+          ],
+          "interpretable": [
+            0.7857142857142857,
+            1.0
+          ],
+          "semantic_correct": [
+            0.7037037037037037,
+            1.0
+          ],
+          "end_to_end_correct": [
+            0.7037037037037037,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "prisoners_dilemma",
+        "task": "subject",
+        "n": 26,
+        "templates": 10,
+        "groups": 22,
+        "counts": {
+          "protocol_valid": 26,
+          "interpretable": 26,
+          "semantic_correct": 26,
+          "end_to_end_correct": 26
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "prisoners_dilemma",
+        "task": "binding",
+        "n": 22,
+        "templates": 10,
+        "groups": 22,
+        "counts": {
+          "protocol_valid": 20,
+          "interpretable": 20,
+          "semantic_correct": 20,
+          "end_to_end_correct": 20
+        },
+        "rates": {
+          "protocol_valid": 0.9090909090909091,
+          "interpretable": 0.9090909090909091,
+          "semantic_correct": 0.9090909090909091,
+          "end_to_end_correct": 0.9090909090909091
+        },
+        "ci95": {
+          "protocol_valid": [
+            0.8,
+            1.0
+          ],
+          "interpretable": [
+            0.8,
+            1.0
+          ],
+          "semantic_correct": [
+            0.8,
+            1.0
+          ],
+          "end_to_end_correct": [
+            0.8,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "public_goods",
+        "task": "identification",
+        "n": 32,
+        "templates": 8,
+        "groups": 29,
+        "counts": {
+          "protocol_valid": 21,
+          "interpretable": 21,
+          "semantic_correct": 6,
+          "end_to_end_correct": 6
+        },
+        "rates": {
+          "protocol_valid": 0.65625,
+          "interpretable": 0.65625,
+          "semantic_correct": 0.1875,
+          "end_to_end_correct": 0.1875
+        },
+        "ci95": {
+          "protocol_valid": [
+            0.5,
+            0.7878787878787878
+          ],
+          "interpretable": [
+            0.5,
+            0.7878787878787878
+          ],
+          "semantic_correct": [
+            0.0,
+            0.4
+          ],
+          "end_to_end_correct": [
+            0.0,
+            0.4
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "public_goods",
+        "task": "single",
+        "n": 18,
+        "templates": 8,
+        "groups": 18,
+        "counts": {
+          "protocol_valid": 16,
+          "interpretable": 16,
+          "semantic_correct": 11,
+          "end_to_end_correct": 11
+        },
+        "rates": {
+          "protocol_valid": 0.8888888888888888,
+          "interpretable": 0.8888888888888888,
+          "semantic_correct": 0.6111111111111112,
+          "end_to_end_correct": 0.6111111111111112
+        },
+        "ci95": {
+          "protocol_valid": [
+            0.7222222222222222,
+            1.0
+          ],
+          "interpretable": [
+            0.7222222222222222,
+            1.0
+          ],
+          "semantic_correct": [
+            0.5,
+            0.7777777777777778
+          ],
+          "end_to_end_correct": [
+            0.5,
+            0.7777777777777778
+          ]
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "public_goods",
+        "task": "combined",
+        "n": 35,
+        "templates": 8,
+        "groups": 35,
+        "counts": {
+          "protocol_valid": 35,
+          "interpretable": 35,
+          "semantic_correct": 0,
+          "end_to_end_correct": 0
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 0.0,
+          "end_to_end_correct": 0.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            0.0,
+            0.0
+          ],
+          "end_to_end_correct": [
+            0.0,
+            0.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "public_goods",
+        "task": "condition",
+        "n": 29,
+        "templates": 8,
+        "groups": 29,
+        "counts": {
+          "protocol_valid": 29,
+          "interpretable": 29,
+          "semantic_correct": 26,
+          "end_to_end_correct": 26
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 0.896551724137931,
+          "end_to_end_correct": 0.896551724137931
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            0.6896551724137931,
+            1.0
+          ],
+          "end_to_end_correct": [
+            0.6896551724137931,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "public_goods",
+        "task": "subject",
+        "n": 21,
+        "templates": 8,
+        "groups": 18,
+        "counts": {
+          "protocol_valid": 21,
+          "interpretable": 21,
+          "semantic_correct": 21,
+          "end_to_end_correct": 21
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "public_goods",
+        "task": "binding",
+        "n": 18,
+        "templates": 8,
+        "groups": 18,
+        "counts": {
+          "protocol_valid": 17,
+          "interpretable": 17,
+          "semantic_correct": 17,
+          "end_to_end_correct": 17
+        },
+        "rates": {
+          "protocol_valid": 0.9444444444444444,
+          "interpretable": 0.9444444444444444,
+          "semantic_correct": 0.9444444444444444,
+          "end_to_end_correct": 0.9444444444444444
+        },
+        "ci95": {
+          "protocol_valid": [
+            0.8125,
+            1.0
+          ],
+          "interpretable": [
+            0.8125,
+            1.0
+          ],
+          "semantic_correct": [
+            0.8125,
+            1.0
+          ],
+          "end_to_end_correct": [
+            0.8125,
+            1.0
+          ]
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "trust",
+        "task": "identification",
+        "n": 20,
+        "templates": 6,
+        "groups": 18,
+        "counts": {
+          "protocol_valid": 16,
+          "interpretable": 16,
+          "semantic_correct": 8,
+          "end_to_end_correct": 8
+        },
+        "rates": {
+          "protocol_valid": 0.8,
+          "interpretable": 0.8,
+          "semantic_correct": 0.4,
+          "end_to_end_correct": 0.4
+        },
+        "ci95": {
+          "protocol_valid": [
+            0.5,
+            0.9545454545454546
+          ],
+          "interpretable": [
+            0.5,
+            0.9545454545454546
+          ],
+          "semantic_correct": [
+            0.05,
+            0.72
+          ],
+          "end_to_end_correct": [
+            0.05,
+            0.72
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "trust",
+        "task": "single",
+        "n": 13,
+        "templates": 6,
+        "groups": 13,
+        "counts": {
+          "protocol_valid": 12,
+          "interpretable": 12,
+          "semantic_correct": 10,
+          "end_to_end_correct": 10
+        },
+        "rates": {
+          "protocol_valid": 0.9230769230769231,
+          "interpretable": 0.9230769230769231,
+          "semantic_correct": 0.7692307692307693,
+          "end_to_end_correct": 0.7692307692307693
+        },
+        "ci95": {
+          "protocol_valid": [
+            0.7272727272727273,
+            1.0
+          ],
+          "interpretable": [
+            0.7272727272727273,
+            1.0
+          ],
+          "semantic_correct": [
+            0.6,
+            0.9230769230769231
+          ],
+          "end_to_end_correct": [
+            0.6,
+            0.9230769230769231
+          ]
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "trust",
+        "task": "combined",
+        "n": 24,
+        "templates": 6,
+        "groups": 24,
+        "counts": {
+          "protocol_valid": 24,
+          "interpretable": 24,
+          "semantic_correct": 2,
+          "end_to_end_correct": 2
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 0.08333333333333333,
+          "end_to_end_correct": 0.08333333333333333
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            0.0,
+            0.24
+          ],
+          "end_to_end_correct": [
+            0.0,
+            0.24
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "trust",
+        "task": "condition",
+        "n": 20,
+        "templates": 6,
+        "groups": 20,
+        "counts": {
+          "protocol_valid": 20,
+          "interpretable": 20,
+          "semantic_correct": 16,
+          "end_to_end_correct": 16
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 0.8,
+          "end_to_end_correct": 0.8
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            0.6190476190476191,
+            1.0
+          ],
+          "end_to_end_correct": [
+            0.6190476190476191,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "trust",
+        "task": "subject",
+        "n": 15,
+        "templates": 6,
+        "groups": 13,
+        "counts": {
+          "protocol_valid": 15,
+          "interpretable": 15,
+          "semantic_correct": 15,
+          "end_to_end_correct": 15
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "trust",
+        "task": "binding",
+        "n": 13,
+        "templates": 6,
+        "groups": 13,
+        "counts": {
+          "protocol_valid": 12,
+          "interpretable": 12,
+          "semantic_correct": 12,
+          "end_to_end_correct": 12
+        },
+        "rates": {
+          "protocol_valid": 0.9230769230769231,
+          "interpretable": 0.9230769230769231,
+          "semantic_correct": 0.9230769230769231,
+          "end_to_end_correct": 0.9230769230769231
+        },
+        "ci95": {
+          "protocol_valid": [
+            0.7272727272727273,
+            1.0
+          ],
+          "interpretable": [
+            0.7272727272727273,
+            1.0
+          ],
+          "semantic_correct": [
+            0.7272727272727273,
+            1.0
+          ],
+          "end_to_end_correct": [
+            0.7272727272727273,
+            1.0
+          ]
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "ultimatum",
+        "task": "identification",
+        "n": 0,
+        "templates": 0,
+        "groups": 0,
+        "counts": {
+          "protocol_valid": 0,
+          "interpretable": 0,
+          "semantic_correct": 0,
+          "end_to_end_correct": 0
+        },
+        "rates": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "ci95": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_reason": "Fewer than two template clusters; interval not estimated",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "ultimatum",
+        "task": "single",
+        "n": 0,
+        "templates": 0,
+        "groups": 0,
+        "counts": {
+          "protocol_valid": 0,
+          "interpretable": 0,
+          "semantic_correct": 0,
+          "end_to_end_correct": 0
+        },
+        "rates": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "ci95": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_reason": "Fewer than two template clusters; interval not estimated",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "ultimatum",
+        "task": "combined",
+        "n": 0,
+        "templates": 0,
+        "groups": 0,
+        "counts": {
+          "protocol_valid": 0,
+          "interpretable": 0,
+          "semantic_correct": 0,
+          "end_to_end_correct": 0
+        },
+        "rates": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "ci95": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_reason": "Fewer than two template clusters; interval not estimated",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "ultimatum",
+        "task": "condition",
+        "n": 0,
+        "templates": 0,
+        "groups": 0,
+        "counts": {
+          "protocol_valid": 0,
+          "interpretable": 0,
+          "semantic_correct": 0,
+          "end_to_end_correct": 0
+        },
+        "rates": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "ci95": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_reason": "Fewer than two template clusters; interval not estimated",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "ultimatum",
+        "task": "subject",
+        "n": 0,
+        "templates": 0,
+        "groups": 0,
+        "counts": {
+          "protocol_valid": 0,
+          "interpretable": 0,
+          "semantic_correct": 0,
+          "end_to_end_correct": 0
+        },
+        "rates": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "ci95": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_reason": "Fewer than two template clusters; interval not estimated",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "ultimatum",
+        "task": "binding",
+        "n": 0,
+        "templates": 0,
+        "groups": 0,
+        "counts": {
+          "protocol_valid": 0,
+          "interpretable": 0,
+          "semantic_correct": 0,
+          "end_to_end_correct": 0
+        },
+        "rates": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "ci95": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_reason": "Fewer than two template clusters; interval not estimated",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      }
+    ],
+    "Stepwise": [
+      {
+        "game": "auction",
+        "task": "identification",
+        "n": 41,
+        "templates": 10,
+        "groups": 37,
+        "counts": {
+          "protocol_valid": 41,
+          "interpretable": 41,
+          "semantic_correct": 30,
+          "end_to_end_correct": 30
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 0.7317073170731707,
+          "end_to_end_correct": 0.7317073170731707
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            0.5238095238095238,
+            0.9117647058823529
+          ],
+          "end_to_end_correct": [
+            0.5238095238095238,
+            0.9117647058823529
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "auction",
+        "task": "single",
+        "n": 22,
+        "templates": 10,
+        "groups": 22,
+        "counts": {
+          "protocol_valid": 22,
+          "interpretable": 22,
+          "semantic_correct": 22,
+          "end_to_end_correct": 22
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "auction",
+        "task": "combined",
+        "n": 43,
+        "templates": 10,
+        "groups": 43,
+        "counts": {
+          "protocol_valid": 43,
+          "interpretable": 43,
+          "semantic_correct": 39,
+          "end_to_end_correct": 39
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 0.9069767441860465,
+          "end_to_end_correct": 0.9069767441860465
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            0.8205128205128205,
+            1.0
+          ],
+          "end_to_end_correct": [
+            0.8205128205128205,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "auction",
+        "task": "condition",
+        "n": 37,
+        "templates": 10,
+        "groups": 37,
+        "counts": {
+          "protocol_valid": 37,
+          "interpretable": 37,
+          "semantic_correct": 37,
+          "end_to_end_correct": 37
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "auction",
+        "task": "subject",
+        "n": 26,
+        "templates": 10,
+        "groups": 22,
+        "counts": {
+          "protocol_valid": 26,
+          "interpretable": 26,
+          "semantic_correct": 26,
+          "end_to_end_correct": 26
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "auction",
+        "task": "binding",
+        "n": 22,
+        "templates": 10,
+        "groups": 22,
+        "counts": {
+          "protocol_valid": 22,
+          "interpretable": 22,
+          "semantic_correct": 22,
+          "end_to_end_correct": 22
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "dictator",
+        "task": "identification",
+        "n": 41,
+        "templates": 10,
+        "groups": 37,
+        "counts": {
+          "protocol_valid": 41,
+          "interpretable": 41,
+          "semantic_correct": 34,
+          "end_to_end_correct": 34
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 0.8292682926829268,
+          "end_to_end_correct": 0.8292682926829268
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            0.7111111111111111,
+            0.9318181818181818
+          ],
+          "end_to_end_correct": [
+            0.7111111111111111,
+            0.9318181818181818
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "dictator",
+        "task": "single",
+        "n": 22,
+        "templates": 10,
+        "groups": 22,
+        "counts": {
+          "protocol_valid": 22,
+          "interpretable": 22,
+          "semantic_correct": 22,
+          "end_to_end_correct": 22
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "dictator",
+        "task": "combined",
+        "n": 43,
+        "templates": 10,
+        "groups": 43,
+        "counts": {
+          "protocol_valid": 43,
+          "interpretable": 43,
+          "semantic_correct": 41,
+          "end_to_end_correct": 41
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 0.9534883720930233,
+          "end_to_end_correct": 0.9534883720930233
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            0.8809523809523809,
+            1.0
+          ],
+          "end_to_end_correct": [
+            0.8809523809523809,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "dictator",
+        "task": "condition",
+        "n": 37,
+        "templates": 10,
+        "groups": 37,
+        "counts": {
+          "protocol_valid": 37,
+          "interpretable": 37,
+          "semantic_correct": 37,
+          "end_to_end_correct": 37
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "dictator",
+        "task": "subject",
+        "n": 26,
+        "templates": 10,
+        "groups": 22,
+        "counts": {
+          "protocol_valid": 25,
+          "interpretable": 25,
+          "semantic_correct": 25,
+          "end_to_end_correct": 25
+        },
+        "rates": {
+          "protocol_valid": 0.9615384615384616,
+          "interpretable": 0.9615384615384616,
+          "semantic_correct": 0.9615384615384616,
+          "end_to_end_correct": 0.9615384615384616
+        },
+        "ci95": {
+          "protocol_valid": [
+            0.9032258064516129,
+            1.0
+          ],
+          "interpretable": [
+            0.9032258064516129,
+            1.0
+          ],
+          "semantic_correct": [
+            0.9032258064516129,
+            1.0
+          ],
+          "end_to_end_correct": [
+            0.9032258064516129,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "dictator",
+        "task": "binding",
+        "n": 22,
+        "templates": 10,
+        "groups": 22,
+        "counts": {
+          "protocol_valid": 22,
+          "interpretable": 22,
+          "semantic_correct": 22,
+          "end_to_end_correct": 22
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "prisoners_dilemma",
+        "task": "identification",
+        "n": 34,
+        "templates": 10,
+        "groups": 30,
+        "counts": {
+          "protocol_valid": 34,
+          "interpretable": 34,
+          "semantic_correct": 31,
+          "end_to_end_correct": 31
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 0.9117647058823529,
+          "end_to_end_correct": 0.9117647058823529
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            0.7666666666666667,
+            1.0
+          ],
+          "end_to_end_correct": [
+            0.7666666666666667,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "prisoners_dilemma",
+        "task": "single",
+        "n": 22,
+        "templates": 10,
+        "groups": 22,
+        "counts": {
+          "protocol_valid": 22,
+          "interpretable": 22,
+          "semantic_correct": 22,
+          "end_to_end_correct": 22
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "prisoners_dilemma",
+        "task": "combined",
+        "n": 38,
+        "templates": 10,
+        "groups": 38,
+        "counts": {
+          "protocol_valid": 38,
+          "interpretable": 38,
+          "semantic_correct": 37,
+          "end_to_end_correct": 37
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 0.9736842105263158,
+          "end_to_end_correct": 0.9736842105263158
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            0.9285714285714286,
+            1.0
+          ],
+          "end_to_end_correct": [
+            0.9285714285714286,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "prisoners_dilemma",
+        "task": "condition",
+        "n": 30,
+        "templates": 10,
+        "groups": 30,
+        "counts": {
+          "protocol_valid": 30,
+          "interpretable": 30,
+          "semantic_correct": 30,
+          "end_to_end_correct": 30
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "prisoners_dilemma",
+        "task": "subject",
+        "n": 26,
+        "templates": 10,
+        "groups": 22,
+        "counts": {
+          "protocol_valid": 26,
+          "interpretable": 26,
+          "semantic_correct": 26,
+          "end_to_end_correct": 26
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "prisoners_dilemma",
+        "task": "binding",
+        "n": 22,
+        "templates": 10,
+        "groups": 22,
+        "counts": {
+          "protocol_valid": 22,
+          "interpretable": 22,
+          "semantic_correct": 22,
+          "end_to_end_correct": 22
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "public_goods",
+        "task": "identification",
+        "n": 32,
+        "templates": 8,
+        "groups": 29,
+        "counts": {
+          "protocol_valid": 32,
+          "interpretable": 32,
+          "semantic_correct": 30,
+          "end_to_end_correct": 30
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 0.9375,
+          "end_to_end_correct": 0.9375
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            0.8666666666666667,
+            1.0
+          ],
+          "end_to_end_correct": [
+            0.8666666666666667,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "public_goods",
+        "task": "single",
+        "n": 18,
+        "templates": 8,
+        "groups": 18,
+        "counts": {
+          "protocol_valid": 18,
+          "interpretable": 18,
+          "semantic_correct": 18,
+          "end_to_end_correct": 18
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "public_goods",
+        "task": "combined",
+        "n": 35,
+        "templates": 8,
+        "groups": 35,
+        "counts": {
+          "protocol_valid": 35,
+          "interpretable": 35,
+          "semantic_correct": 29,
+          "end_to_end_correct": 29
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 0.8285714285714286,
+          "end_to_end_correct": 0.8285714285714286
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            0.7142857142857143,
+            0.9666666666666667
+          ],
+          "end_to_end_correct": [
+            0.7142857142857143,
+            0.9666666666666667
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "public_goods",
+        "task": "condition",
+        "n": 29,
+        "templates": 8,
+        "groups": 29,
+        "counts": {
+          "protocol_valid": 29,
+          "interpretable": 29,
+          "semantic_correct": 29,
+          "end_to_end_correct": 29
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "public_goods",
+        "task": "subject",
+        "n": 21,
+        "templates": 8,
+        "groups": 18,
+        "counts": {
+          "protocol_valid": 21,
+          "interpretable": 21,
+          "semantic_correct": 21,
+          "end_to_end_correct": 21
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "public_goods",
+        "task": "binding",
+        "n": 18,
+        "templates": 8,
+        "groups": 18,
+        "counts": {
+          "protocol_valid": 18,
+          "interpretable": 18,
+          "semantic_correct": 18,
+          "end_to_end_correct": 18
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "trust",
+        "task": "identification",
+        "n": 20,
+        "templates": 6,
+        "groups": 18,
+        "counts": {
+          "protocol_valid": 20,
+          "interpretable": 20,
+          "semantic_correct": 19,
+          "end_to_end_correct": 19
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 0.95,
+          "end_to_end_correct": 0.95
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            0.8461538461538461,
+            1.0
+          ],
+          "end_to_end_correct": [
+            0.8461538461538461,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "trust",
+        "task": "single",
+        "n": 13,
+        "templates": 6,
+        "groups": 13,
+        "counts": {
+          "protocol_valid": 13,
+          "interpretable": 13,
+          "semantic_correct": 13,
+          "end_to_end_correct": 13
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "trust",
+        "task": "combined",
+        "n": 24,
+        "templates": 6,
+        "groups": 24,
+        "counts": {
+          "protocol_valid": 24,
+          "interpretable": 24,
+          "semantic_correct": 15,
+          "end_to_end_correct": 15
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 0.625,
+          "end_to_end_correct": 0.625
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            0.29411764705882354,
+            1.0
+          ],
+          "end_to_end_correct": [
+            0.29411764705882354,
+            1.0
+          ]
+        },
+        "evidence": "observed_subset_only",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "trust",
+        "task": "condition",
+        "n": 19,
+        "templates": 6,
+        "groups": 19,
+        "counts": {
+          "protocol_valid": 19,
+          "interpretable": 19,
+          "semantic_correct": 19,
+          "end_to_end_correct": 19
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "trust",
+        "task": "subject",
+        "n": 15,
+        "templates": 6,
+        "groups": 13,
+        "counts": {
+          "protocol_valid": 15,
+          "interpretable": 15,
+          "semantic_correct": 15,
+          "end_to_end_correct": 15
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "trust",
+        "task": "binding",
+        "n": 13,
+        "templates": 6,
+        "groups": 13,
+        "counts": {
+          "protocol_valid": 13,
+          "interpretable": 13,
+          "semantic_correct": 13,
+          "end_to_end_correct": 13
+        },
+        "rates": {
+          "protocol_valid": 1.0,
+          "interpretable": 1.0,
+          "semantic_correct": 1.0,
+          "end_to_end_correct": 1.0
+        },
+        "ci95": {
+          "protocol_valid": [
+            1.0,
+            1.0
+          ],
+          "interpretable": [
+            1.0,
+            1.0
+          ],
+          "semantic_correct": [
+            1.0,
+            1.0
+          ],
+          "end_to_end_correct": [
+            1.0,
+            1.0
+          ]
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "ultimatum",
+        "task": "identification",
+        "n": 0,
+        "templates": 0,
+        "groups": 0,
+        "counts": {
+          "protocol_valid": 0,
+          "interpretable": 0,
+          "semantic_correct": 0,
+          "end_to_end_correct": 0
+        },
+        "rates": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "ci95": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_reason": "Fewer than two template clusters; interval not estimated",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "ultimatum",
+        "task": "single",
+        "n": 0,
+        "templates": 0,
+        "groups": 0,
+        "counts": {
+          "protocol_valid": 0,
+          "interpretable": 0,
+          "semantic_correct": 0,
+          "end_to_end_correct": 0
+        },
+        "rates": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "ci95": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_reason": "Fewer than two template clusters; interval not estimated",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "ultimatum",
+        "task": "combined",
+        "n": 0,
+        "templates": 0,
+        "groups": 0,
+        "counts": {
+          "protocol_valid": 0,
+          "interpretable": 0,
+          "semantic_correct": 0,
+          "end_to_end_correct": 0
+        },
+        "rates": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "ci95": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_reason": "Fewer than two template clusters; interval not estimated",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "ultimatum",
+        "task": "condition",
+        "n": 0,
+        "templates": 0,
+        "groups": 0,
+        "counts": {
+          "protocol_valid": 0,
+          "interpretable": 0,
+          "semantic_correct": 0,
+          "end_to_end_correct": 0
+        },
+        "rates": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "ci95": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_reason": "Fewer than two template clusters; interval not estimated",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "ultimatum",
+        "task": "subject",
+        "n": 0,
+        "templates": 0,
+        "groups": 0,
+        "counts": {
+          "protocol_valid": 0,
+          "interpretable": 0,
+          "semantic_correct": 0,
+          "end_to_end_correct": 0
+        },
+        "rates": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "ci95": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_reason": "Fewer than two template clusters; interval not estimated",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      },
+      {
+        "game": "ultimatum",
+        "task": "binding",
+        "n": 0,
+        "templates": 0,
+        "groups": 0,
+        "counts": {
+          "protocol_valid": 0,
+          "interpretable": 0,
+          "semantic_correct": 0,
+          "end_to_end_correct": 0
+        },
+        "rates": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "ci95": {
+          "protocol_valid": null,
+          "interpretable": null,
+          "semantic_correct": null,
+          "end_to_end_correct": null
+        },
+        "evidence": "insufficient_for_strong_stratum_inference",
+        "ci_reason": "Fewer than two template clusters; interval not estimated",
+        "ci_basis": "template cluster percentile bootstrap, 2000 draws, seed20261215; conditional on observed coverage"
+      }
+    ]
+  }
+}

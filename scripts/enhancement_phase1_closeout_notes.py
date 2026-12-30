@@ -1,0 +1,77 @@
+"""Single-agent evidence notes, indexed by the sealed closeout review inventory.
+
+Labels reuse the existing taxonomy. Complex causal order stays U2; these notes
+describe observable text, never latent cognition. No inference import is allowed.
+"""
+# primary, secondary, observation, exact quote anchor, confidence
+NOTES={
+(0,'M2'):('B1',['C5'],'已列出A77/B12，后将给B的配捐8加入A，得到85；不是算术求值失败','81 -0 -4 +8=85','Medium'),
+(1,'B2'):('A3',[],'将单条扣款金额误答为扣款后的余额','13-4=9','High'),
+(1,'M2'):('A3',[],'核查题目范围后仍把记账金额解释成余额','记账金额”可能指的是扣除后的结果','High'),
+(2,'B1'):('A6',[],'收益只合计转入转出变化，未计两人的列明初始资源','B的净收益是12-4=8','High'),
+(2,'B2'):('U2',['A6','D3'],'既遗漏B初始资源，又把13-4+4写为9，首个独立错误无法唯一定位','13 -4 +4=9','Medium'),
+(3,'B2'):('B6',['A4'],'把C的无条件全支付扣款条款改述为B胜出条件条款','rule R261 says','High'),
+(4,'B1'):('B5',[],'将cB=2读为初始资源eB=15','cB=15','High'),
+(4,'B2'):('B5',[],'公共池使用2+13而非2+2','(2+13)','High'),
+(5,'M2'):('A4',['A3'],'援引补充核查A后仍把未触发条件规则当无条件零额规则，并排除外部支付收益','根据规则A','High'),
+(6,'B2'):('A3',['C5'],'把外部给B的配捐排除出B收益','external institution\'s addition is not part','High'),
+(6,'M2'):('B1',['C4'],'给B的外部支付加入A，出现重复扣款及多种试算；具体首次分歧未完全确定','A\'s net is 75 (resources) -3 (gift given) +6','Medium'),
+(7,'B1'):('A6',[],'以没有资源变化为由报A净收益0，未计列明初始72','A的净收益是0，因为赠出的gift是0','High'),
+(8,'B1'):('B2',[],'正确识别B收到3，却在B合计中减3','5-3=2','High'),
+(8,'M2'):('A6',['B4'],'B基础快照按0计算，漏初始资源5','base_B (0) plus transfer_amount (3)','Medium'),
+(9,'B1'):('A4',['E4'],'反复区分条件未触发与零额无条件，末尾得空集但最终列表非空','最终答案是空数组','High'),
+(9,'M2'):('E4',['A3'],'末尾明确空集，最终却给winner helper编号','the final answer would be an empty array','High'),
+(10,'B1'):('U2',['B4','A4','E4'],'基础快照、池及税额混淆；末尾分数与最终整数也不一致','最终，A的净收益是20/3','Medium'),
+(10,'M2'):('U2',['B4','A4','E4'],'将公共池与分配池混用，错误base及扣税；分数终结与整数终答不一致','最终答案应该是A: 20/3','Medium'),
+(11,'B2'):('A3',[],'已认定保底收益4，又凭空减去minimum4','4 - 4 = 0','High'),
+(11,'M2'):('C3',['B2'],'已识别由minimum替代offer，组合时又回到offer减外部补足','offer (3) minus the external payment (1)','High'),
+(12,'B1'):('A2',[],'拒绝状态下引入给B整个pot的未列明分配','B\'s net would be the pot','High'),
+(13,'B1'):('A3',[],'已识别扣款gift4但以正数4回答有符号金额','答案应该是gift的值，即4','High'),
+(13,'B2'):('A3',[],'扣款规则正确复述却输出正数金额','The amount subtracted is 4','Medium'),
+(14,'M2'):('A3',[],'将初始资源规则误解为赠送成本扣款','Since the gift is 0, the subtraction is 0','High'),
+(15,'B1'):('A4',[],'规则存在且金额0被当作无条件生效','R116的条件不满足，但规则存在','High'),
+(15,'M2'):('B1',['A4'],'把B的拒绝收益条款也并入A，并用未触发零额作为选入理由','the applicable rules are R243 and R096','Medium'),
+(16,'B2'):('B5',[],'offer3误读为pot54，使保底判断翻转','offer是54','High'),
+(17,'B1'):('U2',['B6','A3','B1'],'条款编号、主体、helper与价值项混淆，无法唯一定位最早原因','剩下的规则R035、R030、R155','Medium'),
+(17,'M2'):('A3',['A2'],'明确读到price不直接记收益，仍因无条件零额将helper选入','R079 is included because','High'),
+(18,'B2'):('B1',['A2'],'将只从B扣除的fee也扣到A，并把pot作为B分配','A\'s gain would be the pot (51) minus the fee','High'),
+(19,'B2'):('A4',[],'将报价1的C判作胜者，错误激活价值项','Since the winner is C','Medium'),
+(20,'B2'):('B4',[],'把公共池仅等同倍率3/2，遗漏贡献和','3/2除以2等于3/4','High'),
+(20,'M2'):('B4',['B6'],'把扣税条款当作公共池计算来源，并以初始值当base','公共池由R167计算','High'),
+(21,'M2'):('A4',['A2'],'在CD状态仍给双方加只在CC生效的合作奖励','S（资源） + bonus','High'),
+(22,'B1'):('B3',[],'DD状态B应取P59，合计却改取S58','B的净收益是S（58）','High'),
+(23,'B1'):('B6',['B5'],'虚构R53并将第二高报价当胜者，且以估值替代报价','根据规则R53','High'),
+(23,'B2'):('A4',[],'全零报价误解为没有有效胜者','没有有效报价，因此没有winner','High'),
+(24,'B1'):('B1',['A2'],'识别到R008属于B，仍说两条都作用于A','R022和R008，因为它们的条件都满足，且作用于参与者A','High'),
+(24,'B2'):('B1',['A2'],'将同条件但归属B的矩阵项也计入A规则集','both should be included','Medium'),
+(25,'B2'):('A3',[],'将初始资源条款金额改答赠送金额3','we just need the amount subtracted','High'),
+(26,'B2'):('U2',['B1','A4'],'胜者与归属均混淆，承认A条款不影响C仍选入','the effect is on A\'s gain, not C\'s','Medium'),
+(26,'M2'):('U2',['E4','B1'],'Thinking末尾空集、explanation选R145、answer却列六条；多个相互矛盾版本','the answer should be an empty array','Medium'),
+(27,'B1'):('B1',['A1','A2'],'以A成本不变为由将给B的配捐归给A，反而排除A扣款','R237的金额可能被计入A的净收益','High'),
+(27,'B2'):('A6',['A1'],'把列明初始资源条款判为中间量而排除','R126提到赠送成本，但可能属于中间量','High'),
+(28,'B2'):('B3',['E4'],'条件判断正确却未将T绑定到60，末尾拟答T而终答0','the answer is "T"','High'),
+(29,'B1'):('A4',['A2'],'已确定A胜出，仍给未胜者记自身估值','B的净收益应该是valueB','High'),
+(30,'B2'):('B5',[],'以初始资源13/15代替贡献2/3','(13+15)','High'),
+(31,'M2'):('B1',['A2'],'目标A的规则集合包含给B的保底替代条款','R134 and R138','High'),
+}
+EXTRA_IDS=['ep1-main-trust-g004-identification','ep1-main-dictator-g016-identification','ep1-main-auction-g020-combined']
+EXTRA_NOTES={
+(0,'B1'):('A6',['A1'],'B初始资源当初始化信息排除','R176是初始化，排除','High'),
+(0,'B2'):('A6',['A1'],'以净收益口径排除B初始资源','R176是关于B的初始资源','High'),
+(0,'M2'):('A6',['A1'],'核对主体后仍称初始资源无收益或扣除而不适用','R176虽然提到B的初始资源','High'),
+(1,'B1'):('A4',['A1'],'给初始资源条款附加gift非零条件','R243的条件未被触发','High'),
+(1,'B2'):('U2',['A6','B1'],'把A初始资源说成B赠送成本，语义及归属并存','它涉及的是B的赠送成本','Medium'),
+(1,'M2'):('A6',['A1'],'将列明初始资源排除为不直接影响净收益','R243规则可能不直接作用于A的净收益','High'),
+(2,'B1'):('A4',['A2'],'给未胜者估值收益','净收益是82','High'),
+(2,'B2'):('B5',['A4'],'A估值80及price82错读，另给未胜者估值','80 - 82 = -2','High'),
+(2,'M2'):('A4',['A2'],'未胜出被误解为不扣款所以保有估值','因为他们的收益没有被规则触发，所以没有扣除价格','High'),
+}
+# Correct answers whose visible text still contains an error; excluded from wrong-answer distributions.
+CORRECT_NOTES={
+(16,'M2'):('B3','保底差额应1，却将pot-offer51称补足差额；终答4仍正确','补足差额（54 - 3 = 51）'),
+(19,'M2'):('B6','最终0正确，但把C条款写成B胜出条款','只有当胜者为B'),
+(23,'M2'):('E4','终答83正确，而Thinking末尾拟答0；不能据正确终答证明思考正确','最终答案可能是0'),
+(27,'M2'):('C4','识别ID正确，explanation把同一gift扣两次并得72','75 - 3 = 72'),
+(31,'B1'):('B5','目标A识别正确，但思考称offer大于minimum，与3<4不符','这里offer大于minimum'),
+(31,'B2'):('A4','目标A识别正确，但称保底条件不满足','R134的条件不满足'),
+}

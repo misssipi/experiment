@@ -1,0 +1,23 @@
+{
+  "status": "paused_pending_new_approval",
+  "saved_by_cell": {
+    "qwen3.7-flash-2026-07-15|direct": 35,
+    "qwen3.7-flash-2026-07-15|step_by_step": 35,
+    "deepseek-v4.1-flash-1017|direct": 35,
+    "deepseek-v4.1-flash-1017|step_by_step": 35,
+    "glm-5.1|direct": 34,
+    "kimi-k2.6|direct": 34
+  },
+  "retained": 138,
+  "archived_old_deepseek": 70,
+  "new_formal_requests": 6156,
+  "new_by_provider": {
+    "deepseek_official": 2098,
+    "qianwen": 4058
+  },
+  "benchmark_frozen_paths_checked": 44,
+  "old_api_raw_unchanged": true,
+  "formal_plan_sha256": "cc584755773272db96068810c0bff69a8a571235cf6addbdad0fde31b7d12e2e",
+  "compat_plan_sha256": "8aac85aa4206bbd7da6db6704ce2b6de6af1dbfd8877e2f3b7c842bc186d2c3d",
+  "new_calls": 0
+}

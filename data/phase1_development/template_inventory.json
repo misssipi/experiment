@@ -1,0 +1,182 @@
+[
+  {
+    "template_id": "public_goods-v0",
+    "game": "public_goods",
+    "variant": 0,
+    "mechanism_status": "baseline",
+    "semantic_rule_blocks": 2,
+    "atomic_rule_count": null,
+    "dependency_depth": null,
+    "annotation_status": "block_count_only; atomic/dependency annotation pending"
+  },
+  {
+    "template_id": "public_goods-v1",
+    "game": "public_goods",
+    "variant": 1,
+    "mechanism_status": "explicit_designed_extension",
+    "semantic_rule_blocks": 3,
+    "atomic_rule_count": null,
+    "dependency_depth": null,
+    "annotation_status": "block_count_only; atomic/dependency annotation pending"
+  },
+  {
+    "template_id": "public_goods-v2",
+    "game": "public_goods",
+    "variant": 2,
+    "mechanism_status": "explicit_designed_extension",
+    "semantic_rule_blocks": 2,
+    "atomic_rule_count": null,
+    "dependency_depth": null,
+    "annotation_status": "block_count_only; atomic/dependency annotation pending"
+  },
+  {
+    "template_id": "trust-v0",
+    "game": "trust",
+    "variant": 0,
+    "mechanism_status": "baseline",
+    "semantic_rule_blocks": 2,
+    "atomic_rule_count": null,
+    "dependency_depth": null,
+    "annotation_status": "block_count_only; atomic/dependency annotation pending"
+  },
+  {
+    "template_id": "trust-v1",
+    "game": "trust",
+    "variant": 1,
+    "mechanism_status": "explicit_designed_extension",
+    "semantic_rule_blocks": 3,
+    "atomic_rule_count": null,
+    "dependency_depth": null,
+    "annotation_status": "block_count_only; atomic/dependency annotation pending"
+  },
+  {
+    "template_id": "trust-v2",
+    "game": "trust",
+    "variant": 2,
+    "mechanism_status": "explicit_designed_extension",
+    "semantic_rule_blocks": 3,
+    "atomic_rule_count": null,
+    "dependency_depth": null,
+    "annotation_status": "block_count_only; atomic/dependency annotation pending"
+  },
+  {
+    "template_id": "ultimatum-v0",
+    "game": "ultimatum",
+    "variant": 0,
+    "mechanism_status": "baseline",
+    "semantic_rule_blocks": 2,
+    "atomic_rule_count": null,
+    "dependency_depth": null,
+    "annotation_status": "block_count_only; atomic/dependency annotation pending"
+  },
+  {
+    "template_id": "ultimatum-v1",
+    "game": "ultimatum",
+    "variant": 1,
+    "mechanism_status": "explicit_designed_extension",
+    "semantic_rule_blocks": 3,
+    "atomic_rule_count": null,
+    "dependency_depth": null,
+    "annotation_status": "block_count_only; atomic/dependency annotation pending"
+  },
+  {
+    "template_id": "ultimatum-v2",
+    "game": "ultimatum",
+    "variant": 2,
+    "mechanism_status": "explicit_designed_extension",
+    "semantic_rule_blocks": 2,
+    "atomic_rule_count": null,
+    "dependency_depth": null,
+    "annotation_status": "block_count_only; atomic/dependency annotation pending"
+  },
+  {
+    "template_id": "prisoners_dilemma-v0",
+    "game": "prisoners_dilemma",
+    "variant": 0,
+    "mechanism_status": "baseline",
+    "semantic_rule_blocks": 1,
+    "atomic_rule_count": null,
+    "dependency_depth": null,
+    "annotation_status": "block_count_only; atomic/dependency annotation pending"
+  },
+  {
+    "template_id": "prisoners_dilemma-v1",
+    "game": "prisoners_dilemma",
+    "variant": 1,
+    "mechanism_status": "explicit_designed_extension",
+    "semantic_rule_blocks": 2,
+    "atomic_rule_count": null,
+    "dependency_depth": null,
+    "annotation_status": "block_count_only; atomic/dependency annotation pending"
+  },
+  {
+    "template_id": "prisoners_dilemma-v2",
+    "game": "prisoners_dilemma",
+    "variant": 2,
+    "mechanism_status": "explicit_designed_extension",
+    "semantic_rule_blocks": 2,
+    "atomic_rule_count": null,
+    "dependency_depth": null,
+    "annotation_status": "block_count_only; atomic/dependency annotation pending"
+  },
+  {
+    "template_id": "dictator-v0",
+    "game": "dictator",
+    "variant": 0,
+    "mechanism_status": "baseline",
+    "semantic_rule_blocks": 1,
+    "atomic_rule_count": null,
+    "dependency_depth": null,
+    "annotation_status": "block_count_only; atomic/dependency annotation pending"
+  },
+  {
+    "template_id": "dictator-v1",
+    "game": "dictator",
+    "variant": 1,
+    "mechanism_status": "explicit_designed_extension",
+    "semantic_rule_blocks": 2,
+    "atomic_rule_count": null,
+    "dependency_depth": null,
+    "annotation_status": "block_count_only; atomic/dependency annotation pending"
+  },
+  {
+    "template_id": "dictator-v2",
+    "game": "dictator",
+    "variant": 2,
+    "mechanism_status": "explicit_designed_extension",
+    "semantic_rule_blocks": 2,
+    "atomic_rule_count": null,
+    "dependency_depth": null,
+    "annotation_status": "block_count_only; atomic/dependency annotation pending"
+  },
+  {
+    "template_id": "auction-v0",
+    "game": "auction",
+    "variant": 0,
+    "mechanism_status": "baseline",
+    "semantic_rule_blocks": 2,
+    "atomic_rule_count": null,
+    "dependency_depth": null,
+    "annotation_status": "block_count_only; atomic/dependency annotation pending"
+  },
+  {
+    "template_id": "auction-v1",
+    "game": "auction",
+    "variant": 1,
+    "mechanism_status": "explicit_designed_extension",
+    "semantic_rule_blocks": 2,
+    "atomic_rule_count": null,
+    "dependency_depth": null,
+    "annotation_status": "block_count_only; atomic/dependency annotation pending"
+  },
+  {
+    "template_id": "auction-v2",
+    "game": "auction",
+    "variant": 2,
+    "mechanism_status": "explicit_designed_extension",
+    "semantic_rule_blocks": 2,
+    "atomic_rule_count": null,
+    "dependency_depth": null,
+    "annotation_status": "block_count_only; atomic/dependency annotation pending"
+  }
+]

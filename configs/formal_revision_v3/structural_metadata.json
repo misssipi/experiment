@@ -1,0 +1,725 @@
+{
+  "public_goods-v0": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 6,
+    "conditional_rule_count": 0,
+    "interaction_types": [
+      "additive",
+      "redistribution",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "public_goods-v1": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 8,
+    "conditional_rule_count": 2,
+    "interaction_types": [
+      "additive",
+      "conditional_additive",
+      "redistribution",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "public_goods-v2": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 6,
+    "conditional_rule_count": 0,
+    "interaction_types": [
+      "additive",
+      "redistribution",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "public_goods-v3": {
+    "dependency_depth": 5,
+    "payoff_atom_count": 8,
+    "conditional_rule_count": 2,
+    "interaction_types": [
+      "additive",
+      "redistribution",
+      "snapshot",
+      "subtractive",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "public_goods-v4": {
+    "dependency_depth": 6,
+    "payoff_atom_count": 12,
+    "conditional_rule_count": 6,
+    "interaction_types": [
+      "additive",
+      "conditional_additive",
+      "redistribution",
+      "snapshot",
+      "subtractive",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "public_goods-v5": {
+    "dependency_depth": 4,
+    "payoff_atom_count": 8,
+    "conditional_rule_count": 8,
+    "interaction_types": [
+      "additive",
+      "override",
+      "redistribution",
+      "snapshot",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "public_goods-v6": {
+    "dependency_depth": 4,
+    "payoff_atom_count": 10,
+    "conditional_rule_count": 0,
+    "interaction_types": [
+      "additive",
+      "order_sensitive",
+      "redistribution",
+      "snapshot",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "public_goods-v7": {
+    "dependency_depth": 4,
+    "payoff_atom_count": 10,
+    "conditional_rule_count": 0,
+    "interaction_types": [
+      "additive",
+      "order_sensitive",
+      "redistribution",
+      "snapshot",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "public_goods-v8": {
+    "dependency_depth": 4,
+    "payoff_atom_count": 10,
+    "conditional_rule_count": 2,
+    "interaction_types": [
+      "additive",
+      "conditional_additive",
+      "cross_agent_coupling",
+      "redistribution",
+      "snapshot",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "public_goods-v9": {
+    "dependency_depth": 5,
+    "payoff_atom_count": 8,
+    "conditional_rule_count": 2,
+    "interaction_types": [
+      "additive",
+      "conditional_activation",
+      "conditional_propagation",
+      "redistribution",
+      "snapshot",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "trust-v0": {
+    "dependency_depth": 2,
+    "payoff_atom_count": 6,
+    "conditional_rule_count": 0,
+    "interaction_types": [
+      "additive",
+      "multiplicative_transfer",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "trust-v1": {
+    "dependency_depth": 2,
+    "payoff_atom_count": 7,
+    "conditional_rule_count": 1,
+    "interaction_types": [
+      "additive",
+      "conditional_additive",
+      "multiplicative_transfer",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "trust-v2": {
+    "dependency_depth": 2,
+    "payoff_atom_count": 7,
+    "conditional_rule_count": 1,
+    "interaction_types": [
+      "additive",
+      "multiplicative_transfer",
+      "subtractive",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "trust-v3": {
+    "dependency_depth": 4,
+    "payoff_atom_count": 8,
+    "conditional_rule_count": 2,
+    "interaction_types": [
+      "additive",
+      "multiplicative_transfer",
+      "snapshot",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "trust-v4": {
+    "dependency_depth": 5,
+    "payoff_atom_count": 11,
+    "conditional_rule_count": 5,
+    "interaction_types": [
+      "additive",
+      "conditional_additive",
+      "multiplicative_transfer",
+      "redistribution",
+      "snapshot",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "trust-v5": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 9,
+    "conditional_rule_count": 9,
+    "interaction_types": [
+      "additive",
+      "multiplicative_transfer",
+      "override",
+      "snapshot",
+      "subtractive",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "trust-v6": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 10,
+    "conditional_rule_count": 0,
+    "interaction_types": [
+      "additive",
+      "multiplicative_transfer",
+      "order_sensitive",
+      "snapshot",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "trust-v7": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 10,
+    "conditional_rule_count": 0,
+    "interaction_types": [
+      "additive",
+      "multiplicative_transfer",
+      "order_sensitive",
+      "snapshot",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "trust-v8": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 9,
+    "conditional_rule_count": 1,
+    "interaction_types": [
+      "additive",
+      "conditional_additive",
+      "cross_agent_coupling",
+      "multiplicative_transfer",
+      "snapshot",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "trust-v9": {
+    "dependency_depth": 4,
+    "payoff_atom_count": 9,
+    "conditional_rule_count": 3,
+    "interaction_types": [
+      "additive",
+      "conditional_activation",
+      "conditional_propagation",
+      "multiplicative_transfer",
+      "snapshot",
+      "subtractive",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "ultimatum-v0": {
+    "dependency_depth": 2,
+    "payoff_atom_count": 4,
+    "conditional_rule_count": 4,
+    "interaction_types": [
+      "mutual_exclusion"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "ultimatum-v1": {
+    "dependency_depth": 2,
+    "payoff_atom_count": 5,
+    "conditional_rule_count": 5,
+    "interaction_types": [
+      "mutual_exclusion",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "ultimatum-v2": {
+    "dependency_depth": 2,
+    "payoff_atom_count": 5,
+    "conditional_rule_count": 5,
+    "interaction_types": [
+      "mutual_exclusion",
+      "override"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "ultimatum-v3": {
+    "dependency_depth": 4,
+    "payoff_atom_count": 6,
+    "conditional_rule_count": 6,
+    "interaction_types": [
+      "mutual_exclusion",
+      "snapshot",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "ultimatum-v4": {
+    "dependency_depth": 5,
+    "payoff_atom_count": 9,
+    "conditional_rule_count": 9,
+    "interaction_types": [
+      "mutual_exclusion",
+      "redistribution",
+      "snapshot",
+      "subtractive",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "ultimatum-v5": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 7,
+    "conditional_rule_count": 7,
+    "interaction_types": [
+      "mutual_exclusion",
+      "override",
+      "snapshot"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "ultimatum-v6": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 8,
+    "conditional_rule_count": 4,
+    "interaction_types": [
+      "additive",
+      "mutual_exclusion",
+      "order_sensitive",
+      "snapshot"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "ultimatum-v7": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 8,
+    "conditional_rule_count": 4,
+    "interaction_types": [
+      "additive",
+      "mutual_exclusion",
+      "order_sensitive",
+      "snapshot"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "ultimatum-v8": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 7,
+    "conditional_rule_count": 5,
+    "interaction_types": [
+      "cross_agent_coupling",
+      "mutual_exclusion",
+      "snapshot",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "ultimatum-v9": {
+    "dependency_depth": 4,
+    "payoff_atom_count": 7,
+    "conditional_rule_count": 7,
+    "interaction_types": [
+      "conditional_activation",
+      "conditional_propagation",
+      "mutual_exclusion",
+      "override",
+      "snapshot"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "prisoners_dilemma-v0": {
+    "dependency_depth": 2,
+    "payoff_atom_count": 8,
+    "conditional_rule_count": 8,
+    "interaction_types": [
+      "mutual_exclusion"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "prisoners_dilemma-v1": {
+    "dependency_depth": 2,
+    "payoff_atom_count": 10,
+    "conditional_rule_count": 10,
+    "interaction_types": [
+      "conditional_additive",
+      "mutual_exclusion"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "prisoners_dilemma-v2": {
+    "dependency_depth": 2,
+    "payoff_atom_count": 10,
+    "conditional_rule_count": 10,
+    "interaction_types": [
+      "mutual_exclusion",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "prisoners_dilemma-v3": {
+    "dependency_depth": 4,
+    "payoff_atom_count": 10,
+    "conditional_rule_count": 10,
+    "interaction_types": [
+      "mutual_exclusion",
+      "snapshot",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "prisoners_dilemma-v4": {
+    "dependency_depth": 5,
+    "payoff_atom_count": 14,
+    "conditional_rule_count": 14,
+    "interaction_types": [
+      "conditional_additive",
+      "mutual_exclusion",
+      "redistribution",
+      "snapshot",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "prisoners_dilemma-v5": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 12,
+    "conditional_rule_count": 12,
+    "interaction_types": [
+      "mutual_exclusion",
+      "override",
+      "snapshot",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "prisoners_dilemma-v6": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 12,
+    "conditional_rule_count": 8,
+    "interaction_types": [
+      "additive",
+      "mutual_exclusion",
+      "order_sensitive",
+      "snapshot"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "prisoners_dilemma-v7": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 12,
+    "conditional_rule_count": 8,
+    "interaction_types": [
+      "additive",
+      "mutual_exclusion",
+      "order_sensitive",
+      "snapshot"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "prisoners_dilemma-v8": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 12,
+    "conditional_rule_count": 10,
+    "interaction_types": [
+      "conditional_additive",
+      "cross_agent_coupling",
+      "mutual_exclusion",
+      "snapshot"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "prisoners_dilemma-v9": {
+    "dependency_depth": 4,
+    "payoff_atom_count": 12,
+    "conditional_rule_count": 12,
+    "interaction_types": [
+      "conditional_activation",
+      "conditional_propagation",
+      "mutual_exclusion",
+      "snapshot",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 2
+  },
+  "dictator-v0": {
+    "dependency_depth": 2,
+    "payoff_atom_count": 3,
+    "conditional_rule_count": 0,
+    "interaction_types": [
+      "additive",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 1
+  },
+  "dictator-v1": {
+    "dependency_depth": 2,
+    "payoff_atom_count": 4,
+    "conditional_rule_count": 1,
+    "interaction_types": [
+      "additive",
+      "conditional_additive",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 1
+  },
+  "dictator-v2": {
+    "dependency_depth": 2,
+    "payoff_atom_count": 4,
+    "conditional_rule_count": 0,
+    "interaction_types": [
+      "additive",
+      "multiplicative_transfer",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 1
+  },
+  "dictator-v3": {
+    "dependency_depth": 4,
+    "payoff_atom_count": 5,
+    "conditional_rule_count": 2,
+    "interaction_types": [
+      "additive",
+      "snapshot",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 1
+  },
+  "dictator-v4": {
+    "dependency_depth": 5,
+    "payoff_atom_count": 8,
+    "conditional_rule_count": 5,
+    "interaction_types": [
+      "additive",
+      "conditional_additive",
+      "redistribution",
+      "snapshot",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 1
+  },
+  "dictator-v5": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 6,
+    "conditional_rule_count": 6,
+    "interaction_types": [
+      "additive",
+      "multiplicative_transfer",
+      "override",
+      "snapshot",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 1
+  },
+  "dictator-v6": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 7,
+    "conditional_rule_count": 0,
+    "interaction_types": [
+      "additive",
+      "order_sensitive",
+      "snapshot",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 1
+  },
+  "dictator-v7": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 7,
+    "conditional_rule_count": 0,
+    "interaction_types": [
+      "additive",
+      "order_sensitive",
+      "snapshot",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 1
+  },
+  "dictator-v8": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 6,
+    "conditional_rule_count": 1,
+    "interaction_types": [
+      "additive",
+      "conditional_additive",
+      "cross_agent_coupling",
+      "snapshot",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 1
+  },
+  "dictator-v9": {
+    "dependency_depth": 4,
+    "payoff_atom_count": 6,
+    "conditional_rule_count": 2,
+    "interaction_types": [
+      "additive",
+      "conditional_activation",
+      "conditional_propagation",
+      "multiplicative_transfer",
+      "snapshot",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 1
+  },
+  "auction-v0": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 6,
+    "conditional_rule_count": 6,
+    "interaction_types": [
+      "conditional_additive",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 6
+  },
+  "auction-v1": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 6,
+    "conditional_rule_count": 6,
+    "interaction_types": [
+      "conditional_additive",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 6
+  },
+  "auction-v2": {
+    "dependency_depth": 3,
+    "payoff_atom_count": 6,
+    "conditional_rule_count": 3,
+    "interaction_types": [
+      "conditional_additive",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 6
+  },
+  "auction-v3": {
+    "dependency_depth": 5,
+    "payoff_atom_count": 8,
+    "conditional_rule_count": 8,
+    "interaction_types": [
+      "conditional_additive",
+      "snapshot",
+      "subtractive",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 6
+  },
+  "auction-v4": {
+    "dependency_depth": 6,
+    "payoff_atom_count": 12,
+    "conditional_rule_count": 12,
+    "interaction_types": [
+      "conditional_additive",
+      "redistribution",
+      "snapshot",
+      "subtractive",
+      "transfer"
+    ],
+    "cross_participant_dependency_edge_count": 6
+  },
+  "auction-v5": {
+    "dependency_depth": 4,
+    "payoff_atom_count": 9,
+    "conditional_rule_count": 9,
+    "interaction_types": [
+      "conditional_additive",
+      "override",
+      "snapshot",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 6
+  },
+  "auction-v6": {
+    "dependency_depth": 4,
+    "payoff_atom_count": 12,
+    "conditional_rule_count": 6,
+    "interaction_types": [
+      "additive",
+      "conditional_additive",
+      "order_sensitive",
+      "snapshot",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 6
+  },
+  "auction-v7": {
+    "dependency_depth": 4,
+    "payoff_atom_count": 12,
+    "conditional_rule_count": 6,
+    "interaction_types": [
+      "additive",
+      "conditional_additive",
+      "order_sensitive",
+      "snapshot",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 6
+  },
+  "auction-v8": {
+    "dependency_depth": 4,
+    "payoff_atom_count": 9,
+    "conditional_rule_count": 6,
+    "interaction_types": [
+      "conditional_additive",
+      "cross_agent_coupling",
+      "snapshot",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 6
+  },
+  "auction-v9": {
+    "dependency_depth": 5,
+    "payoff_atom_count": 8,
+    "conditional_rule_count": 5,
+    "interaction_types": [
+      "conditional_activation",
+      "conditional_additive",
+      "conditional_propagation",
+      "snapshot",
+      "subtractive"
+    ],
+    "cross_participant_dependency_edge_count": 6
+  }
+}

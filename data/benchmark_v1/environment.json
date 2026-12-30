@@ -1,0 +1,9 @@
+{
+  "python": "3.14.6 (main, Jun 11 2026, 04:05:02) [MSC v.1944 64 bit (AMD64)]",
+  "implementation": "CPython",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "sqlite": "3.53.1",
+  "required_dependencies": "Python standard library only for construction, scoring, HTTP and statistical analysis",
+  "optional_figures_lock_sha256": "515d5b0acdd3a29cedca9920586e57cba634469b0cb776eef7b35c0e7078f5b9",
+  "git_commit": "not available; reproducible code identity uses full source SHA256 map and archived source zip"
+}

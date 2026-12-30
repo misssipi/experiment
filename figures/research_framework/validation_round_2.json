@@ -1,0 +1,56 @@
+{
+  "canvas": [
+    1754,
+    896
+  ],
+  "reference_sha256": "2e519a13bc49185e5739a67555d5d31d97fd8ba268fbe12ccbc4c807fd1a8bd4",
+  "round": 2,
+  "text_elements": 130,
+  "tspan_elements": 44,
+  "svg_image_elements": 0,
+  "text_bounds_issues": [],
+  "pdf_pages": 1,
+  "pdf_image_objects": 0,
+  "pdf_type3_vector_fonts": 4,
+  "png_pixels": [
+    5262,
+    2688
+  ],
+  "dpi": 557,
+  "regional_pixel_comparison": {
+    "benchmark": {
+      "mean_absolute_rgb_error": 23.327903685519228
+    },
+    "evaluation": {
+      "mean_absolute_rgb_error": 21.102970516515185
+    },
+    "diagnosis": {
+      "mean_absolute_rgb_error": 28.595432820155185
+    },
+    "enhancement": {
+      "mean_absolute_rgb_error": 24.219872068625104
+    },
+    "validation": {
+      "mean_absolute_rgb_error": 20.174533689250115
+    }
+  },
+  "pixel_metrics_note": "Pixel error includes corrected text and manually redrawn icons; not a claimed fidelity percentage.",
+  "files": {
+    "research_framework.svg": {
+      "sha256": "28f48c823f18c6eb13f2b511112208d75cf91eb6d4e7a61149316abe46373529",
+      "bytes": 248245
+    },
+    "research_framework.pdf": {
+      "sha256": "49423a967ebc09c52052d32517d1b604dd2b1fed1d168eadea9f0387e7e90a38",
+      "bytes": 211216
+    },
+    "research_framework.png": {
+      "sha256": "ff9cf40713d702556db2940069bf69089a741add636207c62fc753e59bf8488a",
+      "bytes": 1788600
+    },
+    "draw_research_framework.py": {
+      "sha256": "0c5a5ef357bfe05cf9dd4cc5b705ab08b079a9e8d2af379ab664f778a3b34294",
+      "bytes": 28597
+    }
+  }
+}

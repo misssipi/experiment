@@ -1,0 +1,6 @@
+{
+  "enabled": false,
+  "authorization_status": "pending",
+  "plan_sha256": "0f6a3e4661d6b1a9c62e9ff81155369d0816ac80b3db2c89442e5a139be9056d",
+  "tests_sha256": "129b0809088790f13b87b8ab896df5c5a962ae4ab09cbc97d02add794b7659ff"
+}

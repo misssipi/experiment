@@ -1,0 +1,20 @@
+{
+  "engineering_compatibility_passed": true,
+  "account_available": true,
+  "currency": "CNY",
+  "balance_sufficient_for_nominal_official_cap": true,
+  "billing_reconciled": false,
+  "formal_explicitly_authorized": true,
+  "all_resume_conditions_met": false,
+  "current_dispatch": "serial global6RPM",
+  "parallel_dispatch_authorized": false,
+  "frozen_benchmark_unchanged": true,
+  "remaining_formal_normal_calls": 6120,
+  "evidence": "results/deepseek_official_compat_v1/integrity_receipt.json",
+  "first_formal_batch_passed": false,
+  "frozen_output_protocol_failure_observed": true,
+  "conditional_gates_failed": true,
+  "formal_approval_does_not_need_repetition": true,
+  "observed_official_balance": "340.01",
+  "new_api_calls_blocked_by_closed_record": true
+}

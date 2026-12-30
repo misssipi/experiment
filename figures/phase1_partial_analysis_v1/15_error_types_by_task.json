@@ -1,0 +1,89 @@
+{
+  "caption": "Observable error types x task across 1623 received DS responses; labels overlap; visible arithmetic is local evidence, not sole cause. No unexecuted outcomes.",
+  "data": {
+    "tasks": [
+      "identification",
+      "single",
+      "combined",
+      "condition",
+      "subject",
+      "binding"
+    ],
+    "error_types": [
+      "Protocol",
+      "Rule set",
+      "Single value",
+      "Combined map",
+      "Condition",
+      "Subject",
+      "Binding",
+      "Visible arithmetic"
+    ],
+    "counts": [
+      [
+        44,
+        9,
+        0,
+        5,
+        1,
+        5
+      ],
+      [
+        105,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        19,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        175,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        18,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        10,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "version": "formal-provider-v2-parallel-20261214",
+  "enabled": true,
+  "authorization_status": "user_approved",
+  "approval_record": {
+    "source": "docs/USER_PARALLEL_FORMAL_DIRECTIVE_20261214.md",
+    "sha256": "3358b131bf6cc8e37ed211d6523f13a0f981abbe0d8cac4f22b8d8276ec69e56",
+    "conditional_budget_safety": true
+  },
+  "base_plan_sha256": "cc584755773272db96068810c0bff69a8a571235cf6addbdad0fde31b7d12e2e",
+  "normal_calls": 6156,
+  "attempt_cap": 6772,
+  "history_formal_cny": ".6677639",
+  "history_stage_cny": "2.0044243",
+  "formal_cumulative_cap_cny": "145",
+  "stage_cumulative_cap_cny": "150",
+  "providers": {
+    "deepseek_official": {
+      "normal_calls": 2098,
+      "attempt_cap": 2308,
+      "cost_cap_cny": "40",
+      "rpm": 6
+    },
+    "qianwen": {
+      "normal_calls": 4058,
+      "attempt_cap": 4464,
+      "cost_cap_cny": "105",
+      "rpm": 6
+    }
+  },
+  "first_batch": {
+    "normal_calls": 120,
+    "attempt_cap": 132,
+    "cost_cap_cny": "5",
+    "deepseek": 86,
+    "qianwen": 34,
+    "semantic_accuracy_used": false
+  },
+  "official_nominal_total_cny": "5.287439216284234847661276001",
+  "financial_policy": {
+    "unknown_prior_debit_held_in_history": true,
+    "initial_deepseek_price_reservation_multiplier": 13,
+    "multiplier_applies_to_UTF8_byte_plus8192_input_and2048_output_upper_reservation": true,
+    "successful_financial_holds_cleared_only_at_actual_balance_checkpoint": true,
+    "failed_or_unknown_reservations_never_released": true,
+    "first_balance_checkpoint_every": 9,
+    "later_every": 20,
+    "balance_material_excess_cny": ".05",
+    "stop_if_observed_ratio_projects_over_cny": "39",
+    "metadata_counts_toward_provider_and_global_and_first_attempt_caps": true,
+    "never_claim_account_debit_is_itemized_batch_invoice": true
+  },
+  "source_hashes": {
+    "src/parallel_formal_ledger.py": "dc32978ddd0bf468c50a812490d0db17e2cf0a134121be54e10f64e305a35e08",
+    "scripts/run_parallel_formal.py": "508ddff08a65822e8b1f48d117e7d524724983b31939026ccefc5d17813cc0c4",
+    "scripts/check_parallel_formal_batch.py": "23bd3d9517e672e0b5af349cf1e8f5bd689af6b1f6758ccb72591950deb7d03b",
+    "src/provider_cohort_merge.py": "4bc0cda0347446ec12d4265db3bd939ccf97050a9ee6116cd143dc365ce9329b"
+  },
+  "tests_sha256": "a0a5c274554d3a5b34ee523e3f32fd9318628e27d7ddf3597305bfaf310c0dbe",
+  "frozen_research_conditions_unchanged": true
+}

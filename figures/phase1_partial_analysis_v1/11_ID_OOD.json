@@ -1,0 +1,108 @@
+{
+  "caption": "Observed accuracy by ID_OOD (associations, not causal effects); n labels are received responses/pairs; 95% template-cluster intervals where estimable",
+  "data": {
+    "categories": [
+      "compositional_ood",
+      "counterfactual_rule",
+      "id_test",
+      "paraphrase_test",
+      "structural_ood"
+    ],
+    "series": {
+      "Direct": [
+        {
+          "rate": 0.5370370370370371,
+          "ci95": [
+            0.4716981132075472,
+            0.6037735849056604
+          ],
+          "n": 108,
+          "templates": 6
+        },
+        {
+          "rate": 0.5324675324675324,
+          "ci95": [
+            0.4125,
+            0.6216216216216216
+          ],
+          "n": 77,
+          "templates": 4
+        },
+        {
+          "rate": 0.7707317073170732,
+          "ci95": [
+            0.7105263157894737,
+            0.8324324324324325
+          ],
+          "n": 205,
+          "templates": 15
+        },
+        {
+          "rate": 0.75,
+          "ci95": [
+            0.65,
+            0.85
+          ],
+          "n": 60,
+          "templates": 5
+        },
+        {
+          "rate": 0.4861878453038674,
+          "ci95": [
+            0.4401114206128134,
+            0.5327868852459017
+          ],
+          "n": 362,
+          "templates": 19
+        }
+      ],
+      "Stepwise": [
+        {
+          "rate": 0.8611111111111112,
+          "ci95": [
+            0.8018018018018018,
+            0.9230769230769231
+          ],
+          "n": 108,
+          "templates": 6
+        },
+        {
+          "rate": 0.935064935064935,
+          "ci95": [
+            0.9125,
+            0.95
+          ],
+          "n": 77,
+          "templates": 4
+        },
+        {
+          "rate": 0.9951219512195122,
+          "ci95": [
+            0.985,
+            1.0
+          ],
+          "n": 205,
+          "templates": 15
+        },
+        {
+          "rate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n": 60,
+          "templates": 5
+        },
+        {
+          "rate": 0.9279778393351801,
+          "ci95": [
+            0.8840579710144928,
+            0.9659090909090909
+          ],
+          "n": 361,
+          "templates": 19
+        }
+      ]
+    }
+  }
+}

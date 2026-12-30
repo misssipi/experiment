@@ -1,0 +1,90 @@
+[
+  {
+    "id": "logicgame",
+    "url": "https://aclanthology.org/2025.findings-acl.77.pdf",
+    "status": "downloaded_and_text_extracted",
+    "sha256": "aa8d75f8fe4a7de758f5c6c437b98f9b35100b0126c0b5eb8da0a69a847085a7",
+    "bytes": 1192983,
+    "retrieval_date": "2026-12-13",
+    "read_depth": "download is not evidence of reading; see benchmark_related_work.md"
+  },
+  {
+    "id": "glee",
+    "url": "https://arxiv.org/pdf/2410.05254v2",
+    "status": "downloaded_and_text_extracted",
+    "sha256": "3bfe96f8bbee924b770ad329399d9dd80321cf069c912e2874d2b98818e87e38",
+    "bytes": 1126165,
+    "retrieval_date": "2026-12-13",
+    "read_depth": "download is not evidence of reading; see benchmark_related_work.md"
+  },
+  {
+    "id": "ruletrek",
+    "url": "https://arxiv.org/pdf/2610.19698v1",
+    "status": "downloaded_and_text_extracted",
+    "sha256": "072889de471b0137b11dcb25cc9c3fef495a96b68c4a9049e2e6af96314e78de",
+    "bytes": 959338,
+    "retrieval_date": "2026-12-13",
+    "read_depth": "download is not evidence of reading; see benchmark_related_work.md"
+  },
+  {
+    "id": "ruleweaver",
+    "url": "https://arxiv.org/pdf/2608.26832v1",
+    "status": "downloaded_and_text_extracted",
+    "sha256": "b50fe692195f588a929349d78c642c85a55e2cf361f5ccdb888e2f5c6a265add",
+    "bytes": 6688995,
+    "retrieval_date": "2026-12-13",
+    "read_depth": "download is not evidence of reading; see benchmark_related_work.md"
+  },
+  {
+    "id": "gtbench",
+    "url": "https://papers.neurips.cc/paper_files/paper/2024/file/3191170938b6102e5c203b036b7c16dd-Paper-Conference.pdf",
+    "status": "downloaded_and_text_extracted",
+    "sha256": "b7114a9b40396b99224a3477241f8aad575aaa6cc603638080d37cd70fea31d8",
+    "bytes": 6237988,
+    "retrieval_date": "2026-12-13",
+    "read_depth": "download is not evidence of reading; see benchmark_related_work.md"
+  },
+  {
+    "id": "gamebot",
+    "url": "https://aclanthology.org/2025.acl-long.378.pdf",
+    "status": "downloaded_and_text_extracted",
+    "sha256": "0879cb19531f766baa051f4834e049300064326407d3b4b887dbf5903fce7854",
+    "bytes": 1472466,
+    "retrieval_date": "2026-12-13",
+    "read_depth": "download is not evidence of reading; see benchmark_related_work.md"
+  },
+  {
+    "id": "govsim",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/ca9567d8ef6b2ea2da0d7eed57b933ee-Paper-Conference.pdf",
+    "status": "downloaded_and_text_extracted",
+    "sha256": "712d2679626396f4038456fd9e3f059ca8dd063d9f7214e0141a34185ea2493d",
+    "bytes": 1283502,
+    "retrieval_date": "2026-12-13",
+    "read_depth": "download is not evidence of reading; see benchmark_related_work.md"
+  },
+  {
+    "id": "finqa",
+    "url": "https://aclanthology.org/2021.emnlp-main.300.pdf",
+    "status": "downloaded_and_text_extracted",
+    "sha256": "916b3fc7eb652311914784623b8be5879b50553efff727cede70db63060b0474",
+    "bytes": 936506,
+    "retrieval_date": "2026-12-13",
+    "read_depth": "download is not evidence of reading; see benchmark_related_work.md"
+  },
+  {
+    "id": "tatqa",
+    "url": "https://aclanthology.org/2021.acl-long.254.pdf",
+    "status": "downloaded_and_text_extracted",
+    "sha256": "173a6509a599c4e9b200acec9f4d970ef60049f9ed86a88ac17558d621ddf025",
+    "bytes": 462319,
+    "retrieval_date": "2026-12-13",
+    "read_depth": "download is not evidence of reading; see benchmark_related_work.md"
+  },
+  {
+    "id": "game_rule_ood",
+    "url": "https://ojs.aaai.org/index.php/AIIDE/article/download/36804/38942/40881",
+    "status": "failed",
+    "error_type": "HTTPError",
+    "retrieval_date": "2026-12-13"
+  }
+]

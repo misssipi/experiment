@@ -1,0 +1,13 @@
+{
+  "enabled": false,
+  "authorization_status": "paused_by_user_offline_only",
+  "source": "docs/USER_SHARED_ACCOUNT_DIRECTIVE_20261214.md",
+  "normal_calls": 2084,
+  "model_attempts": 2293,
+  "balance_GET": 500,
+  "HTTP": 2793,
+  "plan_sha256": "684862a863217204fac553e882e7ff7fa03ed380530bd47bcd7301eba14de1ef",
+  "authorization_still_valid": true,
+  "execution_blocked_by_financial_gate": false,
+  "tests_sha256": "149b2a97963d2a2827613d7f7d0d88799adbd6b725cf292dc294d1495d30eb3c"
+}

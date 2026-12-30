@@ -1,0 +1,31 @@
+{
+  "caption": "Segments: all missing wrong to all missing correct on 1049 planned; dots: observed-only accuracy. No imputation.",
+  "data": {
+    "Direct": {
+      "cell": "deepseek_official|deepseek-flash|direct",
+      "dimension": "all",
+      "value": "all",
+      "correct": 478,
+      "observed": 812,
+      "planned": 1049,
+      "missing": 237,
+      "observed_accuracy": 0.5886699507389163,
+      "worst_all_missing_wrong": 0.45567206863679693,
+      "best_all_missing_correct": 0.6816015252621545,
+      "interpretation": "deterministic completion bounds, NOT a performance estimate or confidence interval"
+    },
+    "Stepwise": {
+      "cell": "deepseek_official|deepseek-flash|step_by_step",
+      "dimension": "all",
+      "value": "all",
+      "correct": 764,
+      "observed": 811,
+      "planned": 1049,
+      "missing": 238,
+      "observed_accuracy": 0.9420468557336621,
+      "worst_all_missing_wrong": 0.7283126787416587,
+      "best_all_missing_correct": 0.9551954242135366,
+      "interpretation": "deterministic completion bounds, NOT a performance estimate or confidence interval"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "qwen3_1.7b": {
+    "global": {
+      "structure_success": 0.7916666666666666,
+      "rule_coverage": 1.0,
+      "execution_success": 0.2916666666666667,
+      "semantic_correct": 0.16666666666666666,
+      "subject_correct": 0.9064069440907677,
+      "condition_behavior_pass": 0.48194532863650513,
+      "expression_behavior_pass": 0.509700559516736,
+      "variable_reads_match": 0.26979856336473984,
+      "dependency_reads_match": 0.5967336176895001,
+      "all_selected_checks_pass": 0.18578731997849643,
+      "calls": 24,
+      "new_calls": 24,
+      "input_tokens": 19869,
+      "output_tokens": 36267,
+      "wall_seconds": 1709.1480122000103,
+      "truncated": 0
+    },
+    "local": {
+      "structure_success": 0.625,
+      "rule_coverage": 0.9953703703703703,
+      "execution_success": 0.2916666666666667,
+      "semantic_correct": 0.125,
+      "subject_correct": 0.8872280225221402,
+      "condition_behavior_pass": 0.5178073628441275,
+      "expression_behavior_pass": 0.47448548863990037,
+      "variable_reads_match": 0.24525905058993294,
+      "dependency_reads_match": 0.5316106619415443,
+      "all_selected_checks_pass": 0.16655384375972612,
+      "calls": 52,
+      "new_calls": 45,
+      "input_tokens": 38375,
+      "output_tokens": 58983,
+      "wall_seconds": 2565.278541500007,
+      "truncated": 0
+    }
+  },
+  "qwen3_4b": {
+    "global": {
+      "structure_success": 0.5833333333333334,
+      "rule_coverage": 0.5833333333333334,
+      "execution_success": 0.5,
+      "semantic_correct": 0.3333333333333333,
+      "subject_correct": 0.5158730158730159,
+      "condition_behavior_pass": 0.5,
+      "expression_behavior_pass": 0.5158730158730159,
+      "variable_reads_match": 0.5,
+      "dependency_reads_match": 0.5833333333333334,
+      "all_selected_checks_pass": 0.38938492063492064,
+      "calls": 24,
+      "new_calls": 24,
+      "input_tokens": 19869,
+      "output_tokens": 168394,
+      "wall_seconds": 27250.144996200004,
+      "truncated": 10
+    },
+    "local": {
+      "structure_success": 0.25,
+      "rule_coverage": 0.25,
+      "execution_success": 0.20833333333333334,
+      "semantic_correct": 0.08333333333333333,
+      "subject_correct": 0.19444444444444445,
+      "condition_behavior_pass": 0.20833333333333334,
+      "expression_behavior_pass": 0.22569444444444445,
+      "variable_reads_match": 0.20833333333333334,
+      "dependency_reads_match": 0.25,
+      "all_selected_checks_pass": 0.15277777777777776,
+      "calls": 52,
+      "new_calls": 45,
+      "input_tokens": 38375,
+      "output_tokens": 182886,
+      "wall_seconds": 23525.631292900027,
+      "truncated": 46
+    }
+  }
+}

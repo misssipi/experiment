@@ -1,0 +1,155 @@
+{
+  "caption": "Paired task effects, 95% template bootstrap; observed common IDs. Not the full-A Holm8 family.",
+  "data": [
+    {
+      "dimension": "task_type",
+      "value": "binding",
+      "n": 97,
+      "templates": 44,
+      "games": 5,
+      "joint": {
+        "both_correct": 92,
+        "direct_only": 0,
+        "stepwise_only": 5,
+        "both_wrong": 0
+      },
+      "direct_accuracy": 0.9484536082474226,
+      "stepwise_accuracy": 1.0,
+      "difference": 0.05154639175257732,
+      "relative_error_reduction": 1.0,
+      "ci95": [
+        0.010638297872340425,
+        0.10112359550561797
+      ],
+      "game_family_signflip_p": 0.125,
+      "mcnemar_exact_p_IID_supplement": 0.0625,
+      "limitation": "Observed common IDs only; template bootstrap may understate shared-game dependence; exact family sign flips coarse; McNemar assumes independent question pairs and is supplementary",
+      "exploratory_Holm_within_dimension_p": 0.375
+    },
+    {
+      "dimension": "task_type",
+      "value": "combined",
+      "n": 183,
+      "templates": 44,
+      "games": 5,
+      "joint": {
+        "both_correct": 30,
+        "direct_only": 0,
+        "stepwise_only": 131,
+        "both_wrong": 22
+      },
+      "direct_accuracy": 0.16393442622950818,
+      "stepwise_accuracy": 0.8797814207650273,
+      "difference": 0.7158469945355191,
+      "relative_error_reduction": 0.8562091503267973,
+      "ci95": [
+        0.6214689265536724,
+        0.8031088082901554
+      ],
+      "game_family_signflip_p": 0.0625,
+      "mcnemar_exact_p_IID_supplement": 7.346839692639297e-40,
+      "limitation": "Observed common IDs only; template bootstrap may understate shared-game dependence; exact family sign flips coarse; McNemar assumes independent question pairs and is supplementary",
+      "exploratory_Holm_within_dimension_p": 0.375
+    },
+    {
+      "dimension": "task_type",
+      "value": "condition",
+      "n": 152,
+      "templates": 44,
+      "games": 5,
+      "joint": {
+        "both_correct": 129,
+        "direct_only": 0,
+        "stepwise_only": 23,
+        "both_wrong": 0
+      },
+      "direct_accuracy": 0.8486842105263158,
+      "stepwise_accuracy": 1.0,
+      "difference": 0.1513157894736842,
+      "relative_error_reduction": 1.0,
+      "ci95": [
+        0.09285714285714286,
+        0.21568627450980393
+      ],
+      "game_family_signflip_p": 0.0625,
+      "mcnemar_exact_p_IID_supplement": 2.384185791015625e-07,
+      "limitation": "Observed common IDs only; template bootstrap may understate shared-game dependence; exact family sign flips coarse; McNemar assumes independent question pairs and is supplementary",
+      "exploratory_Holm_within_dimension_p": 0.375
+    },
+    {
+      "dimension": "task_type",
+      "value": "identification",
+      "n": 168,
+      "templates": 44,
+      "games": 5,
+      "joint": {
+        "both_correct": 40,
+        "direct_only": 3,
+        "stepwise_only": 104,
+        "both_wrong": 21
+      },
+      "direct_accuracy": 0.25595238095238093,
+      "stepwise_accuracy": 0.8571428571428571,
+      "difference": 0.6011904761904762,
+      "relative_error_reduction": 0.808,
+      "ci95": [
+        0.5060975609756098,
+        0.6982248520710059
+      ],
+      "game_family_signflip_p": 0.0625,
+      "mcnemar_exact_p_IID_supplement": 2.5177481866260118e-27,
+      "limitation": "Observed common IDs only; template bootstrap may understate shared-game dependence; exact family sign flips coarse; McNemar assumes independent question pairs and is supplementary",
+      "exploratory_Holm_within_dimension_p": 0.375
+    },
+    {
+      "dimension": "task_type",
+      "value": "single",
+      "n": 97,
+      "templates": 44,
+      "games": 5,
+      "joint": {
+        "both_correct": 69,
+        "direct_only": 0,
+        "stepwise_only": 28,
+        "both_wrong": 0
+      },
+      "direct_accuracy": 0.711340206185567,
+      "stepwise_accuracy": 1.0,
+      "difference": 0.28865979381443296,
+      "relative_error_reduction": 1.0,
+      "ci95": [
+        0.20212765957446807,
+        0.3723404255319149
+      ],
+      "game_family_signflip_p": 0.0625,
+      "mcnemar_exact_p_IID_supplement": 7.450580596923828e-09,
+      "limitation": "Observed common IDs only; template bootstrap may understate shared-game dependence; exact family sign flips coarse; McNemar assumes independent question pairs and is supplementary",
+      "exploratory_Holm_within_dimension_p": 0.375
+    },
+    {
+      "dimension": "task_type",
+      "value": "subject",
+      "n": 114,
+      "templates": 44,
+      "games": 5,
+      "joint": {
+        "both_correct": 113,
+        "direct_only": 1,
+        "stepwise_only": 0,
+        "both_wrong": 0
+      },
+      "direct_accuracy": 1.0,
+      "stepwise_accuracy": 0.9912280701754386,
+      "difference": -0.008771929824561403,
+      "relative_error_reduction": null,
+      "ci95": [
+        -0.026785714285714284,
+        0.0
+      ],
+      "game_family_signflip_p": 1.0,
+      "mcnemar_exact_p_IID_supplement": 1.0,
+      "limitation": "Observed common IDs only; template bootstrap may understate shared-game dependence; exact family sign flips coarse; McNemar assumes independent question pairs and is supplementary",
+      "exploratory_Holm_within_dimension_p": 1.0
+    }
+  ]
+}

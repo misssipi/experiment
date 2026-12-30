@@ -1,0 +1,26 @@
+{
+  "version": "0.2-protocol",
+  "records": 48,
+  "states": 12,
+  "templates": 3,
+  "structural_expansion": false,
+  "ir_sample_ids": [
+    "dev-v0.2-public_goods-00-combined",
+    "dev-v0.2-public_goods-01-combined",
+    "dev-v0.2-public_goods-02-combined",
+    "dev-v0.2-public_goods-03-combined",
+    "dev-v0.2-trust-00-combined",
+    "dev-v0.2-trust-01-combined",
+    "dev-v0.2-trust-02-combined",
+    "dev-v0.2-trust-03-combined",
+    "dev-v0.2-ultimatum-00-combined",
+    "dev-v0.2-ultimatum-01-combined",
+    "dev-v0.2-ultimatum-02-combined",
+    "dev-v0.2-ultimatum-03-combined"
+  ],
+  "hashes": {
+    "data\\development_v02\\samples.jsonl": "97ee7e34f7a4c796e590a7083ea8b3aadb0e56eb4341bef6b40f1acf0f5ed6e6",
+    "data\\private_gold\\development_v02.jsonl": "7b29060d75be39ab713290629f530fe71da2f886605f2b9c9daa314dadc04ecc"
+  },
+  "warning": "Protocol development only, not OOD or final benchmark. No model calls."
+}

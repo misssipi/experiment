@@ -1,0 +1,37 @@
+{
+  "version": "cross-model-v4-engineering-only",
+  "engineering_gate_passed": true,
+  "request_sha256": "2a833faaca1182c95ddad42d1fd7af0399035332504d6e7d06fba69ca1cb013a",
+  "protocol_version": "payoff-answer-v4.0-terminal",
+  "models": {
+    "qwen3.7-flash-2026-07-15": {
+      "interface_valid": true,
+      "response_model": "qwen3.7-flash-2026-07-15"
+    },
+    "deepseek-v4.1-flash-1017": {
+      "interface_valid": true,
+      "response_model": "deepseek-v4.1-flash-1017"
+    },
+    "glm-5.1": {
+      "interface_valid": true,
+      "response_model": "glm-5.1"
+    },
+    "kimi-k2.6": {
+      "interface_valid": true,
+      "response_model": "kimi-k2.6"
+    }
+  },
+  "valid_extraction_by_cell": {
+    "deepseek-v4.1-flash-1017|direct": 11,
+    "deepseek-v4.1-flash-1017|step_by_step": 12,
+    "glm-5.1|direct": 11,
+    "kimi-k2.6|direct": 12,
+    "qwen3.7-flash-2026-07-15|direct": 12,
+    "qwen3.7-flash-2026-07-15|step_by_step": 12
+  },
+  "monitor_fields_agree": true,
+  "semantic_accuracy_used": false,
+  "development_only": true,
+  "normal_responses": 72,
+  "formal_paid_authorization": false
+}

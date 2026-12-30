@@ -1,0 +1,34 @@
+{
+  "version": "phase1-dev-v0.4",
+  "seed": 20261213,
+  "records": 432,
+  "groups": 108,
+  "templates": 18,
+  "games": 6,
+  "by_task": {
+    "identification": 108,
+    "single": 108,
+    "combined": 108,
+    "condition": 108
+  },
+  "by_game": {
+    "public_goods": 72,
+    "trust": 72,
+    "ultimatum": 72,
+    "prisoners_dilemma": 72,
+    "dictator": 72,
+    "auction": 72
+  },
+  "unique_game_state_pairs": 90,
+  "duplicate_questions_ignoring_ids": 0,
+  "crosscheck_mismatches": 0,
+  "formal_test_created": false,
+  "sha256": "b675cc186bfaf323e9dd4e7da441900fc2f6276d214f07120a9f552868682e1f",
+  "predecessor": "phase1-dev-v0.3",
+  "semantic_changes": [
+    "public_goods-v1 own contribution required",
+    "trust-v1 nonzero sent required",
+    "ultimatum-v2 external acceptance minimum overrides B offer term"
+  ],
+  "task_definition": "identification = effective direct ledger contributions to a named recipient; helper/existence/dependency tasks distinct"
+}

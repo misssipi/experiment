@@ -1,0 +1,12 @@
+{
+  "caption": "Exact common sample IDs; semantic correctness transition counts, not independent observations",
+  "data": {
+    "joint": {
+      "both_correct": 473,
+      "direct_only": 4,
+      "stepwise_only": 291,
+      "both_wrong": 43
+    },
+    "n": 811
+  }
+}

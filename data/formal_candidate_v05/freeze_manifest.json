@@ -1,0 +1,103 @@
+{
+  "release": "payoff-benchmark-v1.0",
+  "frozen": true,
+  "freeze_date": "2026-12-13",
+  "candidate_sha256": "cdd06cb25ea4a5c331b522de10f97e0d78db72d2500f7e447e1ae7f75a37821b",
+  "dataset_sha256": "c26f4e7b9f398633b0720fe39801420c3506e90928acf00226af96319efbb3cd",
+  "formal_request_sha256": "7e02305959887692c1062903c6706f4228e2d6e023c66b41eb92b9607f3036da",
+  "protocol_retest_passed": true,
+  "protocol_evidence": {
+    "original_v3_gate_passed": false,
+    "original_v31_gate_passed": false,
+    "active_confirmation": "results/cross_model_v4/summary.json",
+    "active_prompt_version": "payoff-answer-v4.0-terminal",
+    "scorer_version": "payoff-answer-v4.0-terminal",
+    "original_experiments_preserved": true
+  },
+  "template_version": "v05-clarified-levy-helper",
+  "generator_version": "ae66698cd9258fe80c795c9b76a6b45d8e37f2fc0acc6b814a80919ff160d897",
+  "scorer_version": "payoff-answer-v4.0-terminal",
+  "metric_definition_sha256": "0e16ab5f9771635cb5fc2e23e55a7812783ae6fb25f8bcb4aa25e5ef107a5ebb",
+  "statistical_plan_sha256": "cd1d5af0d74ed7e56690990a31810de865363fd1c1155630fe23963c1882a9c8",
+  "scoring_source_hashes": {
+    "src/answer_protocol.py": "de6c81d082e404d861131056ae677a1b2d47b15dfde8fcd471c174b07d0ca8d8",
+    "src/task_answer_protocol.py": "2fb59b9fa576bc972a15a796b83e259efe0315cd2d6abb6c6bfbc7dab19ee56f",
+    "scripts/score_protocol_v4.py": "191ee177d62f99cb4148d59a862e63002f97588f30ea609079ea13730102e72b",
+    "scripts/analyze_formal_experiment.py": "2cf26568571c018982654ee162404c2591b21cf6ee35a79ca6c86c08e734ede1"
+  },
+  "seeds": {
+    "dataset": 20261215,
+    "oracle_QA": 20261216,
+    "semantic_witness": 20261217,
+    "formal_statistics": 20261215
+  },
+  "questions": {
+    "all": 2419,
+    "development": 376,
+    "heldout": 2043,
+    "heldout_core": 1041,
+    "heldout_diagnostics": 1002,
+    "formal_selection": 1049
+  },
+  "contrast_relations": 300,
+  "formal_complete_contrast_relations": 284,
+  "formal_one_sided_contrast_relations": 0,
+  "contrast_member_questions": 532,
+  "formal_paid_authorization": false,
+  "inference_source_hashes": {
+    "src/task_answer_protocol.py": "2fb59b9fa576bc972a15a796b83e259efe0315cd2d6abb6c6bfbc7dab19ee56f",
+    "results/cross_model_v4/compatibility_receipt.json": "5a886ff41b9caf0dfa677ebdf2d9579f444fc530eb2b114e0555fb7f5f21c6a6",
+    "src/answer_protocol.py": "de6c81d082e404d861131056ae677a1b2d47b15dfde8fcd471c174b07d0ca8d8",
+    "src/envelope_prompt.py": "f12a00f60ad066c282bd165acfe2cfc67de9493f6ee28353884b6a95ab92ecef",
+    "src/formal_batches.py": "a619b1c6ede86025763d197e4ae01e76215300836e7c63238b28be73dad7fa50",
+    "configs/formal_v05/batch_plan.json": "531b943c1a3cc5743343ade05cf7b386eb8c7731ba42bcc7fa7508310e0602d7",
+    "src/model_client.py": "358ac314c361cf740d65d4a1f9b5ebadc8d5878a583ae86a8390dbb19b333fe5",
+    "src/inference_guard.py": "ef820bd4024031b93ca2190eb5074637065e0ff331b8bcfc640aca019d31a879",
+    "scripts/run_formal_experiment.py": "be33056b3e7610047163d84c9ce3a088fad5ae6e628012f045e4e2aee019c790",
+    "configs/formal_v05/plan.json": "01c2edaaaedf3c23f9666dadf593508010094bbce56184295b87eebf54d6f9ca",
+    "configs/formal_v05/model_registry.json": "30639027cf3dae7e239631e4d1dfc43e5d406d42e791000aa8598e31573ed0fa",
+    "configs/formal_v05/requests.jsonl": "7e02305959887692c1062903c6706f4228e2d6e023c66b41eb92b9607f3036da"
+  },
+  "public_artifact_sha256": {
+    "data/benchmark_v1/answer_protocol_v4.md": "14905cd62cfe3df0d14e26027be44bb3f309cd8713070994972e82fddcd49f7e",
+    "data/benchmark_v1/compatibility_receipt.json": "5a886ff41b9caf0dfa677ebdf2d9579f444fc530eb2b114e0555fb7f5f21c6a6",
+    "data/benchmark_v1/compositional_ood.jsonl": "ef77afe42aeea347e7ba7918d3082cf3c9192fa88f2deac26b6055bdb51c8a7b",
+    "data/benchmark_v1/contrast_pairs.jsonl": "1f0e02e90927e84dde0a062307d49d46c98df4615333418b182b9738d5c6e712",
+    "data/benchmark_v1/counterfactual_rule.jsonl": "26591d9292f2e821bee88cab006f8e9b6d7307b7d4f572dd957caa8e98253cd5",
+    "data/benchmark_v1/dataset_card.md": "2817b78cc1acb049e65946b08e4cce89c270d883849cc3ae45289521afb172f3",
+    "data/benchmark_v1/development.jsonl": "f561f8c654f88b94d98185d91b09264fb4e2709d6e51192160ca9c0bc53a7f1f",
+    "data/benchmark_v1/environment.json": "361614c83cf277a340bae0c1ddcc344094f6566c8f0f0df412e8bf69daaae8e2",
+    "data/benchmark_v1/evaluation_protocol.md": "0e16ab5f9771635cb5fc2e23e55a7812783ae6fb25f8bcb4aa25e5ef107a5ebb",
+    "data/benchmark_v1/formal_selection.jsonl": "64544ca431b9775f4082379b1f4553933b3d16a084adfcccc47bb99927efb52f",
+    "data/benchmark_v1/heldout_core.jsonl": "bd90bdf3fcacad51bb1a4a50965c0272328207445c4d1de9e728027cbcb158f2",
+    "data/benchmark_v1/heldout_diagnostics.jsonl": "25c0812c2748fa9531cebf0fcdf069ae704b0a6463573ed6e3fd646aba51c878",
+    "data/benchmark_v1/heldout_test.jsonl": "946331862379664c28ae8e08dd461d09213b1c3282f99ae351eb599b78210491",
+    "data/benchmark_v1/id_test.jsonl": "41ccb4828aa41f3978f04a6d882a479a87372e5052cd819020a3733b8a6045c6",
+    "data/benchmark_v1/paraphrase_test.jsonl": "65b1b8b8b34382f4c2681bc02de7e79156534cab7fd63c395bd0f399685aa751",
+    "data/benchmark_v1/samples.jsonl": "c26f4e7b9f398633b0720fe39801420c3506e90928acf00226af96319efbb3cd",
+    "data/benchmark_v1/statistical_analysis_plan.md": "cd1d5af0d74ed7e56690990a31810de865363fd1c1155630fe23963c1882a9c8",
+    "data/benchmark_v1/structural_ood.jsonl": "524fc5ad56bbb54b9dffa93f1e1675f5a8d0320cc11a61b7247af447e9c9741b",
+    "data/benchmark_v1/experiment_config/batch_plan.json": "531b943c1a3cc5743343ade05cf7b386eb8c7731ba42bcc7fa7508310e0602d7",
+    "data/benchmark_v1/experiment_config/model_registry.json": "30639027cf3dae7e239631e4d1dfc43e5d406d42e791000aa8598e31573ed0fa",
+    "data/benchmark_v1/experiment_config/plan.json": "01c2edaaaedf3c23f9666dadf593508010094bbce56184295b87eebf54d6f9ca",
+    "data/benchmark_v1/experiment_config/requests.jsonl": "7e02305959887692c1062903c6706f4228e2d6e023c66b41eb92b9607f3036da",
+    "data/benchmark_v1/experiment_config/samples.jsonl": "64544ca431b9775f4082379b1f4553933b3d16a084adfcccc47bb99927efb52f"
+  },
+  "private_artifact_sha256": {
+    "data/private_gold/benchmark_v1/answers.jsonl": "7d68377d64a3adf31ab299abd98b10cbd6ad95bc1a6993f2b440961692103ed8",
+    "data/private_gold/benchmark_v1/code_snapshot.zip": "0ca0cc762263568bdf8636bdfe196ec3b5d94bde575df958d78a64fee3a6ec36",
+    "data/private_gold/benchmark_v1/contrast_gold.jsonl": "3865a28d880c922afdbe76324c2281174b316000ac36417883b5c331c22476a9",
+    "data/private_gold/benchmark_v1/semantic_witnesses.json": "c576a968d2ff2f8a56fa92f0a1e7ae3cd0d316ba8b6ec2bb00ed1a7e1cc71eae",
+    "data/private_gold/benchmark_v1/source_sha256.json": "305ef627532d8efb78cccbebeeaee75bcc6e8eb29af8c6fa4717bb92e63dbedb",
+    "data/private_gold/benchmark_v1/structural_signatures.json": "307eb4714193fa488819a240804452524be33a08906d165dc786341f1bd9e8f5",
+    "data/private_gold/benchmark_v1/templates.json": "8e3a90ab0e4a44d85ac6d0dcc1a352c4a0837175e4e2bdeb2a159dbb287d9cc4"
+  },
+  "limitations": [
+    "Single-Agent rule/oracle authoring, no independent human validation",
+    "Policy templates share game backbones; not 60 independent mechanisms",
+    "OOD relative to project development, not pretraining knowledge",
+    "Limited lexical paraphrases; no cross-game OOD",
+    "Alias model weights may drift; only current cross-model development compatibility tested",
+    "Original 48-response protocol experiment failed and remains reported"
+  ]
+}

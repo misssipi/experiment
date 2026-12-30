@@ -1,0 +1,30 @@
+{
+  "development_templates": [
+    "public_goods-v0",
+    "public_goods-v1",
+    "public_goods-v2",
+    "trust-v0",
+    "trust-v1",
+    "trust-v2",
+    "ultimatum-v0",
+    "ultimatum-v1",
+    "ultimatum-v2",
+    "prisoners_dilemma-v0",
+    "prisoners_dilemma-v1",
+    "prisoners_dilemma-v2",
+    "dictator-v0",
+    "dictator-v1",
+    "dictator-v2",
+    "auction-v0",
+    "auction-v1",
+    "auction-v2"
+  ],
+  "formal_test_templates": [],
+  "status": "development_only",
+  "isolation_unit": "template/combination/structure; group holds tasks and question variants together",
+  "not_claimed": [
+    "structural_OOD",
+    "rule_paraphrase_generalization",
+    "causal_effect_of_complexity"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "caption": "Observable error counts; internal causes usually unidentifiable; n labels are received responses/pairs; 95% template-cluster intervals where estimable",
+  "data": {
+    "categories": [
+      "Protocol failure",
+      "Rule-set mismatch",
+      "Single numeric mismatch",
+      "Combined map mismatch",
+      "Condition mismatch"
+    ],
+    "series": {
+      "Direct": [
+        {
+          "rate": 63,
+          "n": 812
+        },
+        {
+          "rate": 81,
+          "n": 812
+        },
+        {
+          "rate": 19,
+          "n": 812
+        },
+        {
+          "rate": 153,
+          "n": 812
+        },
+        {
+          "rate": 18,
+          "n": 812
+        }
+      ],
+      "Stepwise": [
+        {
+          "rate": 1,
+          "n": 811
+        },
+        {
+          "rate": 24,
+          "n": 811
+        },
+        {
+          "rate": 0,
+          "n": 811
+        },
+        {
+          "rate": 22,
+          "n": 811
+        },
+        {
+          "rate": 0,
+          "n": 811
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "qianwen",
+  "currency": "CNY",
+  "available_balance_cny": null,
+  "observed_epoch": null,
+  "source": "user_console_report",
+  "confirmed_topup_or_adjustment": false
+}

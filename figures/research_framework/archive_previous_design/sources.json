@@ -1,0 +1,81 @@
+{
+  "recorded_at": "2026-12-18T15:19:58.602434+08:00",
+  "primary": "D:\\Uni\\graduate\\毕业设计表格—全套\\5.西安电子科技大学本科毕设设计（论文）开题报告（需装订）.docx",
+  "files": [
+    {
+      "path": "D:\\Uni\\graduate\\毕业设计表格—全套\\5.西安电子科技大学本科毕设设计（论文）开题报告（需装订）.docx",
+      "bytes": 35357,
+      "sha256": "a078d4f6b6df73d5dc2116fb78b6e6817c2470fbbefd6c9ba410e41ef0439a05"
+    },
+    {
+      "path": "D:\\Uni\\graduate\\experiment1\\RESEARCH_PROMPT.md",
+      "bytes": 48917,
+      "sha256": "032617031d09d5baad41a66321945bdad6203193f147356901d32f4adb9ffda0"
+    },
+    {
+      "path": "D:\\Uni\\graduate\\experiment1\\docs\\PROJECT_STATE.md",
+      "bytes": 45125,
+      "sha256": "cc0132739d6f0c417ccbe8de28af99b0e5c003cbc1056d35660b2adf7c38c6d9"
+    },
+    {
+      "path": "D:\\Uni\\graduate\\experiment1\\docs\\DECISIONS.md",
+      "bytes": 31312,
+      "sha256": "e9c72af79188da0d0c7c9b496af797947dbb6697bbfdbe638f5777df00e8df83"
+    },
+    {
+      "path": "D:\\Uni\\graduate\\experiment1\\docs\\NOVELTY_STATUS.md",
+      "bytes": 5084,
+      "sha256": "a66eb1487bcbe9fd6bae7a18a0e0090d4b427c58f1876a9be3d380ee07e21b56"
+    },
+    {
+      "path": "D:\\Uni\\graduate\\experiment1\\docs\\EXPERIMENT_LOG.md",
+      "bytes": 48135,
+      "sha256": "0bdabf3a52208e3e28708d0c0a579698deafa441c36aac86cf75c6da3378ea1e"
+    },
+    {
+      "path": "D:\\Uni\\graduate\\experiment1\\docs\\taskbook_extracted.txt",
+      "bytes": 2766,
+      "sha256": "05c17d6f3b6f4a3bafc3fdcfa274a0eb4b7ecc32aae91b5b0a28ebd935bbbce7"
+    },
+    {
+      "path": "D:\\Uni\\graduate\\experiment1\\docs\\benchmark_dataset_overview.md",
+      "bytes": 25191,
+      "sha256": "0fa89e01fb9d96286bbced6b026e2fb4fd73fcb3a016495a2dd4d0842a3c6745"
+    },
+    {
+      "path": "D:\\Uni\\graduate\\experiment1\\docs\\benchmark_dataset_statistics.md",
+      "bytes": 14031,
+      "sha256": "a5a9c0246746ee40f2ee2b7cbd8bc042c445dd2a23d9875e527937859ec48de3"
+    },
+    {
+      "path": "D:\\Uni\\graduate\\experiment1\\docs\\benchmark_real_examples.md",
+      "bytes": 64662,
+      "sha256": "ccc11d7cb0d0ccab856d8ef06e359fc1950c9770d8fbad56bd950c051c553d9f"
+    },
+    {
+      "path": "D:\\Uni\\graduate\\experiment1\\docs\\phase1_partial_experiment_report.md",
+      "bytes": 7297,
+      "sha256": "9dacb7236608d9ae349a0354a7ded1564cbc0c149edd9bcc5df43ad67aba0a71"
+    },
+    {
+      "path": "D:\\Uni\\graduate\\experiment1\\docs\\capability_decoupling_report.md",
+      "bytes": 4991,
+      "sha256": "86116ffb2e6c16713b7b215ad057b934714b9b46d1e93961c835f88253722d72"
+    },
+    {
+      "path": "D:\\Uni\\graduate\\experiment1\\docs\\lightweight_error_analysis.md",
+      "bytes": 7131,
+      "sha256": "ad339114a966738e2e51285044c22625bcba51ffd9ffaa68570813522d0bd968"
+    },
+    {
+      "path": "D:\\Uni\\graduate\\experiment1\\docs\\primary_model_selection.md",
+      "bytes": 3320,
+      "sha256": "1d5f4a0dc5bb6605fb29d1d144ed6886d9607332e1718097c0162d022e992d75"
+    },
+    {
+      "path": "D:\\Uni\\graduate\\experiment1\\data\\benchmark_v1\\development.jsonl",
+      "bytes": 931368,
+      "sha256": "f561f8c654f88b94d98185d91b09264fb4e2709d6e51192160ca9c0bc53a7f1f"
+    }
+  ]
+}

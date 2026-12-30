@@ -1,0 +1,2162 @@
+[
+  {
+    "group_id": "v05-public_goods-v0-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-public_goods-v0-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-public_goods-v0-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-public_goods-v0-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-public_goods-v0-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-public_goods-v0-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-public_goods-v1-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-public_goods-v1-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-public_goods-v1-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-public_goods-v1-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-public_goods-v1-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-public_goods-v1-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-public_goods-v2-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-public_goods-v2-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-public_goods-v2-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-public_goods-v2-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-public_goods-v2-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-public_goods-v2-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-public_goods-v3-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-public_goods-v3-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-public_goods-v3-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-public_goods-v3-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-public_goods-v3-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-public_goods-v3-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-public_goods-v4-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 6
+  },
+  {
+    "group_id": "v05-public_goods-v4-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 6
+  },
+  {
+    "group_id": "v05-public_goods-v4-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 6
+  },
+  {
+    "group_id": "v05-public_goods-v4-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 6
+  },
+  {
+    "group_id": "v05-public_goods-v4-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 6
+  },
+  {
+    "group_id": "v05-public_goods-v4-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 6
+  },
+  {
+    "group_id": "v05-public_goods-v5-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v5-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v5-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v5-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v5-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v5-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v6-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v6-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v6-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v6-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v6-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v6-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v7-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v7-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v7-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v7-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v7-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v7-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v8-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v8-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v8-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v8-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v8-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v8-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-public_goods-v9-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-public_goods-v9-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-public_goods-v9-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-public_goods-v9-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-public_goods-v9-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-public_goods-v9-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-trust-v0-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-trust-v0-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-trust-v0-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-trust-v0-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-trust-v0-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-trust-v0-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-trust-v1-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-trust-v1-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-trust-v1-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-trust-v1-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-trust-v1-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-trust-v1-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-trust-v2-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-trust-v2-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-trust-v2-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-trust-v2-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-trust-v2-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-trust-v2-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-trust-v3-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-trust-v3-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-trust-v3-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-trust-v3-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-trust-v3-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-trust-v3-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-trust-v4-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 11,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-trust-v4-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 11,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-trust-v4-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 11,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-trust-v4-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 11,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-trust-v4-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 11,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-trust-v4-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 11,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-trust-v5-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v5-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v5-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v5-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v5-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v5-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v6-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v6-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v6-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v6-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v6-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v6-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v7-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v7-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v7-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v7-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v7-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v7-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v8-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v8-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v8-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v8-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v8-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v8-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-trust-v9-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-trust-v9-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-trust-v9-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-trust-v9-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-trust-v9-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-trust-v9-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-ultimatum-v0-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 4,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-ultimatum-v0-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 4,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-ultimatum-v0-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 4,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-ultimatum-v0-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 4,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-ultimatum-v0-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 4,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-ultimatum-v0-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 4,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-ultimatum-v1-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 5,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-ultimatum-v1-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 5,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-ultimatum-v1-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 5,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-ultimatum-v1-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 5,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-ultimatum-v1-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 5,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-ultimatum-v1-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 5,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-ultimatum-v2-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 5,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-ultimatum-v2-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 5,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-ultimatum-v2-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 5,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-ultimatum-v2-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 5,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-ultimatum-v2-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 5,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-ultimatum-v2-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 5,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-ultimatum-v3-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-ultimatum-v3-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-ultimatum-v3-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-ultimatum-v3-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-ultimatum-v3-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-ultimatum-v3-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-ultimatum-v4-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-ultimatum-v4-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-ultimatum-v4-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-ultimatum-v4-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-ultimatum-v4-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-ultimatum-v4-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-ultimatum-v5-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v5-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v5-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v5-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v5-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v5-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v6-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v6-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v6-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v6-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v6-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v6-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v7-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v7-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v7-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v7-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v7-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v7-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v8-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v8-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v8-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v8-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v8-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v8-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-ultimatum-v9-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-ultimatum-v9-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-ultimatum-v9-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-ultimatum-v9-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-ultimatum-v9-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-ultimatum-v9-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v0-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v0-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v0-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v0-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v0-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v0-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v1-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v1-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v1-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v1-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v1-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v1-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v2-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v2-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v2-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v2-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v2-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v2-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v3-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v3-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v3-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v3-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v3-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v3-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 10,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v4-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 14,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v4-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 14,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v4-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 14,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v4-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 14,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v4-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 14,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v4-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 14,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v5-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v5-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v5-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v5-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v5-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v5-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v6-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v6-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v6-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v6-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v6-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v6-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v7-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v7-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v7-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v7-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v7-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v7-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v8-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v8-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v8-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v8-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v8-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v8-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v9-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v9-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v9-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v9-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v9-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-prisoners_dilemma-v9-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-dictator-v0-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 3,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-dictator-v0-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 3,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-dictator-v0-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 3,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-dictator-v0-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 3,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-dictator-v0-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 3,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-dictator-v0-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 3,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-dictator-v1-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 4,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-dictator-v1-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 4,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-dictator-v1-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 4,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-dictator-v1-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 4,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-dictator-v1-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 4,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-dictator-v1-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 4,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-dictator-v2-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 4,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-dictator-v2-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 4,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-dictator-v2-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 4,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-dictator-v2-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 4,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-dictator-v2-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 4,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-dictator-v2-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 4,
+    "dependency_depth": 2
+  },
+  {
+    "group_id": "v05-dictator-v3-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 5,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-dictator-v3-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 5,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-dictator-v3-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 5,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-dictator-v3-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 5,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-dictator-v3-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 5,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-dictator-v3-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 5,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-dictator-v4-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-dictator-v4-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-dictator-v4-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-dictator-v4-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-dictator-v4-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-dictator-v4-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-dictator-v5-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v5-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v5-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v5-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v5-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v5-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v6-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v6-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v6-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v6-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v6-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v6-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v7-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v7-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v7-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v7-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v7-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v7-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 7,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v8-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v8-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v8-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v8-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v8-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v8-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-dictator-v9-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-dictator-v9-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-dictator-v9-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-dictator-v9-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-dictator-v9-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-dictator-v9-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v0-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-auction-v0-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-auction-v0-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-auction-v0-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-auction-v0-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-auction-v0-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-auction-v1-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-auction-v1-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-auction-v1-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-auction-v1-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-auction-v1-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-auction-v1-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-auction-v2-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-auction-v2-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-auction-v2-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-auction-v2-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-auction-v2-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-auction-v2-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 6,
+    "dependency_depth": 3
+  },
+  {
+    "group_id": "v05-auction-v3-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-auction-v3-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-auction-v3-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-auction-v3-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-auction-v3-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-auction-v3-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-auction-v4-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 6
+  },
+  {
+    "group_id": "v05-auction-v4-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 6
+  },
+  {
+    "group_id": "v05-auction-v4-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 6
+  },
+  {
+    "group_id": "v05-auction-v4-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 6
+  },
+  {
+    "group_id": "v05-auction-v4-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 6
+  },
+  {
+    "group_id": "v05-auction-v4-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 6
+  },
+  {
+    "group_id": "v05-auction-v5-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v5-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v5-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v5-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v5-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v5-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v6-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v6-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v6-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v6-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v6-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v6-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v7-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v7-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v7-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v7-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v7-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v7-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 12,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v8-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v8-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v8-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v8-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v8-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v8-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 9,
+    "dependency_depth": 4
+  },
+  {
+    "group_id": "v05-auction-v9-s0",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-auction-v9-s1",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-auction-v9-s2",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-auction-v9-s3",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-auction-v9-s4",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  },
+  {
+    "group_id": "v05-auction-v9-s5",
+    "formula_equals_event_equals_annotation": true,
+    "atom_count": 8,
+    "dependency_depth": 5
+  }
+]

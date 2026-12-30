@@ -1,0 +1,82 @@
+[
+  {
+    "name": "01_completion_by_game",
+    "caption": "Formal response coverage by game; n labels are received responses/pairs; 95% template-cluster intervals where estimable"
+  },
+  {
+    "name": "02_overall_performance",
+    "caption": "DeepSeek observed performance: different estimands shown explicitly; n labels are received responses/pairs; 95% template-cluster intervals where estimable"
+  },
+  {
+    "name": "03_task",
+    "caption": "Observed accuracy by task (associations, not causal effects); n labels are received responses/pairs; 95% template-cluster intervals where estimable"
+  },
+  {
+    "name": "04_game",
+    "caption": "Observed accuracy by game (associations, not causal effects); n labels are received responses/pairs; 95% template-cluster intervals where estimable"
+  },
+  {
+    "name": "05_game_task_heatmap",
+    "caption": "Game x task accuracy; gray/NA means no received data, not zero ability. Detailed cluster intervals in JSON."
+  },
+  {
+    "name": "06_core_auxiliary",
+    "caption": "Core and auxiliary task micro averages; n labels are received responses/pairs; 95% template-cluster intervals where estimable"
+  },
+  {
+    "name": "07_difficulty",
+    "caption": "Observed accuracy by difficulty (associations, not causal effects); n labels are received responses/pairs; 95% template-cluster intervals where estimable"
+  },
+  {
+    "name": "08_dependency_depth",
+    "caption": "Observed accuracy by dependency_depth (associations, not causal effects); n labels are received responses/pairs; 95% template-cluster intervals where estimable"
+  },
+  {
+    "name": "09_payoff_atoms",
+    "caption": "Observed accuracy by payoff_atoms (associations, not causal effects); n labels are received responses/pairs; 95% template-cluster intervals where estimable"
+  },
+  {
+    "name": "10_interaction",
+    "caption": "Observed accuracy by interaction (associations, not causal effects); n labels are received responses/pairs; 95% template-cluster intervals where estimable"
+  },
+  {
+    "name": "11_ID_OOD",
+    "caption": "Observed accuracy by ID_OOD (associations, not causal effects); n labels are received responses/pairs; 95% template-cluster intervals where estimable"
+  },
+  {
+    "name": "12_paired_outcomes",
+    "caption": "Exact common sample IDs; semantic correctness transition counts, not independent observations"
+  },
+  {
+    "name": "13_semantic_contrasts",
+    "caption": "Only complete observed pair endpoints; two-answer correctness differs from relation consistency. Linked template components clustered jointly."
+  },
+  {
+    "name": "14_observed_error_phenomena",
+    "caption": "Observable error counts; internal causes usually unidentifiable; n labels are received responses/pairs; 95% template-cluster intervals where estimable"
+  },
+  {
+    "name": "15_error_types_by_task",
+    "caption": "Observable error types x task across 1623 received DS responses; labels overlap; visible arithmetic is local evidence, not sole cause. No unexecuted outcomes."
+  },
+  {
+    "name": "16_missingness_bounds",
+    "caption": "Segments: all missing wrong to all missing correct on 1049 planned; dots: observed-only accuracy. No imputation."
+  },
+  {
+    "name": "17_paired_task_effects",
+    "caption": "Paired task effects, 95% template bootstrap; observed common IDs. Not the full-A Holm8 family."
+  },
+  {
+    "name": "18_helpers",
+    "caption": "Observed accuracy by helpers (associations, not causal effects); n labels are received responses/pairs; 95% template-cluster intervals where estimable"
+  },
+  {
+    "name": "19_conditional_rules",
+    "caption": "Observed accuracy by conditional_rules (associations, not causal effects); n labels are received responses/pairs; 95% template-cluster intervals where estimable"
+  },
+  {
+    "name": "20_total_rules",
+    "caption": "Observed accuracy by total_rules (associations, not causal effects); n labels are received responses/pairs; 95% template-cluster intervals where estimable"
+  }
+]

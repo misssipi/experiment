@@ -1,0 +1,82 @@
+{
+  "version": "formal-revision-v3-20261214",
+  "amendment_after_formal_start": true,
+  "enabled": false,
+  "authorization_status": "pending",
+  "common_subset_n": 300,
+  "normal_calls": 4680,
+  "provider_new_caps_cny": {
+    "deepseek_official": "100",
+    "qianwen": "29.04"
+  },
+  "history_formal_cny": "3.2811931",
+  "history_stage_cny": "4.6178535",
+  "formal_cumulative_cap_cny": "145",
+  "stage_cumulative_cap_cny": "150",
+  "rpm_per_provider": 6,
+  "seed": 20261215,
+  "pure_protocol_failures_scored_without_repair": true,
+  "large_anomaly_review": {
+    "window": 20,
+    "failures": 10
+  },
+  "hashes": {
+    "configs/formal_revision_v3/remaining_requests.jsonl": "dd3912efee3b168a5e337c7044eae9865457e3f87c7adb0990aa298421e50bc9",
+    "configs/formal_revision_v3/cohort_requests.jsonl": "b08e71f15b68ecfc4ca55ad4f8f7349efc7e22ae2e3819b9f95513442420c05e",
+    "configs/formal_revision_v3/common_subset.jsonl": "061e6cbffefaf6b42a4d5e170645b3ac1ec6f68d9059c2b8e7d5090cfeb01e18",
+    "configs/formal_revision_v3/retained_predictions.jsonl": "782d2118f9887517c9aa8b27c4a539a8850c67d5fbbae4e3fa96ec6f92e617bb",
+    "configs/formal_revision_v3/structural_metadata.json": "30b85b8c6741182bdf3a20ae9379df02ef30e926e94b99cd777a2920d3743c02"
+  },
+  "readiness": false,
+  "blockers": [
+    "current_balances_unknown",
+    "explicit_matrix_budget_gate_approval_required",
+    "post_completion_gold_scoring_permission_required"
+  ],
+  "attempt_cap": 5649,
+  "provider_attempt_caps": {
+    "deepseek_official": 2793,
+    "qianwen": 2856
+  },
+  "model_attempt_caps": {
+    "deepseek_official": 2293,
+    "qianwen": 2856
+  },
+  "metadata_attempt_cap": 500,
+  "first_batch": {
+    "normal_calls": 120,
+    "attempt_cap": 140,
+    "cost_cap_cny": "5"
+  },
+  "financial_policy": {
+    "checkpoint_every_models": 5,
+    "unreconciled_risk_limit_cny": "3",
+    "unattributed_drift_stop_cny": "1",
+    "official_forecast_stop_cny": "99",
+    "balance_query_failure_stops_provider": true,
+    "topup_never_resets_budget": true
+  },
+  "providers": {
+    "deepseek_official": {
+      "cost_cap_cny": "100",
+      "attempt_cap": 2793,
+      "rpm": 6
+    },
+    "qianwen": {
+      "cost_cap_cny": "29.04",
+      "attempt_cap": 2856,
+      "rpm": 6
+    }
+  },
+  "official_nominal_total_cny": "5.260564736489149263364175522",
+  "implementation_hashes": {
+    "src/formal_revision_ledger.py": "2fead419fbd924ebf55e26d511924b12fb01deaf5490dde72427edee2e7d72f4",
+    "src/formal_revision_policy.py": "8e98cdc56f5bec0a67c59d8b577e8aa8d28b7057ffdd4ca87a38552398911c06",
+    "scripts/run_formal_revision_v3.py": "ed29db1cded843444f4c58d9b66469e23336712615f0abbff45b4e096f6cd445",
+    "scripts/run_parallel_formal.py": "6b03ce18bc1479987adc42880b496e4d4e7e3218b83756bc45d56365f23f940b",
+    "src/provider_migration_client.py": "4b3411a1c82c986575381aba54d1a3168bce732e571a8998e1639e6b62f80ed8"
+  },
+  "structural_coverage_verified": true,
+  "all44_hashes_verified": true,
+  "adapter_offline_tests_passed": true
+}

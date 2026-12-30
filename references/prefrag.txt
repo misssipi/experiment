@@ -1,0 +1,935 @@
+PrefRAG: Correcting Semantic Errors in Auto-Formalization for Logical
+             Reasoning with Program Preference RAG
+
+                                   Yuyin Zhou, Yongmei Liu*
+         Department of Computer Science, Sun Yat-sen University, Guangzhou 510006, China
+                    zhouyy89@mail2.sysu.edu.cn; ymliu@mail.sysu.edu.cn
+
+
+
+                         Abstract                               Chain-of-Thought (CoT) (Wei et al., 2022) and
+                                                                Tree-of-Thought (ToT) (Yao et al., 2023), as well
+        Recent advances in large language mod-                  as training approaches (Jiao et al., 2024; Feng et al.,
+        els (LLMs) have spurred interest in
+                                                                2024), a neuro-symbolic paradigm based on auto-
+        neuro-symbolic methods for logical rea-
+        soning based on auto-formalization, where
+                                                                formalization is regarded as a promising alterna-
+        LLMs first formalize problems into symbolic             tive (Ye et al., 2023; Olausson et al., 2023). Mi-
+        programs, for solvers to perform reasoning              grated from mathematical reasoning, this method is
+        over. However, existing auto-formalization              a two-phase process: in auto-formalization phase,
+        methods remain prone to both syntactic and              LLMs generate symbolic formulations for a rea-
+        semantic errors. Specifically, the absence              soning problem, which is later executed by sym-
+        of a program-level semantic verification                bolic solvers in symbolic reasoning phase. This
+        mechanism leaves semantic errors largely
+                                                                pipeline reserves the auto-formalization subtask by
+        unaddressed. In this paper, we propose a
+        novel approach to semantic error correction             leveraging LLMs’ NLP capability, offloads the rea-
+        via program preference retrieval-augmented              soning subtask from LLMs to symbolic solvers,
+        generation (RAG). First, we conduct an                  and thereby guarantees the rigor of the reasoning
+        in-depth analysis of semantic error patterns,           process as long as the formalization is accurate.
+        and then automatically synthesize Seman-                   However, auto-formalization with LLMs faces
+        ticPref, a program preference dataset to                crucial challenges. Due to hallucinations, LLMs
+        model these patterns. Using the dataset as
+                                                                often produce syntactic and semantic errors in the
+        the knowledge base, we introduce PrefRAG,
+        a general RAG framework for refinement
+                                                                formalization phase. For syntactic errors, which
+        in auto-formalization, which enables LLMs               can be detected by error messages from solvers, var-
+        to detect and repair syntactic and semantic             ious methods have been proposed. Logic-LM (Pan
+        errors1 . Extensive evaluations across both in-         et al., 2023) introduces a self-refinement module
+        distribution (ID) benchmarks (i.e., AR-LSAT             into the pipeline to iteratively correct inexecutable
+        and FOLIO) and out-of-distribution (OOD)                programs with their error messages. LTRAG (Hu
+        datasets show that PrefRAG consistently                 et al., 2025) enhances the framework with thought-
+        outperforms strong baselines, achieving an
+                                                                guided RAG. Specifically, LTRAG builds its KBs
+        average accuracy improvement of 2.39% on ID
+        and 6.23% on OOD datasets.                              by semi-automatically constructing examples that
+                                                                include annotated formulas and translation pro-
+1       Introduction                                            cesses. Nevertheless, these methods heavily de-
+                                                                pend on the error messages from the solvers, which
+Recent advancements in large language models                    often provide limited feedback and are insufficient
+(LLMs) have demonstrated remarkable capabili-                   for LLMs to locate errors. For semantic errors, ex-
+ties in various natural language processing (NLP)               isting methods mainly compare models of a natural
+tasks (OpenAI et al., 2024; DeepSeek-AI et al.,                 language (NL) sentence with those of its formal-
+2025). However, complex logical reasoning, which                ization. For example, (Raza and Milic-Frayling,
+requires LLMs to make multiple steps of infer-                  2025) proposes SSV (Semantic Self-Verification),
+ences over a set of premises, remains a significant             where an LLM generates models for a NL sentence,
+challenge. In addition to prompting methods like                and a SAT solver verifies whether the models sat-
+    * Corresponding author.                                     isfy the formalization; (Ryu et al., 2025) introduces
+    1
+        https://github.com/sysulic/PrefRAG                      CLOVER, which selects from multiple formaliza-
+                                                          16193
+                   Findings of the Association for Computational Linguistics: ACL 2026, pages 16193–16208
+                                July 2-7, 2026 ©2026 Association for Computational Linguistics
+tions by generating models of formalizations with       on a structural analysis, we categorize semantic
+SAT solver and verifying whether the models sat-        errors into four distinct categories: declaration er-
+isfy the NL sentence with LLMs. However, these          rors, missing information, inconsistent constraints
+mechanisms only focus on constraint-level formu-        and mismatched predicates. To the best of our
+las, rather than program-level formalizations for       knowledge, we are the first to fill this gap, laying a
+the reasoning problems. Furthermore, a systematic       foundation for future improvement.
+analysis of semantic errors remains underexplored.         SemanticPref: an automatically generated
+   Toward this end, we present a general RAG            preference dataset. We introduce the use of pro-
+framework that targets semantic errors in auto-         gram preference pairs to model semantic errors. We
+formalization with a knowledge base (KB) of pro-        define several rule-based operations to construct
+gram preference pairs. First, to establish a rigorous   the preference pairs, synthesizing 2921 and 3091
+foundation, we systematically summarize a tax-          samples of preference pairs on AR-LSAT and on
+onomy of semantic error patterns: declaration er-       FOLIO respectively.
+rors, missing information, inconsistent constraints        PrefRAG: a RAG framework for correcting
+and mismatched predicates. The error taxonomy is        semantic errors in auto-formalization. Utilizing
+derived from primarily two sources: common LLM          SemanticPref as the KB, we adopt a RAG paradigm
+failure modes in auto-formalization (e.g., halluci-     for the self-refinement module. The evaluation
+nations and insufficient NL understanding), and         shows that it achieves state-of-the-art performance
+general structures of Z3 programs. Hence, the           on both ID and OOD datasets.
+classification is domain-independent. Second, to
+model these semantic error patterns, we propose to      2   Related Work
+reflect these semantic error patterns with prefer-
+ence pairs. Leveraging rule-based operations im-        Logical reasoning with LLMs. To enhance
+plemented with regular expressions and LLMs, we         the reasoning capabilities of LLMs, existing ap-
+automatically synthesize SemanticPref, a pref-          proaches can be broadly categorized into three
+erence dataset with a rich and natural distribution     main types. The first category is in-context
+of semantic errors. Third, with SemanticPref as         learning methods. These methods construct de-
+the KB, we adopt a Retrieval-Augmented Gen-             tailed prompting pipelines for reasoning. Chain-of-
+eration (RAG) paradigm to enhance the self-             Thought (CoT) (Wei et al., 2022), Self-Consistency
+refinement module in auto-formalization, and            (Wang et al., 2023) and Tree-of-Thought (Yao
+propose PrefRAG for logical reasoning. In con-          et al., 2023) are the representatives. Following
+trast to prior methods that only refine the programs    these methods, subsequent approaches extend the
+when parsing errors occur, our framework empow-         reasoning structures. Graph-of-Thought (Besta
+ers an LLM to decide when to correct the program        et al., 2024) utilizes a graph structure to repre-
+or to exit the refinement loop. We conduct a thor-      sent pathways of thoughts and knowledge. Symb-
+ough evaluation of the framework not only on in-        CoT (Xu et al., 2024) and Logic-of-Thought (Liu
+distribution (ID) benchmarks AR-LSAT (Zhong             et al., 2025) add symbolic languages to enhance the
+et al., 2022) and FOLIO (Han et al., 2024), but also    reasoning traces. Secondly, fine-tuning methods
+on out-of-distribution (OOD) benchmarks: Log-           use logic-based techniques to automatically gen-
+icalDeduction from Big-bench (Srivastava et al.,        erate large-scale synthetic datasets, then pre-train
+2023), and ProverQA (Qi et al., 2025). Our exper-       or fine-tune LLMs to enhance their inherent logi-
+imental results show that the framework achieves        cal reasoning capabilities (Morishita et al., 2024;
+the state-of-the-art performance compared to the        Jiao et al., 2024). The third is neuro-symbolic
+best baselines, with an average improvement in          methods based on search, or auto-formalization
+accuracy of 2.39% on ID datasets and 6.23% on           as presented in the Introduction. RAP (Hao et al.,
+OOD datasets. Further analysis reveals that our ap-     2023) views the reasoning process as planning, and
+proach is significantly more effective at addressing    leverages Monte Carlo Tree Search (MCTS) to ad-
+syntactic and semantic errors.                          dress the process. Aristotle (Xu et al., 2025) adopts
+   To summarize, the key contributions of this pa-      a decompose-search-resolve framework to handle
+per are as follows:                                     logical reasoning tasks.
+   A systematic taxonomy for semantic errors in            Auto-formalization with LLMs. This neuro-
+auto-formalization for logical reasoning. Based         symbolic paradigm stems from mathematical rea-
+                                                   16194
+soning, and is later applied to logical reasoning.           ties. For example, if a Z3 function is declared
+For mathematical reasoning, methodologies have               with integer sort as the domain, and subse-
+advanced from few-shot prompting to RAG frame-               quent constraints involving universal quanti-
+works. CRAMF (Lu et al., 2025) designs an on-                fiers are asserted over this function, the solver
+tology of the KB to better represent the structure           may inevitably attempt to reason over the infi-
+of mathematical concepts. DRIFT (Zhang et al.,               nite integer domain, which consequently leads
+2025) decomposes informal statements into sub-               to execution failure.
+queries to improve the subsequent premise retrieval.
+For logical reasoning, in addition to the prompting        • Missing Information. LLMs might omit
+methods and the RAG framework presented in the               some constraints, especially implicit con-
+Introduction, recent studies fine-tune LLMs to im-           straints in formalization. Implicit constraints
+prove formalization. (Yang et al., 2024) presents a          refer to the rules and knowledge not explicitly
+large-scale dataset of sentence-level NL-FOL pairs           clarified in the context, such as how people
+and a fine-tuned model LogicLLAMA. LogicPO                   are adjacent when they sit around a table. The
+(Viswanadha et al., 2025) introduces the first pref-         omission of these knowledge would harm the
+erence dataset for NL-FOL auto-formalization, but            accuracy of reasoning results.
+its preference labels are judged only by programs’
+                                                           • Inconsistent Constraints. Due to the issues
+execution results, lacking an in-depth analysis of
+                                                             of hallucinations and deficient reasoning abil-
+semantic errors.
+                                                             ities, LLMs may sometimes produce Z3 con-
+3    SemanticPref: Reflect Semantic Error                    straints that are not equivalent to the NL state-
+     Patterns with Preference Pairs                          ments. These errors sometimes cannot be de-
+                                                             tected by the program parsing result.
+Z3 Solver (de Moura and Bjørner, 2008) is a Sat-
+isfiability Modulo Theories (SMT) solver from              • Mismatched Predicates. In some cases,
+Microsoft Research, which can efficiently solve              LLMs might use predicate names that are mis-
+constraint satisfaction (CSP), Boolean satisfiability        aligned with the declaration, but with equiv-
+(SAT) and most first-order logic (FOL) reasoning             alent semantics, due to hallucinations. This
+problems. Thus, we encode logical reasoning prob-            type of error might appear when the predicates
+lems with the Z3 Python API for versatility.                 have complicated semantics.
+   We first conduct an analysis of Z3 Python pro-
+grams’ general structure, and identify possible se-        Note that these error patterns are concluded
+mantic error patterns. Then, we construct pro-          based on the structure of Z3 programs and LLM
+gram preference pairs with regular expressions and      hallucinations, rather than specific data patterns of
+LLMs to reflect possible semantic error patterns,       reasoning tasks. Therefore, we can claim that these
+proposing a dataset SemanticPref.                       error patterns do not rely on specific datasets.
+
+3.1 Program Error Patterns                              3.2 Construction of Program Preference Pairs
+
+A Z3 program for a reasoning problem mainly con-        We propose SemanticPref, a dataset that models se-
+sists of three sections: Declaration, Constraints,      mantic error patterns with program preference pairs.
+and Query. In Declaration, sorts for entities and       In this section, we will first give definitions of rule-
+predicates are declared. In Constraints, explicit and   based operations to construct programs correspond-
+implicit premises in the given context are listed. In   ing to the semantic error patterns, and present the
+Query, Python functions are defined to decide the       data construction pipeline.
+answer with SAT checks. Semantic errors mostly             The preference pairs can be formalized as
+appear in the first two sections, and those in Dec-     (NL, Ppref , Prejected ), where NL is the NL con-
+laration remain unable to be located with existing      text and question for the reasoning problem, and
+semantic verifications.                                 Ppref , Prejected are the preferred and rejected Z3
+   The majority of semantic error patterns can be       programs for the problem, respectively. Our data is
+concluded as follows:                                   built upon AR-LSAT and FOLIO.
+                                                           We first define several rule-based operations to
+    • Declaration errors. A program might fail to       synthesize error programs given a reasoning prob-
+      execute when using unsuitable sorts for enti-     lem NL and the corresponding correct program
+                                                   16195
+                                                          denoted as CNL  ′ . Subsequently, we translate C ′
+                                                                                                             NL
+                                                          back into the Z3 format, obtaining a new constraint
+                                                          CZ3′ . For FOLIO, we prompt the LLM to produce
+                        Missing
+                      Information
+                                                          FOL premises that are nonequivalent to the anno-
+                           450
+                                                          tated ones, then transform them into Z3 format to
+                                                          get CZ3′ . Finally, we replace the original formulas
+                     232          366
+                           198                            with the produced ones, and preserve the program
+          Declaration              Inconsistent           if it produces errors.
+            Errors         351        Pairs                   op_MP. We utilize an LLM to produce semanti-
+               127                      447
+                                                          cally related but mismatched predicate names that
+                                                          differ from those in the Declaration. Then, we sub-
+                                                          stitute the original names with the mismatched ones
+Figure 1: Distribution of rule-based error construction   to obtain multiple error programs, and preserve the
+result on AR-LSAT. There are 1246 samples under Miss-     programs that produce errors when executed.
+ing Information, 1346 under Declaration Errors, and           Leveraging the operations above, our pipeline
+1362 under Inconsistent Pairs.
+                                                          of data construction consists of three steps: Seed
+                                                          set collection to prepare accurate programs for the
+                                                          subsequent steps, Rule-based error construction,
+                                                          and Data augmentation with LLMs.
+                          Missing
+                        Information                           Seed set collection. We take advantage of the
+                            366                           translation KBs from LTRAG (Hu et al., 2025) for
+                                                          AR-LSAT and FOLIO. For AR-LSAT, we filter out
+                     333          323
+                                                          programs that cannot produce correct answers. For
+                            328
+                                                          FOLIO, we first transform them into Z3 programs,
+           Mismatched
+           Predicates       305
+                                   Inconsistent
+                                      Pairs
+                                                          then conduct manual correction on incorrect pro-
+               366                      288               grams. We eventually have 151 correct programs
+                                                          for AR-LSAT and 122 for FOLIO as the seed set.
+                                                              Rule-based error construction. For each rea-
+                                                          soning problem NL from the seed set, we use
+Figure 2: Distribution of rule-based error construction
+                                                          the correct program as the preferred program
+result on FOLIO. There are 1350 samples under Missing
+Information, 1332 for Mismatched Predicates, and 1244     Ppref . Next, we execute different combinations
+for Inconsistent Pairs.                                   of operations, synthesizing multiple error pro-
+                                                          grams Pe1 , Pe2 , ..., Pem . We choose different oper-
+                                                          ations for programs from AR-LSAT and FOLIO,
+Pc . These operations are designed according to the       as their data complexities differ. For AR-LSAT,
+semantic error patterns presented in Section 3.1.         we choose op_DE, op_MI and op_IC. For FOLIO,
+   op_DE. To generate preference pairs that reflect       op_MI, op_IC and op_MP are chosen. We finally
+declaration errors, we replace integer sorts with         match them together and have preference pairs
+enumeration sorts with numeral enumerated con-            (NL, Ppref , Pei ), i = 1, 2, ..., m. We have 2,171
+stants, and conversely, replace the enumeration           and 2,209 pairs for AR-LSAT and FOLIO respec-
+sorts with integer sorts. This operation is imple-        tively for this step, some of which contain multiple
+mented with regular expressions.                          error patterns. The distribution are illustrated in
+   op_MI. For errors of missing information, several      Figure 1 and Figure 2.
+constraints from the correct program are randomly             Data augmentation with LLMs. The synthe-
+chosen to be deleted, forming an error program.           sized error programs in the preceding step might
+   op_IC. This operation is designed to simulate          fail to cover all of the error patterns in real sce-
+the semantically inconsistent constraints that would      narios. Therefore, we prompt different LLMs,
+likely occur in real scenarios. We adopt different        gpt-4o (OpenAI et al., 2024) and DeepSeek v3.2
+implementations for AR-LSAT and FOLIO, as their           (DeepSeek-AI et al., 2025) to produce Z3 programs
+textual patterns differ. For AR-LSAT, we first trans-     on the train sets, and leverage an LLM-as-judge
+late a given Z3 constraint CZ3 back into NL, and          system to judge the preference and produce an
+perturb the semantics with an LLM, with the result        explanation. The judge system is enhanced with
+                                                     16196
+                                                                  sized with LLMs in data augmentation, we use the
+    Preference Knowledge Base          NL Problem
+                                                                  explanations that the LLM Judge produces as the
+                                                                  illustration for errors.
+       Missing Information               LLM                         Pipeline. As shown in Figure 3, for an input of
+                                       Translator
+                                                                  a logical reasoning problem, we first leverage the
+       Declaration Errors
+                                                                  LLM Translator to translate the NL context and
+                                                                  query into a Z3 program. After the program is exe-
+     Inconsistent Constraints          Z3 Program
+                                                                  cuted, the program along with its execution result
+
+
+
+
+                                                    Judge & Fix
+     Mismatched Predicates                                        are sent to the LLM Fixer. For samples from ID
+                                        Execution
+                                                                  datasets, relevant samples would be retrieved from
+                                                                  each category of the corresponding KB by embed-
+                …
+
+
+
+
+                                                                  dings similarities, then the union of them would be
+                                                                  taken. For samples from OOD datasets, samples
+            Relevant         Augment     LLM
+            Examples                     Fixer                    would be retrieved from both KBs of AR-LSAT
+                                                                  and FOLIO. Subsequently, the fixer would decide
+                                                                  whether the program needs to be fixed according
+           Figure 3: The overview of PrefRAG.
+                                                                  to the input and retrieved samples. If so, the fixer
+                                                                  would output the corrected program. The program
+RAG, where preference pairs from the previous                     will be iteratively corrected until a maximum num-
+steps are used as the KB. We randomly select 750                  ber of attempts is reached or the fixer decides no
+samples from AR-LSAT’s train set and 882 from                     more further correction is needed.
+FOLIO’s to conduct the augmentation. Finally, the
+resulting total dataset contains 2,921 samples from               5     Evaluation
+AR-LSAT and 3,091 from FOLIO. An example of
+                                                                  5.1    Experimental Setup
+SemanticPref is shown in Appendix A.
+   It’s worth noting that directly using the LLM                  We select four benchmarks to evaluate the ID and
+judge to assign preference labels may introduce                   OOD performance of PrefRAG. For ID evaluation,
+inevitable noise, as the judge model itself might be              we adopt two datasets that offer authentic complex-
+affected by hallucinations. However, by integrating               ity: 1) AR-LSAT (Zhong et al., 2022), an analyt-
+the RAG system, we effectively mitigate such noise,               ical reasoning dataset collected from Law School
+improving the reliability of the generated labels.                Admission Test, containing 231 samples from the
+                                                                  dev set; 2) FOLIO (Han et al., 2024), a human-
+4     The PrefRAG Framework                                       annotated complex first-order logic (FOL) reason-
+                                                                  ing dataset, which contains 204 samples from the
+With the preference dataset from Section 3.2, we                  test set. For OOD evaluation, we select two chal-
+propose PrefRAG, a domain-general framework                       lenging benchmarks with distinct data distributions:
+for logical reasoning, adopting a straightforward                 3) LogicalDeduction, a synthetic logical reasoning
+RAG paradigm for the self-refinement module in                    task from Big-bench (Srivastava et al., 2023) about
+auto-formalization. The foundational framework                    deducing the orders of objects, with 300 test sam-
+without RAG is adapted from Logic-LM (Pan et al.,                 ples; 4) ProverQA (Qi et al., 2025), a deductive
+2023), a translate-then-refine pipeline. The overall              reasoning benchmark generated by LLMs, and we
+framework is illustrated in Figure 3.                             evaluate 500 instances from the hard subset.
+   Preference Knowledge Base Population. We                          We compare PrefRAG against the following
+have two KBs, for AR-LSAT and on FOLIO re-                        baselines: Standard prompting, where 2 in-
+spectively. For each KB, the data is categorized by               context examples from training set are used in the
+the error types each sample has. Note that if a sam-              prompt for a direct answer; CoT prompting, which
+ple covers multiple patterns of errors, it is assigned            adds reasoning traces to these examples to guide
+into each corresponding category. For samples that                the reasoning process; Logic-LM (Pan et al., 2023),
+are constructed based on defined operations, we                   a representative auto-formalization paradigm with
+load them into a text template given in Appendix B                self-refinement; LTRAG (Hu et al., 2025), the
+along with the programs’ execution results, and list              current state-of-the-art RAG framework for auto-
+their errors briefly. For samples that are synthe-                formalization in logical reasoning. For Logic-LM,
+                                                             16197
+                                AR-LSAT                                        FOLIO
+       Model
+                gpt-4o    dpsk-ch     o3-mini     dpsk-rs     gpt-4o    dpsk-ch     o3-mini     dpsk-rs
+   Standard      36.36      34.20       91.34      87.88       67.64      68.14       75.98          80.88
+     CoT         35.93      80.52       93.94      90.04       72.06      82.84       76.47          81.37
+  Logic-LM       35.06      72.73       91.34      90.17       78.92      80.39       76.47          81.86
+   LTRAG         56.71      84.42       58.01      89.56       75.27      82.42       81.32          84.62
+  PrefRAG        61.47      88.75       95.24      95.24       77.94      82.84        84.8          85.78
+
+                Table 1: Accuracies on in-distribution benchmarks AR-LSAT and FOLIO (%).
+
+                            LogicalDeduction                                 ProverQA
+       Model
+                gpt-4o    dpsk-ch     o3-mini     dpsk-rs     gpt-4o    dpsk-ch     o3-mini     dpsk-rs
+   Standard      74.67     70.00       100.00      98.33       42.80      38.60       58.00          61.00
+     CoT         88.88     100.00       99.00      100.00      48.40      63.40       59.20          70.60
+  Logic-LM       91.33     96.67        76.67       97.67      61.40      66.00       58.80          75.40
+  PrefRAG        99.00     99.33       100.00      100.00      78.00      76.80       73.00          77.00
+
+          Table 2: Accuracies on out-of-distribution benchmarks LogicalDeduction and ProverQA (%).
+
+
+we follow its original setup on AR-LSAT, FOLIO,         by LLMs fails to execute or produces no output,
+and LogicalDeduction. On ProverQA, which is             the final answer will be substituted with the one
+not evaluated by Logic-LM, we apply the same            generated by the CoT baseline.
+configuration for FOLIO as they share a similar           Overall, PrefRAG consistently outperforms
+task setting. LTRAG is evaluated solely on the         all baselines across both ID and OOD datasets.
+ID benchmarks (AR-LSAT and FOLIO), and not             On ID datasets AR-LSAT and FOLIO, PrefRAG
+tested on the OOD datasets (LogicalDeduction and       surpasses the best baseline by an average of
+ProverQA) due to its lack of generalizability.         2.39% across all models. The improvement is
+   We conduct experiments using gpt-4o (Ope-           more pronounced on AR-LSAT (+3.87%) than
+nAI et al., 2024) and DeepSeek v3.2 (dpsk-ch)          on FOLIO (+0.92%). This demonstrates that
+(DeepSeek-AI et al., 2025), as well as reason-         our approach of modeling semantic errors via
+ing models o3-mini2 and DeepSeek v3.2 reasoner         preference pairs is more effective than general
+(dpsk-rs). For reproducibility, we set the tempera-    auto-formalization method (Logic-LM) and RAG
+ture to 0 for non-reasoning models, and reasoning      framework (LTRAG). On OOD datasets, PrefRAG
+models do not support temperature setting. We re-      achieves even larger gains, outperforming the best
+run some experiments of baselines under the same       baseline by an average of +1.75% on LogicalDe-
+model versions to ensure a fair comparison. For        duction and +10.70% on ProverQA. These results
+Logic-LM, the number of refinement rounds is set       suggest that our method is strongly generalizable,
+to 3 for non-reasoning and 1 for reasoning models,     while Logic-LM requires domain-specific prompts
+since the gains with multiple rounds of refinement     and LTRAG is limited to specific datasets of its
+are maginal, as detailed in Appendix C.3.              KBs. Thus our method is more robust on unseen
+                                                       data distributions. The gains achieved on FOLIO
+5.2 Main Results
+                                                       and LogicalDeduction are smaller, as they are less
+The main experimental results are shown in Table 1     challenging and offer less room for improvement.
+(ID) and Table2 (OOD). To facilitate comparison,         We also observe that reasoning models out-
+we employ the same evaluation metric as Logic-         perform non-reasoning models across most
+LM and LTRAG: the accuracy computed with CoT           datasets. For instance, on AR-LSAT, PrefRAG
+backup. Specifically, if the final program produced    with o3-mini and dpsk-rs both reach 95.24% ac-
+   2
+   https://openai.com/index/                           curacy, substantially higher than those with non-
+o3-mini-system-card/                                   reasoning models gpt-4o (61.48%) and dpsk-ch
+                                                   16198
+ Dataset       Method         ER       EA       RA       nificantly higher executable rate than Logic-LM
+                                                         with gpt-4o. Consequently, fewer samples fail to
+              Logic-LM       26.84    43.55    11.69     parse and fall back to backup answers, which leads
+AR-LSAT        LTRAG         69.26    50.00    34.63     to a seemingly lower main accuracy. However,
+              PrefRAG        74.46    72.09    53.68     the overall raw accuracy without backup strategies
+              Logic-LM       80.39    78.05    62.74     demonstrate that PrefRAG actually outperforms
+ FOLIO         LTRAG         99.45    75.14    74.73     Logic-LM in auto-formalization task, reaching an
+              PrefRAG        98.04    78.50    76.96     improvement of 22.66%. The same explanation ap-
+                                                         plies to LogicalDeduction: without backup strate-
+ Logical      Logic-LM      100.00    91.33    91.33
+                                                         gies, PrefRAG with dpsk-ch outperforms Logic-
+Deduction     PrefRAG       100.00    99.00    99.00
+                                                         LM by 2.66% in raw accuracy.
+              Logic-LM       41.60    78.85    32.80
+ProverQA                                                 5.3   Evaluation of Auto-formalization
+              PrefRAG        98.40    78.46    77.20
+                                                         To evaluate the performance of auto-formalization
+Table 3: Executable rate (ER), execution accuracy (EA)   of PrefRAG, we analyze the executable rate, ex-
+and raw accuracy (RA) with gpt-4o (%).
+                                                         ecution accuracy and raw accuracy achieved by
+                                                         different frameworks. Results for gpt-4o and for
+ Dataset       Method         ER        EA        RA     o3-mini are reported in Table 3 and Table 4 respec-
+              Logic-LM        9.96     69.57      6.93   tively, and those for remaining models dpsk-ch
+AR-LSAT        LTRAG         48.48     20.54      9.96   and dpsk-rs are in Appendix C.1. Executable
+              PrefRAG        98.27     95.59     93.94   rate (ER) refers to the percentage of programs
+                                                         that are syntactically valid and can be executed by
+              Logic-LM       0.00       0.00      0.00   the solver. Execution accuracy (EA) denotes the
+ FOLIO         LTRAG        100.00     81.32     81.32   percentage of programs that can produce correct
+              PrefRAG       100.00     84.80     84.80   answers out of the executable programs. Raw ac-
+ Logical      Logic-LM       37.67     38.94     14.67   curacy (RA), defined as the product of ER and EA,
+Deduction     PrefRAG       100.00    100.00     73.00   is equal to the overall accuracy without backup
+                                                         strategies. These three metrics correspond to syn-
+              Logic-LM       0.60      33.33      0.20
+ProverQA                                                 tactic correctness, semantic correctness and overall
+              PrefRAG       100.00     73.00     77.20
+                                                         correctness of auto-formalization, respectively.
+                                                            Compared with Logic-LM and LTRAG, our
+Table 4: Executable rate (ER), execution accuracy (EA)
+and raw accuracy (RA) with o3-mini (%).                  framework PrefRAG significantly produces
+                                                         fewer syntactic as well as semantic errors in
+                                                         auto-formalization. As shown in Table 3, Pre-
+(88.75%). This improvement is unsurprising, as           fRAG achieves higher execution rate than Logic-
+auto-formalization relies on capabilities such as        LM and LTRAG across all datasets, improving
+textual decomposition and summarization, and rea-        greatly over the best baselines on benchmarks such
+soning models excel in these areas due to their en-      as AR-LSAT (74.46% vs. 69.26%) and ProverQA
+hanced NL understanding and programming capa-            (98.40% vs. 41.60%). In terms of execution ac-
+bilities. A notable exception occurs on ProverQA,        curacy, PrefRAG outperforms both baselines, with
+where reasoning models attain an average accuracy        an average gain of +7.46% over the best baseline
+of 75.00%, slightly lower than the 77.40% accuracy       across all datasets. This results in the highest raw
+by non-reasoning models. This might be attributed        accuracies by PrefRAG. The improvement indi-
+to the distinct data characteristics of ProverQA.        cates that our method is less prone to syntax er-
+   Several minor exceptions to the above trends          rors for auto-formalization task, as we directly for-
+are worth noting: on FOLIO, PrefRAG with                 malize the problem to Z3 programs, taking advan-
+gpt-4o (77.94%) slightly underperforms Logic-            tage of programming capability of LLMs. Instead,
+LM (78.92%); on LogicalDeduction, a similar pat-         Logic-LM and LTRAG use an intermediate lan-
+tern can be found with dpsk-ch, where CoT base-          guage that LLMs are less familiar with. In addi-
+line (100.00%) marginally outperforms PrefRAG            tion, by modeling semantic error patterns and us-
+(99.33%). These can be explained with results            ing RAG paradigm, our method is more capable to
+in Section 5.3. On FOLIO, PrefRAG has a sig-             identify and fix semantic errors during the process.
+                                                     16199
+                                                  gpt-4o                       dpsk-ch
+               Dataset       Method
+                                            ER         EA     RA       ER        EA      RA
+                             LTRAG        69.26    50.00      34.63   63.64     85.03    54.11
+              AR-LSAT      PrefRAG-A      68.40    72.15      49.35   77.49     89.94    69.70
+                            PrefRAG       74.46    72.09      53.68   81.82     91.01    74.46
+                             LTRAG        99.45    75.14      74.73   100.00    82.42    82.42
+               FOLIO       PrefRAG-A      97.55    74.37      72.55    97.55    85.93    83.82
+                            PrefRAG       98.04    78.50      76.96   97.06     83.34    80.88
+
+Table 5: Comparison of the previous SOTA method LTRAG, PrefRAG, and PrefRAG-A with non-reasoning models
+gpt-4o (gpt-4o) and DeepSeek v3.2 (dpsk-ch). PrefRAG-A represents the RAG framework same as PrefRAG but
+the augmented data is removed from the KB.
+
+
+   We can also observe that while o3-mini per-          performance over the ID datasets. We focus on
+forms poorly with Logic-LM framework, both              this specific ablation, as the comparison between
+LTRAG and PrefRAG notably ease the issue.               baselines and our method has revealed the effec-
+Logic-LM with o3-mini fails to produce exe-             tiveness of each module. On one hand, ablating the
+cutable programs for FOLIO, and almost none for         entire RAG module would reduce the framework
+AR-LSAT (9.96%) and ProverQA (0.60%). Ap-               to Logic-LM. On the other hand, comparing Pre-
+pendix D presents an output example of Logic-LM         fRAG with LTRAG features the advantage of our
+with o3-mini. Based on the observation of this ex-      preference KB.
+ample, we find a possible two-folded explanation.          The results are presented in Table 5, using
+Firstly, o3-mini as a reasoning model may not be        gpt-4o and dpsk-ch. The experiments with rea-
+fine-tuned for instruction-following, and thus pro-     soning models are provided in Appendix C.2.
+duce extra reasoning trace, making the program fail     These comparative results lead to two key con-
+to parse. Secondly, the static in-context samples       clusions. First, data augmentation of Seman-
+offer limited guidance for reasoning models, and        ticPref contributes notably, leading to an im-
+may even interrupt the model’s reasoning process,       provement in overall model performance. When
+as it is observed that o3-mini output programs          data augmentation is removed on AR-LSAT, the
+not only for the given question but also for the        average raw accuracy across non-reasoning models
+in-context samples. In constrast, the model per-        decreases from 64.07% to 59.53%, and both the
+forms robustly under LTRAG and PrefRAG. For in-         executable rate and execution accuracy show a de-
+stance, with PrefRAG, it achieve an average raw ac-     clining trend. On FOLIO, despite dpsk-ch being
+curacy of 82.34% across all datasets, surpassing the    an outlier where the ablated framework marginally
+76.71% attained by gpt-4o. We hypothesize that          surpasses the original one, the falling trend is
+the improvement stems from the more standardized        consistently observed for other models. Second,
+prompt format and, more importantly, the dynamic        even when the augmented data is excluded, our
+prompting strategy employed by both LTRAG and           method still remains competitive compared with
+PrefRAG, which provides clear contextual guid-          the previous SOTA method LTRAG. On AR-
+ance, enabling o3-mini to better understand and         LSAT, the average raw accuracy of PrefRAG-A sur-
+execute the auto-formalization task.                    passes LTRAG by a substantial margin of 15.16%.
+                                                        On FOLIO, it slightly underperforms LTRAG by
+5.4 Ablation Studies                                    0.39%. These ablation results further validate the
+Since the LLM-augmented data in SemanticPref            effectiveness of our overall dataset SemanticPref
+heavily depend on LLMs for generation and pref-         and framework PrefRAG, and confirm that the
+erence judgement, its reliability requires explicit     LLM-augmented data plays a beneficial role.
+verification. Thus, we conduct an targeted abla-
+                                                        5.5    Error Analysis
+tion study where this part of data is removed from
+the KB of PrefRAG, forming the ablated variant          To gain a deeper understanding of the limitations
+PrefRAG-A, and evaluate its auto-formalization          of PrefRAG, we manually inspect a subset of erro-
+                                                  16200
+neous cases from AR-LSAT using DeepSeek v3.2,             solution is to incorporate a pre-formalization pro-
+and observe two recurring failure patterns.               cessing module and external syntactic knowledge
+    Syntactic repair failure. While our framework         to mitigate these limitations.
+can fix most of the syntactic errors, the model
+would occasionally fail to correct more compli-           5.6    Computational Cost Analysis
+cate ones, such as the example shown below, which         Our framework incurs higher overhead than the
+stems from a conflict between Z3’s operator over-         baseline method LTRAG, yet the overall cost re-
+loading and Python’s interpretation. In this exam-        mains manageable. We focus on this comparison
+ple, the expression d != d1 in the initial program        because both are RAG methods and the other base-
+yields a Z3 symbolic expression rather than an im-        lines rely on prompting without retrieval. LTRAG
+mediately evaluatable Python Boolean. While it is         retrieves 1–3 in-context examples in both the trans-
+intended to be passed to Z3 for satisfiability solving,   lation and fix stages, with a maximum of three fix
+it is evaluated by Python immediately at runtime,         rounds. Each example in its translation KBs con-
+causing a Z3 exception. When the model tries to           tains an NL context and the corresponding program,
+fix it in the refinement phase, the model fails to        while each example in its fixer KBs consists of an
+diagnose the error and makes undirected attempts          NL context, the original formal program, an error
+of corrections, continuing to iterate even after a        analysis, and the repaired program. In contrast,
+correct fix, resulting in failure.                        our framework performs retrieval only in the fix
+                                                          stage, also with a maximum of three fix rounds,
+...
+                                                          and each retrieved example contains an NL con-
+sales_consecutive = Or([And(tour(d1)
+                                                          text, two formal programs, and a preference anal-
+,→  == Sales, tour(d2) == Sales,
+                                                          ysis, making its structure broadly comparable to
+,→  And([tour(d) != Sales for d in days
+                                                          that of LTRAG’s fixer examples. Concretely, on
+,→  if d != d1 and d != d2])) for (d1,
+                                                          the AR-LSAT dataset, the average token length of
+,→  d2) in consecutive_pairs])
+                                                          LTRAG’s fixer KB examples is 1,089.34, while
+...
+                                                          that of our examples is 1,939.46. Since the two
+                                                          frameworks share a largely similar architecture,
+   Hallucinations under multi-faceted constraint          our overhead remains within a constant factor of
+semantics. When the constraint satisfaction prob-         LTRAG’s and is therefore fully manageable.
+lems involve multiple constraint dimensions, LLMs
+often fail to gain a complete understanding of the        6     Conclusion
+problems before formalizing them, leading to sub-
+stantial hallucinations. Consider the example in          In this paper, we propose PrefRAG, a RAG
+Appendix C.4, which involves organizing a con-            framework for correcting semantic errors in auto-
+struction crew. The problem imposes restrictions          formalization for logical reasoning. Building upon
+on which task each worker can perform, as well as         a systematic analysis of semantic error patterns,
+constraints on the overall project schedule. As our       we propose to model these patterns with program
+framework lacks an explicit module for parsing and        preference pairs, and further construct a preference
+organizing the structure of constraints, the model        dataset SemanticPref, where the pairs are automat-
+directly proceeds to the formalization phase and          ically synthesized with rule-based operations and
+produces syntax and semantic errors. For instance,        LLM-assisted data augmentation. Extensive evalu-
+the model may omit an entire constraint dimension,        ations across ID (AR-LSAT and FOLIO) and OOD
+such as the ordering constraints on task execution.       datasets demonstrate that PrefRAG outperforms
+It may also fail to correctly identify the solving        strong baselines for logical reasoning, and further
+goal, such as whether the problem requires the list       exhibits robust generalizability. A promising future
+of workers or the project schedule. We also ob-           direction is to leverage the SemanticPref dataset to
+serve that in such scenarios, LLMs tend to make           fine-tune smaller models via preference alignment
+more syntax errors than in simpler problems, such         algorithms such as DPO (Rafailov et al., 2023).
+as omitting variable declarations.                        Such an approach would empower smaller models
+   In summary, these cases indicate that our frame-       with the capability to detect and correct semantic
+work is fundamentally constrained by LLM’s ca-            errors, which could enable substantial reductions
+pacity to reason in complex scenarios. A possible         in inference cost and latency.
+                                                     16201
+Limitations                                                 Xingkai Yu, Yu Wu, Z. F. Wu, Zhibin Gou, Zhihong
+                                                            Shao, Zhuoshu Li, Ziyi Gao, and 181 others. 2025.
+We acknowledge two primary limitations.                     DeepSeek-R1: Incentivizing reasoning capability in
+   First, the overall generalizability of PrefRAG           LLMs via reinforcement learning. Computing Re-
+                                                            search Repository, arXiv:2501.12948.
+is bounded by the expressivity and solving ca-
+pability of the underlying symbolic solver (e.g.         DeepSeek-AI, Aixin Liu, Aoxue Mei, Bangcai Lin,
+Z3). For example, Z3 solver may fail to solve              Bing Xue, Bingxuan Wang, Bingzheng Xu, Bochao
+problems with high complexity due to timeout or            Wu, Bowei Zhang, Chaofan Lin, Chen Dong,
+memory exhaustion. Moreover, Z3 is designed for            Chengda Lu, Chenggang Zhao, Chengqi Deng, Chen-
+                                                           hao Xu, Chong Ruan, Damai Dai, Daya Guo, Dejian
+satisfiability modulo theories (SMT) solving and           Yang, and 245 others. 2025. Deepseek-v3.2: Pushing
+does not support reasoning paradigms beyond its            the frontier of open large language models. Comput-
+scope, such as non-monotonic or modal reason-              ing Research Repository, arXiv:2512.02556.
+ing. Admittedly, this limitation is shared by other
+                                                         Jiazhan Feng, Ruochen Xu, Junheng Hao, Hiteshi
+auto-formalization-based approaches.                        Sharma, Yelong Shen, Dongyan Zhao, and Weizhu
+   Second, although our data construction                   Chen. 2024. Language models can be deductive
+pipeline is designed to be general and automatic,           solvers. In Findings of the Association for Computa-
+it still requires a seed set of correct programs            tional Linguistics: NAACL 2024.
+of reasoning problems, which is often manually           Simeng Han, Hailey Schoelkopf, Yilun Zhao, Zhent-
+curated. This initial human effort is necessary to         ing Qi, Martin Riddell, Wenfei Zhou, James Coady,
+start the rule-based and LLM-augmented synthesis           David Peng, Yujie Qiao, Luke Benson, Lucy Sun,
+process, if the pipeline is migrated to a different        Alexander Wardle-Solano, Hannah Szabó, Ekaterina
+                                                           Zubova, Matthew Burtell, Jonathan Fan, Yixin Liu,
+formal language. Furthermore, the scale and diver-
+                                                           Brian Wong, Malcolm Sailor, and 16 others. 2024.
+sity of the final preference dataset are constrained       FOLIO: Natural language reasoning with first-order
+by the quality of the seed set, thus affecting the         logic. In Proceedings of the 2024 Conference on
+performance of the RAG framework.                          Empirical Methods in Natural Language Processing
+                                                           (EMNLP 2024).
+   Despite these limitations, the required human
+effort for migrating PrefRAG remains manageable.         Shibo Hao, Yi Gu, Haodi Ma, Joshua Hong, Zhen Wang,
+The effort could be mitigated by using LLMs to             Daisy Wang, and Zhiting Hu. 2023. Reasoning with
+generate candidate programs for human verification         language model is planning with world model. In
+and correction, especially given that the seed set is      Proceedings of the 2023 Conference on Empirical
+                                                           Methods in Natural Language Processing (EMNLP
+relatively small in scale.                                 2023).
+
+Acknowledgments                                          Ruikang Hu, Shaoyu Lin, Yeliang Xiu, and Yong-
+                                                           mei Liu. 2025. LTRAG: Enhancing autoformaliza-
+We acknowledge support from the Natural Science            tion and self-refinement for logical reasoning with
+Foundation of China under Grant No. 62476295.              thought-guided RAG. In Findings of the Association
+                                                           for Computational Linguistics: ACL 2025.
+
+                                                         Fangkai Jiao, Zhiyang Teng, Bosheng Ding, Zhengyuan
+References                                                 Liu, Nancy Chen, and Shafiq Joty. 2024. Explor-
+Maciej Besta, Nils Blach, Ales Kubicek, Robert Ger-        ing self-supervised logic-enhanced training for large
+ stenberger, Lukas Gianinazzi, Joanna Gajda, Tomasz        language models. In Proceedings of the 2024 Con-
+ Lehmann, Michał Podstawski, Hubert Niewiadomski,          ference of the North American Chapter of the Asso-
+ Piotr Nyczyk, and Torsten Hoefler. 2024. Graph of         ciation for Computational Linguistics: Human Lan-
+ Thoughts: Solving Elaborate Problems with Large           guage Technologies (NAACL 2024).
+ Language Models. In Proceedings of the AAAI Con-
+ ference on Artificial Intelligence (AAAI).              Tongxuan Liu, Wenjiang Xu, Weizhe Huang, Yuting
+                                                           Zeng, Jiaxing Wang, Xingyu Wang, Hailong Yang,
+Leonardo Mendonça de Moura and Nikolaj S. Bjørner.         and Jing Li. 2025. Logic-of-thought: Injecting logic
+  2008. Z3: an efficient SMT solver. In Proceedings of     into contexts for full reasoning in large language
+  the 14th International Conference on Tools and Algo-     models. In Proceedings of the 2025 Conference of the
+  rithms for the Construction and Analysis of Systems      Nations of the Americas Chapter of the Association
+  (TACAS).                                                 for Computational Linguistics: Human Language
+                                                           Technologies (NAACL 2025).
+DeepSeek-AI, Daya Guo, Dejian Yang, Haowei Zhang,
+  Junxiao Song, Ruoyu Zhang, Runxin Xu, Qihao Zhu,       Wangyue Lu, Lun Du, Sirui Li, Ke Weng, Haozhe
+  Shirong Ma, Peiyi Wang, Xiao Bi, Xiaokang Zhang,        Sun, Hengyu Liu, Minghe Yu, Tiancheng Zhang, and
+                                                    16202
+  Ge Yu. 2025. Automated formalization via concep-           Aarohi Srivastava, Abhinav Rastogi, Abhishek Rao,
+  tual retrieval-augmented llms. Computing Research            Abu Awal Md Shoeb, Abubakar Abid, Adam Fisch,
+  Repository, arxiv:2508.06931.                                Adam R. Brown, Adam Santoro, Aditya Gupta,
+                                                               Adrià Garriga-Alonso, Agnieszka Kluska, Aitor
+Terufumi Morishita, Gaku Morio, Atsuki Yamaguchi,              Lewkowycz, Akshat Agarwal, Alethea Power, Alex
+  and Yasuhiro Sogawa. 2024. Enhancing reasoning               Ray, Alex Warstadt, Alexander W. Kocurek, Ali
+  capabilities of llms via principled synthetic logic cor-     Safaya, Ali Tazarv, and 431 others. 2023. Beyond
+  pus. In Advances in Neural Information Processing            the imitation game: Quantifying and extrapolating
+  Systems (NeurIPS), pages 73572–73604.                        the capabilities of language models. Transactions on
+Theo Olausson, Alex Gu, Ben Lipkin, Cedegao Zhang,             Machine Learning Research.
+  Armando Solar-Lezama, Joshua Tenenbaum, and                Koushik Viswanadha, Deepanway Ghosal, and Somak
+  Roger Levy. 2023. LINC: A neurosymbolic approach             Aditya. 2025. LOGICPO: efficient translation of nl-
+  for logical reasoning by combining language models           based logical problems to FOL using llms and prefer-
+  with first-order logic provers. In Proceedings of the        ence optimization. Computing Research Repository,
+  2023 Conference on Empirical Methods in Natural              arXiv:2506.18383.
+  Language Processing (EMNLP 2023).
+OpenAI, Josh Achiam, Steven Adler, Sandhini Agarwal,         Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc V.
+  Lama Ahmad, Ilge Akkaya, Florencia Leoni Ale-                Le, Ed H. Chi, Sharan Narang, Aakanksha Chowd-
+  man, Diogo Almeida, Janko Altenschmidt, Sam Alt-             hery, and Denny Zhou. 2023. Self-consistency im-
+  man, Shyamal Anadkat, Red Avila, Igor Babuschkin,            proves chain of thought reasoning in language mod-
+  Suchir Balaji, Valerie Balcom, Paul Baltescu, Haim-          els. In The Eleventh International Conference on
+  ing Bao, Mohammad Bavarian, Jeff Belgum, and 262             Learning Representations, (ICLR 2023).
+  others. 2024. GPT-4 technical report. Computing            Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten
+  Research Repository, arXiv:2303.08774.                        Bosma, Brian Ichter, Fei Xia, Ed H. Chi, Quoc V. Le,
+OpenAI, Aaron Hurst, Adam Lerer, Adam P. Goucher,               and Denny Zhou. 2022. Chain-of-thought prompt-
+  Adam Perelman, Aditya Ramesh, Aidan Clark,                    ing elicits reasoning in large language models. In
+  AJ Ostrow, Akila Welihinda, Alan Hayes, Alec                 Advances in Neural Information Processing Systems
+  Radford, Aleksander Madry,
+                         ˛   Alex Baker-Whitcomb,              (NeurIPS).
+  Alex Beutel, Alex Borzunov, Alex Carney, Alex              Jundong Xu, Hao Fei, Meng Luo, Qian Liu, Liangming
+  Chow, Alex Kirillov, Alex Nichol, and 400 others.            Pan, William Yang Wang, Preslav Nakov, Mong-Li
+  2024. GPT-4o system card. Computing Research                 Lee, and Wynne Hsu. 2025. Aristotle: Mastering
+  Repository, arXiv:2410.21276.                                logical reasoning with a logic-complete decompose-
+Liangming Pan, Alon Albalak, Xinyi Wang, and                   search-resolve framework. In Proceedings of the
+  William Wang. 2023. Logic-LM: Empowering large               63rd Annual Meeting of the Association for Compu-
+  language models with symbolic solvers for faithful           tational Linguistics (ACL 2025).
+  logical reasoning. In Findings of the Association for
+  Computational Linguistics: EMNLP 2023.                     Jundong Xu, Hao Fei, Liangming Pan, Qian Liu, Mong-
+                                                               Li Lee, and Wynne Hsu. 2024. Faithful logical rea-
+Chengwen Qi, Ren Ma, Bowen Li, He Du, Binyuan Hui,             soning via symbolic chain-of-thought. In Proceed-
+  Jinwang Wu, Yuanjun Laili, and Conghui He. 2025.             ings of the 62nd Annual Meeting of the Association
+  Large language models meet symbolic provers for              for Computational Linguistics (ACL 2024).
+  logical reasoning evaluation. In The Thirteenth In-
+  ternational Conference on Learning Representations         Yuan Yang, Siheng Xiong, Ali Payani, Ehsan Shareghi,
+  (ICLR).                                                      and Faramarz Fekri. 2024. Harnessing the power of
+                                                               large language models for natural language to first-
+Rafael Rafailov, Archit Sharma, Eric Mitchell, Stefano         order logic translation. In Proceedings of the 62nd
+  Ermon, Christopher D. Manning, and Chelsea Finn.             Annual Meeting of the Association for Computational
+  2023. Direct preference optimization: Your language          Linguistics (ACL 2024).
+  model is secretly a reward model. In Advances in
+  Neural Information Processing Systems (NeurIPS).           Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran,
+                                                               Tom Griffiths, Yuan Cao, and Karthik Narasimhan.
+Mohammad Raza and Natasa Milic-Frayling. 2025.                 2023. Tree of Thoughts: Deliberate problem solving
+ Instantiation-based formalization of logical reasoning        with large language models. In Advances in Neural
+ tasks using language models and logical solvers. In           Information Processing Systems (NeurIPS).
+ Proceedings of the Thirty-Fourth International Joint
+ Conference on Artificial Intelligence(IJCAI 2025).          Xi Ye, Qiaochu Chen, Isil Dillig, and Greg Durrett.
+                                                               2023. SatLM: Satisfiability-aided language models
+Hyun Ryu, Gyeongman Kim, Hyemin S. Lee, and                    using declarative prompting. In Advances in Neural
+  Eunho Yang. 2025. Divide and translate: Compo-               Information Processing Systems (NeurIPS).
+  sitional first-order logic translation and verification
+  for complex logical reasoning. In The Thirteenth In-       Meiru Zhang, Philipp Borchert, Milan Gritta, and
+  ternational Conference on Learning Representations          Gerasimos Lampouras. 2025. DRIFT: decompose,
+  (ICLR 2025).                                                retrieve, illustrate, then formalize theorems. In The
+                                                        16203
+    Fourteenth International Conference on Learning       # At a benefit dinner, a community
+    Representations, (ICLR 2026).                         ,→  theater's seven sponsors—K, L, M,
+Wanjun Zhong, Siyuan Wang, Duyu Tang, Zenan Xu,
+                                                          ,→  P, Q, V, and Z—will be seated at
+ Daya Guo, Yining Chen, Jiahai Wang, Jian Yin, Ming       ,→  three tables—1, 2, and 3. Of the
+ Zhou, and Nan Duan. 2022. Analytical reasoning of        ,→  sponsors, only K, L, and M will
+ text. In Findings of the Association for Computa-        ,→  receive honors, and only M, P,
+ tional Linguistics: NAACL 2022.
+                                                          ,→  and Q will give a speech.
+                                                          sponsors_sort, (K, L, M, P, Q, V, Z)
+A     An Example from SemanticPref
+                                                          ,→  = EnumSort('sponsors', ['K', 'L',
+We present an example from SemanticPref for AR-           ,→  'M', 'P', 'Q', 'V', 'Z'])
+LSAT from rule-based error construction. Exam-            tables_sort = IntSort()
+ples from FOLIO are similar.                              sponsors = [K, L, M, P, Q, V, Z]
+                                                          tables = [1, 2, 3]
+    NL problem:                                           seated = Function('seated',
+    # Context:                                            ,→  sponsors_sort, tables_sort)
+    At a benefit dinner, a community                      # Pre_Conditions
+    ,→  theater's seven sponsors—K, L, M,                 pre_conditions = []
+    ,→  P, Q, V, and Z—will be seated at                  # Each table has at least two
+    ,→  three tables—1, 2, and 3. Of the                  ,→  sponsors seated at it
+    ,→  sponsors, only K, L, and M will                   pre_conditions.append(And([Sum(
+    ,→  receive honors, and only M, P,                    [seated(s) == t for s in sponsors])
+    ,→  and Q will give a speech. The                     ,→  >= 2 for t in tables]))
+    ,→  sponsors' seating assignments                     # Each sponsor is seated at exactly
+    ,→  must conform to the following                     ,→  one table
+    ,→  conditions: Each table has at                     s = Const('s', sponsors_sort)
+    ,→  least two sponsors seated at it,                  pre_conditions.append(ForAll([s],
+    ,→  and each sponsor is seated at                     ,→  Or([seated(s) == t for t in
+    ,→  exactly one table. Any sponsor                    ,→  tables])))
+    ,→  receiving honors is seated at                     # Any sponsor receiving honors is
+    ,→  table 1 or table 2. L is seated                   ,→  seated at table 1 or table 2
+    ,→  at the same table as V.                           s = Const('s', sponsors_sort)
+    # Question:                                           pre_conditions.append(ForAll([s],
+    Which one of the following is an                      ,→  Implies(Or(s == K, s == L, s ==
+    ,→  acceptable assignment of                          ,→  M), Or(seated(s) == 1, seated(s)
+    ,→  sponsors to tables?                               ,→  == 2))))
+    # Options:                                            # L is seated at the same table as V
+    A) Table 1: K, P; Table 2: M, Q;                      pre_conditions.append(seated(L) ==
+    ,→  Table 3: L, V, Z                                  ,→  seated(V))
+    B) Table 1: K, Q, Z; Table 2: L, V;                   s0 = Const('s0', sponsors_sort)
+    ,→  Table 3: M, P                                     pre_conditions.append(ForAll([s0],
+    C) Table 1: L, P; Table 2: K, M;                      ,→  And(1 <= seated(s0), seated(s0)
+    ,→  Table 3: Q, V, Z                                  ,→  <= 3)))
+    D) Table 1: L, Q, V; Table 2: K, M;                   # Question: Which one of the
+    ,→  Table 3: P, Z                                     ,→  following is an acceptable
+    E) Table 1: L, V, Z; Table 2: K, M,                   ,→  assignment of sponsors to tables?
+    ,→  P; Table 3: Q                                     def is_sat(option_constraints):
+                                                              solver = Solver()\n
+    Ground truth: A                                            ,→ solver.add(pre_conditions)
+                                                              solver.add(option_constraints)
+    chosen_program:                                           return solver.check() == sat
+    from z3 import *                                      # A) Table 1: K, P; Table 2: M, Q;
+    # Declarations                                        ,→  Table 3: L, V, Z
+
+                                                  16204
+    if is_sat(And(seated(K) == 1,                           Execution Result:
+    ,→  seated(P) == 1, seated(M) == 2,                     [[CHOSEN_EXEC]]
+    ,→  seated(Q) == 2, seated(L) == 3,                     # Program 2:
+    ,→  seated(V) == 3, seated(Z) == 3)):                   [[REJECTED_PROGRAM]]
+    ,→  print('(A)')                                        Execution Result:
+    # B) Table 1: K, Q, Z; Table 2: L, V;                   [[REJECTED_EXEC]]
+    ,→  Table 3: M, P                                       The first program is preferred than
+    if is_sat(And(seated(K) == 1,                           ,→  the second one, because:
+    ,→  seated(Q) == 1, seated(Z) == 1,                     (these description are only included
+    ,→  seated(L) == 2, seated(V) == 2,                     ,→  when the sample has corresponding
+    ,→  seated(M) == 3, seated(P) == 3)):                   ,→  error patterns)
+    ,→  print('(B)')                                        1. the program 2 has missing
+    # C) Table 1: L, P; Table 2: K, M;                      ,→  constraints from the original
+    ,→  Table 3: Q, V, Z                                    ,→  text, while the other one has
+    if is_sat(And(seated(L) == 1,                           ,→  them.
+    ,→  seated(P) == 1, seated(K) == 2,                     2. the program 2 contains semantic
+    ,→  seated(M) == 2, seated(Q) == 3,                     ,→  errors in declaration, while the
+    ,→  seated(V) == 3, seated(Z) == 3)):                   ,→  other one is correct.
+    ,→  print('(C)')                                        3. the program 2 uses undefined
+    # D) Table 1: L, Q, V; Table 2: K, M;                   ,→  predicates that's not in the z3
+    ,→  Table 3: P, Z                                       ,→  declaration, while the other one
+    if is_sat(And(seated(L) == 1,                           ,→  is correct.
+    ,→  seated(Q) == 1, seated(V) == 1,                     4. the program 2 contains constraints
+    ,→  seated(K) == 2, seated(M) == 2,                     ,→  that have inconsistent semantics
+    ,→  seated(P) == 3, seated(Z) == 3)):                   ,→  with the context, while the other
+    ,→  print('(D)')                                        ,→  one is semantically correct.
+    # E) Table 1: L, V, Z; Table 2: K, M,
+    ,→  P; Table 3: Q
+    if is_sat(And(seated(L) == 1,                       C     Additional Results and Discussion
+    ,→  seated(V) == 1, seated(Z) == 1,                 C.1    Additional Results for Performance of
+    ,→  seated(K) == 2, seated(M) == 2,                        Auto-formalization
+    ,→  seated(P) == 2, seated(Q) == 3)):
+    ,→  print('(E)')                                    The performance of auto-formalization with
+                                                        DeepSeek v3.2 and its reasoning mode are reported
+    rejected program:                                   in Table 7 and Table 8 respectively. These re-
+    ...                                                 sults further confirm the effectiveness of PrefRAG
+                                                        in auto-formalization using different settings of
+B    Templates for Rule-based KB Samples                DeepSeek v3.2, as PrefRAG consistently achieves
+                                                        higher executable rate, execution accuracy and raw
+For samples in SemanticPref that are synthesized        accuracy over baselines on ID and OOD bench-
+with rule-based operations, we use a text template      marks.
+to populate them into the KB, and explain their er-
+rors. We have two nearly identical templates which      C.2    Additional Results for Ablation Studies
+only differ in the sequence of preferred and rejected
+                                                        Table 6 provides a comparison between the perfor-
+programs, and we randomly choose between them
+                                                        mance of baselines, PrefRAG and ablated PrefRAG
+for KB population. One of the templates are shown
+                                                        with reasoning models. Same variant from Sec-
+as follows.
+                                                        tion 5.4 are adopted. As reasoning models perform
+    For the given story, we have two Z3                 unstably under different baseline settings, results
+    ,→  logic programs using python API.                of both Logic-LM and LTRAG are listed. A similar
+    [[CONTEXT]]                                         trend reported in Section 5.4 is observed from these
+    # Program 1:                                        results, that the variant PrefRAG-A consistently
+    [[CHOSEN_PROGRAM]]                                  outperforms baselines but underperforms PrefRAG.
+                                                   16205
+                                                     o3-mini                      dpsk-rs
+               Dataset        Method
+                                               ER         EA      RA       ER        EA     RA
+                             Logic-LM         9.96       69.57     6.93   74.49     89.14   66.67
+                              LTRAG          48.48       20.54     9.96    3.70     36.36    1.35
+              AR-LSAT
+                            PrefRAG-A         98.7       94.30    93.07   95.63     97.72   93.45
+                             PrefRAG         98.27       95.59    93.94   96.10     96.40   92.64
+                             Logic-LM         0.00        0.00     0.00    94.12    81.25   76.47
+                              LTRAG         100.00       81.32    81.32   100.00    84.62   84.62
+               FOLIO
+                            PrefRAG-A        99.51       83.74    83.33   99.02     85.15   84.31
+                             PrefRAG        100.00       84.80    84.80   99.51     85.71   85.29
+
+Table 6: Comparison of baselines, PrefRAG, and PrefRAG-A with reasoning models o3-mini and DeepSeek v3.2
+reasoning mode. PrefRAG-A represents the RAG framework same as PrefRAG but augmented data is removed
+from the KB.
+
+
+                                                           Therefore, data augmentation is proved to be a key
+ Dataset       Method         ER       EA       RA         component of the data construction.
+              Logic-LM       41.56    68.75     28.57
+AR-LSAT        LTRAG         63.64    85.03     54.11       C.3    Experiment on Refinement Rounds of
+              PrefRAG        81.82    91.01     74.46              Reasoning Models on Logic-LM
+                                                           To test the effect of the number of refinement
+              Logic-LM       85.29    79.31     67.64
+                                                           rounds on performance, we conduct a preliminary
+ FOLIO         LTRAG        100.00    82.42     82.42
+                                                           experiment on 20 examples from the AR-LSAT dev
+              PrefRAG       97.06     83.34     80.88
+                                                           set using DeepSeek-Reasoner within the Logic-LM
+ Logical      Logic-LM      100.00    96.67     96.67      framework. As a result, after one round of refine-
+Deduction     PrefRAG       100.00    99.33     99.33      ment, the executable rate is 0.45 and raw accuracy
+              Logic-LM       80.60    65.26     52.60      is 0.35; after three rounds, while the executable
+ProverQA                                                   rate increases to 0.55, the raw accuracy remains at
+              PrefRAG        98.60    77.08     76.00
+                                                           0.35, showing no improvement. Given the marginal
+Table 7: Executable rate (ER), execution accuracy (EA)     gains and the substantial computational overhead,
+and raw accuracy (RA) with DeepSeek v3.2 (%).              we ultimately adopted the single-round setting.
+
+                                                            C.4 A Full Example from AR-LSAT for Error
+ Dataset       Method         ER        EA           RA         Analysis
+
+              Logic-LM       74.79     89.14       66.67 A crew of up to five workers is to install a partition
+AR-LSAT        LTRAG          4.33     40.00        1.73 in at most three days. The crew completes five
+              PrefRAG        96.10     96.40       92.64 tasks in this order: framing, wallboarding, taping,
+                                                         sanding, priming. The crew is selected from the fol-
+              Logic-LM 94.12            81.25      76.47 lowing list, which specifies exactly the tasks each
+ FOLIO         LTRAG        100.00 84.62           84.62 person can do: George: taping Helena: sanding,
+              PrefRAG        99.51      85.71      85.29 priming Inga: framing, priming Kelly: framing,
+ Logical      Logic-LM 100.00 97.67                97.67 sanding Leanda: wallboarding, taping Maricita:
+Deduction PrefRAG 100.00 100.00 100.00 sanding Olaf: wallboarding, priming The follow-
+                                                         ing conditions must apply: At least one task is done
+              Logic-LM 98.60            76.06      75.00
+ProverQA                                                 each day. Taping and priming are done on different
+              PrefRAG 100.00 77.00                 77.00
+                                                         days. Each crew member does at least one task
+Table 8: Executable rate (ER), execution accuracy (EA)
+                                                         during the installation, but no more than one task
+and raw accuracy (RA) with DeepSeek v3.2 reasoning       a day. Each task is done by exactly one worker,
+mode(%).                                                 completed the day it is started and before the next
+                                                         task begins.
+                                                      16206
+D    An Example of Logic-LM’s Output                       ForAll([c: children], Exists([l:
+     with o3-mini                                          ,→  lockers], assigned(c) == l)) :::
+                                                           ,→  "Each child is assigned a locker"
+We here list an output generated with the translation      // If a locker is shared (assigned to
+prompt of Logic-LM with o3-mini. We can observe            ,→  two children) then one must be a
+that the model first repeated the six programs from        ,→  boy and one a girl.
+the in-context examples, then generated the final          boys = EnumSort([Fred, Juan, Marc,
+program. The program did not follow the grammar            ,→  Paul])
+as shown in the examples, such as using different          girls = EnumSort([Nita, Rachel,
+notes for comments, and using natural descriptions         ,→  Trisha])
+like "set of children". This example shows that            ForAll([l: lockers],
+o3-mini performs poorly in instruction following           ,→  Implies(Count([c: children],
+task, and its reasoning process as well as its output      ,→  assigned(c) == l) == 2,
+are disturbed by the in-context samples.                       Exists([b: boys, g: girls],
+                                                                ,→ assigned(b) == l And
+                                                                ,→ assigned(g) == l))) :::
+    ////////////////////////////                                ,→ "Shared locker gender mix"
+    // Problem 1                                           // Specific gender constraints for
+    // Tuesday Meals for Vladimir and                      ,→  sharing
+    ,→  Wendy                                              assigned(Fred) == 3 ::: "Fred is
+    ...                                                    ,→  assigned to locker 3"
+    ////////////////////////////                           (Count([c: children], And(c == Juan,
+    // Problem 2                                           ,→  Count([l: lockers], assigned(c)
+    // Technician Machine Repairs                          ,→  == l) == 1)) = 1) ::: "Juan is
+    ...                                                    ,→  assigned to some locker and must
+    ////////////////////////////                           ,→  share (see below)"
+    // Problem 6                                           // Juan must share a locker -> the
+    // Assigning Lockers to Children                       ,→  locker Juan is in must contain 2
+                                                           ,→  children.
+    // Declarations                                        ForAll([l: lockers],
+    children = EnumSort([Fred, Juan,                       ,→  Implies(assigned(Juan) == l,
+    ,→  Marc, Paul, Nita, Rachel,                          ,→  Count([c: children], assigned(c)
+    ,→  Trisha])                                           ,→  == l) == 2)) ::: "Juan must share
+    lockers = EnumSort([1, 2, 3, 4, 5])                    ,→  a locker"
+    assigned = Function([children] ->                      // Rachel cannot share a locker ->
+    ,→  [lockers])                                         ,→  her locker is solo.
+    // Additional helper                                   ForAll([l: lockers],
+    ,→  functions/relations:                               ,→  Implies(assigned(Rachel) == l,
+    shared = Function([lockers] -> [set                    ,→  Count([c: children], assigned(c)
+    ,→  of children]) // the set of                        ,→  == l) == 1)) ::: "Rachel does not
+    ,→  children assigned to a locker                      ,→  share a locker"
+                                                           // Nita’s locker cannot be adjacent
+    // Constraints                                         ,→  to Trisha’s locker.
+    // Each locker is assigned to either                   Not(Abs(assigned(Nita) -
+    ,→  one or exactly two children, and                   ,→  assigned(Trisha)) == 1) :::
+    ,→  every child is assigned to                         ,→  "Nita's locker not adjacent to
+    ,→  exactly one locker.                                ,→  Trisha’s"
+    ForAll([l: lockers], Or(Count([c:                      // Marc alone is assigned to locker
+    ,→  children], assigned(c) == l) ==                    ,→  1.
+    ,→  1, Count([c: children],                            assigned(Marc) == 1 ::: "Marc is
+    ,→  assigned(c) == l) == 2)) :::                       ,→  assigned to locker 1 and is alone
+    ,→  "Locker occupancy condition"                       ,→  there"
+
+                                                   16207
+// Additional note: When a locker is
+,→  shared it must be one girl and
+,→  one boy – already enforced.
+
+// Extra given conditions for this
+,→  problem instance:
+assigned(Trisha) == 3 ::: "Trisha is
+,→  assigned to locker 3"
+
+// Options
+Question ::: "If Trisha is assigned
+,→  to locker 3 and Marc alone is
+,→  assigned to locker 1, then which
+,→  one of the following must be
+,→  true?"
+is_true(assigned(Juan) == 4) :::
+,→  "(A)"
+is_true(assigned(Juan) == 5) :::
+,→  "(B)"
+is_true(assigned(Paul) == 2) :::
+,→  "(C)"
+is_true(assigned(Rachel) == 2) :::
+,→  "(D)"
+is_true(assigned(Rachel) == 5) :::
+,→  "(E)"
+
+
+
+
+                                       16208
+

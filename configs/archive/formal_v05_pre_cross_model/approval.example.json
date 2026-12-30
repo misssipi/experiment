@@ -1,0 +1,10 @@
+{
+  "authorization_status": "pending",
+  "enabled": false,
+  "approval_record": "REQUIRES explicit new user approval",
+  "request_sha256": "230f2a90750beb0651e5ba87dc6afbc94e972d23830a998c3450dd7522160786",
+  "attempt_cap": 6946,
+  "cost_cap_cny": "150",
+  "authorized_batches": [],
+  "batch_plan_sha256": "26da850a00f485c3d037e3bf82bccf647ad35318260f11b8b1d12df44649b2db"
+}

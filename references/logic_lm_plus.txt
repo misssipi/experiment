@@ -1,0 +1,516 @@
+     LOGIC-LM++: Multi-Step Refinement for Symbolic Formulations
+
+
+                   Shashank Kirtania, Priyanshu Gupta, Arjun Radhakrishna
+                                             Microsoft
+                       {t-skirtania, priyansgupta, arradha} @microsoft.com
+
+
+
+
+                      Abstract                              techniques try to counter this problem with a re-
+    In this paper we examine the limitations of             finement loop (Madaan et al., 2023a; Welleck et al.,
+    Large Language Models (LLMs) for complex                2022; Shinn et al., 2023) to improve upon the syn-
+    reasoning tasks. Although recent works have             tactical correctness of the symbolic formulation.
+    started to employ formal languages as an inter-         Secondly, the LLMs are poor at repairing the for-
+    mediate representation for reasoning tasks, they        mal representations with limited information with
+    often face challenges in accurately generating          error information. For example, in Figure 1 the
+    and refining these formal specifications to en-
+                                                            LLM initially generates a syntactically incorrect
+    sure correctness. To address these issues, this
+    paper proposes Logic-LM++, an improvement               formulation. After a turn of refinement, while the
+    on Logic-LM (Pan et al., 2023). It uses the             LLM is able to generate a response that is syn-
+    ability of LLMs to do pairwise comparisons,             tactically correct, it introduces a semantic error in
+    allowing the evaluation of the refinements sug-         the formulation by incorrectly translating the state-
+    gested by the LLM. The paper demonstrates               ment "No young person teaches". These kind of
+    that Logic-LM++ outperforms Logic-LM and                incorrect translations from Natural Language (NL)
+    other contemporary techniques across natural            to intermediate formal specifications is a common
+    language reasoning tasks on three datasets, FO-
+                                                            problem we observe over the failing cases of re-
+    LIO, ProofWriter and AR-LSAT, with an aver-
+    age improvement of 18.5% on standard prompt-            finement. Thirdly, we observe that refinements are
+    ing, 12.3% on chain of thought prompting and            not always linear-resolving an error with the sym-
+    5% on Logic-LM.                                         bolic formulation can take multiple steps of careful
+                                                            edits and evaluation. The formulations generated
+1   Introduction
+                                                            in refinement stage in 1 introduced the wrong in-
+Large language models (LLMs) have shown                     terpretation of "No young person teaches" to "All
+proven capability of reasoning (Brown et al.,               young people teaches".
+2020; Chowdhery et al., 2022) but still struggle            To address these challenges we propose to add fol-
+at complex reasoning problems as seen in real               lowing measures in Logic-LM to enhance it’s capa-
+world assessments (Zhong et al., 2021). For                 bilities resulting in improved variant Logic-LM++.
+complex multi hop reasoning tasks current state
+                                                               We leverage the ability of LLMs to do pairwise
+of the art approaches (Pan et al., 2023; Ye et al.,
+                                                            comparison (Zheng et al., 2023a), this gives us an
+2023) leverage formal languages as intermediate
+                                                            opportunity to evaluate the refinements suggested
+representation of these reasoning problems and
+                                                            by the LLM and do a semantic check with respect
+utilize symbolic reasoners to come up with the
+                                                            to the problem statement to ensure if the edits in
+right response. A typical workflow of such
+                                                            the symbolic formulation generated while refine-
+techniques consist of 3 steps: a natural language
+                                                            ment improve the formulation semantically not just
+prompt which consist of the task information,
+                                                            syntactically.
+a response formulation for the problem, final
+response generated with symbolic executor.                     We also improve on the refinement mechanism
+                                                            present in Logic-LM to give more context of the
+   While logic-assisted LLM reasoning techniques            problem statement during refinement stage, this
+are promising, we observe following problems in             eliminates cases where recommended edits are ap-
+such systems: Firstly, LLMs are poor at gener-              palling and do not improve the formulation signifi-
+ating intermediate formal specifications. A few             cantly.
+                                                       56
+Proceedings of the 2nd Workshop on Natural Language Reasoning and Structured Explanations (@ACL 2024), pages 56–63
+                           August 15, 2024 ©2024 Association for Computational Linguistics
+2       Related Work                                                                                                         Predicates:
+                                                                                                                             Student(x) ::: x is a student.
+                                                                                       Problem: All students are
+                                                                                                                             ...
+                                                                                       humans. If someone studies,
+                                                                                                                             Premises:
+                                                                                       then they are a student. . .
+                                                                                                                             ∀x (Student(x) → Human(x))
+                                                                                       Question: Based on the above
+                                                                                                                             ...
+                                                                                       information, is the following
+                                                                                                                             ¬∃x (Young(x) ∧ Teach(x))
+                                                                                       statement true, false, or
+                                                                                                                             ¬Teaches(jerry) ∧
+     Problem: All students are humans.      Predicates:                                uncertain? It is not true Rose is a
+                                                                                                                             ¬Manager(jerry)
+     If someone studies . . .               Student(x) ::: x is a student.             student and jerry is a human.
+                                                                                                                             Young(rose) ⊕
+     Question: Based on the above           . . .                                                                            Student(rose)
+                                                                                                  Problem Statement
+     information, is the following          Premises:                                                                        Conclusion:
+     statement true, false, or uncertain?   ∀x (Student(x) → Human(x))                                                       Human(rose,
+     It is not true Rose is a student and   ¬∃x (Young(x) ∧ Teach(x))                                                        Manager(jerry))
+     jerry is a human.                      ¬Teaches(jerry) ∧                                                                         Formula set 1
+                                                                                       Problem: All students are
+                                            ¬Manager(jerry)
+                                                                                       humans. If someone studies,
+               Problem Statement            ...                                        then they are a student. …              Predicates:
+                                            Conclusion:                                Question: Based on the above            Student(x) ::: x is a student.
+                                            Human(rose, Manager(jerry))                information . . .                       ...
+                                                                                       Formulation:                            Premises:
+                                                                                       Error: execution error                  ∀x (Student(x) → Human(x))
+                                               First order Logic Formulation                     Refinement Prompt             ∀x (Young(x) → Teach(x))
+                                                                                                                               ¬Teaches(jerry) ∧
+                                                                                                                               ¬Manager(jerry)
+                                                                                          Task Description: Given a pair       ...
+                                                                                          of LLM generated First order         Conclusion:
+    Problem: All students are humans.                                                     Logic formulas.                      Human(rose) ∨
+                                            Predicates:                                   Your task is to evaluate which       Manager(jerry)
+    If someone studies, then they are a
+                                            Student(x) ::: x is a student.                one has more . . .
+    student . . .                                                                                                                Refined Formulation with a new
+                                            ...                                           Instructions:                          semantic error generated while
+    Question: Based on the above                                                          Problem: : All students are            refinement (Formula set 2)
+                                            Premises:
+    information . . .                                                                     humans. If someone studies,
+                                            ∀x (Student(x) → Human(x))
+    Formulation:                                                                          then they are a student. …
+                                            ∀x (Young(x) → Teach(x))                      Question: Based on the above
+    Error: execution error
+                                            ¬Teaches(jerry) ∧                             information, is the . . .
+                                            ¬Manager(jerry)                               Formula Set 1:                                Formula set 1
+             Refinement Prompt                                                            Formula Set 2:
+                                            ...
+                                            Conclusion:                                           Comparison Prompt
+                                            Human(rose) ∨
+                                            Manager(jerry)
+                                                                                           Predicates:
+                                                                                           Student(x) ::: x is a student.
+                Response:                    Refined Formulation with a new                ...
+                Uncertain                    semantic error generated while                Premises:
+                                                       refinement                          ∀x (Student(x) → Human(x))
+                                                                                           ¬∃x (Young(x) ∧ Teach(x))         Problem: All students are
+              Incorrect Answer                                                                                               humans. If someone studies,
+                                                                                           ¬Teaches(jerry) ∧
+                                                                                           ¬Manager(jerry)                   then they are a student. …
+                                                                                           ...                               Question: Based on the above
+                                                                                           Conclusion:                       information . . .
+                                                                                           Human(rose) ∨                     Formulation:
+
+Figure 1: Refinement of logical formulations in Logic-LM                                   Manager(jerry)                    Error: execution error
+
+                                                                                                 Correct Formulation                  Refinement Prompt
+
+
+
+
+                                                                                     Figure 2: Improvement in refinement by Logic-LM++
+2.1 Reasoning with LLMs
+Large Language model (LLM) - based reasoning
+techniques commonly entail the deconstruction of                                    a more accurate and reliable chain of reasoning.
+complex questions into a sequence of intermediate                                   Aligned with our objective of capturing the natural
+steps, often referred to as chains, before reaching                                 language intent of the user from symbolic formula-
+the ultimate solution. This technique is a reflec-                                  tions, recent works (Endres et al., 2024) have also
+tion of methods such as Chain of Thought (CoT)                                      explored the translation of natural language into
+prompting and its variations, as shown in various                                   formal language post conditions. This research
+studies (Wei et al., 2022; Kojima et al., 2022).                                    investigates how effectively we can convert the
+These methodologies require the meticulous seg-                                     often-ambiguous language of human conversation
+mentation of a problem into a chain of smaller,                                     into the precise, unambiguous language of formal
+manageable chunks. Each of these chunks rep-                                        logic. This translation process is crucial for the
+resents a step in the reasoning process, guiding                                    accurate interpretation and execution of user intent,
+the model towards a comprehensive solution. The                                     particularly in complex or technical tasks.
+concept of the reflection loop, as explored in pre-
+                                                                                    2.2       Tool-augmented Large Language Models
+vious research (Shinn et al., 2023; Madaan et al.,
+2023b), offers a means of refining the reasoning                                    Language models face inherent limitations, unable
+by identifying and eliminating any flaws that may                                   to access real-time data, execute actions, or conduct
+be introduced by the LLM during a reasoning step.                                   precise mathematical reasoning.To address this, re-
+This process enhances the inherent capability of the                                cent research endeavors have sought to augment
+LLM to self-correct, contributing to more accurate                                  language models by integrating external resources
+and reliable outcomes. Recent works have further                                    such as retrievers (Nakano et al., 2021; Shi et al.,
+explore the process of self-evaluation at these in-                                 2023; Lazaridou et al., 2022), calculators (Cobbe
+termediate steps (Welleck et al., 2022; Paul et al.,                                et al., 2021), code interpreters (Wang et al., 2022),
+2024). This process involves the LLM assessing                                      planners (Liu et al., 2023), symbolic solvers (Ye
+its reasoning at each step, allowing it to identify                                 et al., 2023; Pan et al., 2023), and other pretrained
+any inaccuracies. By rectifying these issues before                                 models (Shen et al., 2023). Notably, in the realm of
+proceeding to the next step, the LLM can ensure                                     mathematical reasoning, numerous investigations
+                                                                               57
+                               GPT-3.5 Turbo                                             GPT-4
+    Dataset
+                Standard    CoT     Logic-LM    Logic-LM++           Standard    CoT     Logic-LM     Logic-LM++
+  FOLIO           45.09     57.35     62.80         62.25              69.11     70.58     78.92          84.80
+ ProofWriter      35.50     49.17     58.33         58.83              52.67     68.11     79.66          79.66
+ AR-LSAT          20.34     17.31     26.41         28.13              33.33     35.06     43.04          46.32
+
+    Table 1: Accuracy of standard promoting, chain-of-thought (CoT) promoting, Logic-LM and Logic-LM++.
+
+
+have illustrated the efficacy of incorporating cal-           bolic formulations in cases where the formulations
+culators (Cobbe et al., 2021; Imani et al., 2023) or          did not yield a successful execution within the sys-
+Python interpreters (Gao et al., 2023; Chen et al.,           tem. This agent is characterized by a refinement
+2022) into language models, significantly enhanc-             prompt 1 PG: Add more details in figure caption.
+ing performance by offloading numerical compu-                In the original work, the refinement prompt con-
+tations. Recent studies (Gao et al., 2023; Chen               stituted various few shot examples to act as exem-
+et al., 2022) have showcased improved effective-              plar for the model. While similar techniques have
+ness in arithmetic reasoning tasks by generating              proven useful (Madaan et al., 2023a; Shinn et al.,
+Python programs that delineate the reasoning pro-             2023), we anecdotally observe that instead of help-
+cess through sequenced chained commands.                      ing the model it adds extra irrelevant information
+                                                              that distracts the model from fixing the issues rel-
+3     Methodology                                             evant to the current formulation, consistent with
+3.1 Background                                                similar studies in other domains (Pan et al., 2023).
+                                                              To alleviate this, instead of adding few-shots, we
+Logic-LM (Pan et al., 2023) is a framework to
+                                                              add the problem statement and the question to the
+decompose a reasoning problem into three stages:
+                                                              refinement prompt alongside instructions to self-
+    1. Problem Formulation, where given a task de-            reflect on the model’s failure to generate the right
+       scription and a problem statement LLM write            response. As we show later in Section 4, this struc-
+       symbolic formulations that represents the NL           ture helps better contextualize (Shinn et al., 2023)
+       problem. In Figure 1 the NL prompt with                the formulation to the self-reflection agent and help
+       task description is the problem formulator in          the system generate better refinements.
+       Logic-LM.
+                                                              3.3   Backtracking Agent
+    2. Symbolic Reasoning, where we use a symbolic
+       solver like Prover92 (Robinson, 1965)and Z3            LLMs has shown remarkable results in automated
+       theorem prover (Moura and Bjørner, 2008) to            evaluation benchmarks (Zheng et al., 2023b) and
+       solve the formulations generated earlier.              has shown high alignment with the human judge-
+                                                              ment (Wei et al., 2024). We use this capability
+    3. Result interpretation, where the produced out-         of LLMs to assess if the repaired formulation by
+       put is mapped to the right answer using regex          self-refinement improves the alignment of the hu-
+       parsing.                                               man intent with LLM generated formulations. This
+   Logic-LM uses a refinement loop to fix errors in           allows us to get rid of the updates that are not help-
+symbolic formulation at formulation and reasoning             ful in future iterations and only use those updates
+stages. However, Logic-LM still struggles to im-              where the changes help the model to come to the
+prove on logical representations, showing almost              right formulation. In Figure 1 we can see with-
+no improvement after multiple iterations. Authors             out the backtracking agent the LLM accepts the
+attribute this to semantic limitations of the formula-        semantically incorrect symbolic formulations as
+tion. To this end, Logic-LM++ aims to mitigate this           the statement "No young person teaches" is trans-
+limitation by improving the Logic-LM refinement               lated to "all young people teach" since the code is
+loop.                                                         syntactically correct there is no proof-check on the
+                                                              refinement.
+3.2 Self-Refinement Agent                                        However, In Figure 2 we demonstrate in the
+Logic-LM defines the notion of a Self-Refinement              same example with the backtracking agent Logic-
+Agent to implement the refinement loop in the sym-            LM++ is able to generate right formulation by us-
+                                                         58
+                                       Folio                                                          AR-LSAT
+           75
+                     GPT-4                                                       GPT-4
+           70        GPT-3.5                                                     GPT-3.5
+                                                                       25
+           65
+           60                                                          20
+Accuracy
+
+
+
+
+                                                            Accuracy
+           55                                                          15
+           50
+                                                                       10
+           45
+           40
+                 0             1        2           3   4                    0             1             2                  3          4
+                                   Number of Runs                                                   Number of Runs
+
+Figure 3: Accuracy in subsequent rounds of refinement. The grey line here represents the accuracy scores on
+self-refinement without backtracking with GPT-4.
+
+
+ing the right formulation to represent "No young                                                    GPT-3.5 turbo                GPT-4
+person teaches" and use the right formulation to
+                                                                                 BT                   -               +          -       +
+describe the question "Rose is a student and Jerry is
+a human". This showcase how backtracking agent                                                 Er   84.3             84.3       85.8   86.7
+                                                                            FOLIO
+works as funnel to reduce the semantic error that                                              Ea   64.3             66.2       79.9   85.8
+is propagated at the refinement stage. In Figure                                               Er   95.6             95.6       99.0   99.0
+2 we show on comparison of the two sets of the                         ProofWriter
+                                                                                               Ea   74.1             77.2       79.6   79.6
+formulation, returns a more semantically correct
+formulation this allows Logic-LM++ to only ac-                                                 Er   21.8             22.9       32.6   32.0
+                                                                        AR-LSAT
+cept the edits if it improves or preserve the logical                                          Ea   60.3             64.1       60.0   66.2
+structure of the formulation.
+                                                                       Table 2: Execution rate (Er ) and Execution Accuracy
+                                                                       (Ea ) agent with Backtracking (BT).
+4               Experiments and Analysis
+4.1 Dataset
+                                                                       ProofWriter which contain total of 600 randomly
+FOLIO (Han et al., 2022) is a challenging expert-                      sampled five step multi-hop reasoning questions.
+written dataset for logical reasoning. The problems
+are aligned with real-world knowledge and use nat-                     4.2       Principal Findings
+ural wordings, and the questions require complex                   We report the final results of Logic-LM++ in Table
+first-order logic reasoning to solve. We use the                   1. We try to answer 2 major research questions.
+FOLIO test set for evaluation with 204 examples.                   RQ1: Can LLMs conduct pairwise comparisons
+   AR-LSAT (Zhong et al., 2022) is a dataset that                  of symbolic formulations based on their rele-
+collects all analytical logic reasoning questions                  vance to a natural language task description?
+from the Law School Admission Test from 1991 to                    LLMs have demonstrated promising capabilities in
+2016. We use the test set which has 231 multiple-                  pairwise comparisons for NLG evaluations (Kim
+choice questions. AR-LSAT is particularly chal-                    et al., 2024), even in low-resource languages where
+lenging, with state-of-the-art model’s performance                 their natural language generation abilities remain
+slightly better than random guessing (Liang et al.,                underdeveloped (Zheng et al., 2023a). As depicted
+2022; Ribeiro et al., 2023).                                       in Table 2, the execution accuracy of the frame-
+   ProofWriter (Tafjord et al., 2021) is another                   work employing a backtracking agent is enhanced
+popular dataset on deductive logical reasoning.                    by approximately 6% with GPT-4 and around 3%
+Since the problems are in more natual language like                with GPT3.5-turbo. Despite the average gain in
+setting it makes semantic evaluation very relevant                 execution rate being less than 1%, these statistics
+in the problem set. Logic-LM use the open-world                    underscore the empirical improvements in code
+assumption (OWA) subset in which each example                      quality in terms of semantic correctness. Figure
+is a (problem, goal) pair and the label is one of                  1 provides a working example from the FOLIO
+PROVED, DISPROVED, UNKNOWN. Logic-LM                               dataset. Although the code is syntactically correct
+evaluate the pipeline with the hardest section of                  after refinement, it misinterprets a logical statement.
+                                                            59
+However, by implementing pairwise comparisons,
+                                                                                                       16
+the LLM can select the semantically correct for-
+                                                                                                       14
+mulation. This leads to the correct answer in the
+
+
+
+
+                                                              Number of Files corrected in each turn
+                                                                                                       12
+subsequent refinement iteration.
+                                                                                                       10
+   RQ2: Does refinement by LLM always posi-
+                                                                                                       8
+tively affect the formulations?
+                                                                                                       6
+   In Figure 3, we evaluate the refinement process
+                                                                                                       4
+with and without backtracking. Logic-LM’s ac-
+                                                                                                       2
+curacy plateaus with more runs because refined
+solutions may not represent the intended code. The                                                          Run-1        Run-2
+                                                                                                                         Runs
+                                                                                                                                 Run-3
+
+author’s also discuss this as a known limitation of
+the refinement process in the refinement loop they            Figure 4: Number of symbolic formulations corrected
+proposed. Backtracking, which reverts to the initial          after each turn of self-refinement with backtracking
+                                                              agent (purple) and without backtracking agent (green)
+code if no semantic improvement is found, allows
+                                                              in FOLIO with GPT-4.
+Logic-LM++ to perform consistently better by con-
+tinually reassessing and correcting refinements for
+more reliable results.                                        to the model’s capability to revert to the initial
+   Figure 4 shows that the backtracking agent sig-            formulation if the refined version does not offer a
+nificantly improves results in the second round               semantically superior representation. Eventhough,
+within the FOLIO dataset, with a similar impact               Logic-LM++ show promising results it only focus
+in later rounds. This indicates that backtracking             on symbolic formulations, this effort can be well
+is most effective early on since the generated re-            generalised to other tool augmented techniques that
+finement can also degrade the performance of the              rely on intermediate code representation with se-
+formulations, enabling Logic-LM++ to achieve                  mantic improvements during refinement.
+substantial better and iterative improvements over
+time.                                                         6                                             Conclusion
+
+4.3 Error Analysis                                            We propose Logic-LM++ which beats state of the
+                                                              art results on natural language reasoning tasks on
+Even though Logic-LM++ shows impressive im-                   three datasets. Logic-LM++ takes leverage of
+provements over standard refinement techniques, it            LLMs’ reasoning capabilities to show significant
+still lacks behind in the cases where the first set of        improvements in efficient use of logic solvers for
+formulation generated is completely different from            reasoning, we demonstrate that LLMs show promis-
+the ground truth formulation. On analyzing the                ing results at conducting comparison between sym-
+failure cases in Logic-LM we note that the current            bolic formulations even in cases where generating
+pipeline relies a lot on fixing the bugs with current         symbolic formulations is a hard task for LLM.
+formulation without losing on semantic understand-
+ing, however in cases where the generating seman-             Limitation
+tically correct formulations is hard the technique is
+contingent to initial formulations generated.                 At present, Logic-LM++ faces constraints in its
+                                                              capacity to effectively capture the semantic in-
+5   Discussion and Future Work                                tricacies in reasoning tasks. This limitation no-
+                                                              tably complicates the evaluation process, especially
+Figure 3 reveals a significant observation regard-            when dealing with smaller LLMs like (Rozière
+ing the iteration increase of Logic-LM, which ap-             et al., 2023). The understanding required for ac-
+pears to reach convergence substantially earlier              curate reasoning poses a significant challenge, par-
+than Logic-LM++. Logic-LM associates attributes               ticularly in contexts where the model’s semantic
+this to the hard limit of semantically correctness            comprehension may be insufficient. Due to this the
+that can be achieved with Logic-LM. The findings              assessment of performance becomes notably more
+stress the importance of semantic accuracy, as the            complex. This limitation underscores the need for
+Logic-LM++ exhibits consistently improved out-                continued advancements in semantic understand-
+comes over multiple iterations, contrary to findings          ing within LLMs to enhance their efficacy across
+by Logic-LM. This outcome is primarily attributed             reasoning tasks.
+                                                         60
+References                                                      language models. In Proceedings of the 61st An-
+                                                                nual Meeting of the Association for Computational
+Tom B. Brown, Benjamin Mann, Nick Ryder, Melanie                Linguistics (ACL), Industry Track, pages 37–42.
+  Subbiah, Jared Kaplan, Prafulla Dhariwal, Arvind
+  Neelakantan, Pranav Shyam, Girish Sastry, Amanda            Seungone Kim, Juyoung Suk, Shayne Longpre,
+  Askell, Sandhini Agarwal, Ariel Herbert-Voss,                 Bill Yuchen Lin, Jamin Shin, Sean Welleck, Graham
+  Gretchen Krueger, Tom Henighan, Rewon Child,                  Neubig, Moontae Lee, Kyungjae Lee, and Minjoon
+  Aditya Ramesh, Daniel M. Ziegler, Jeffrey Wu,                 Seo. 2024. Prometheus 2: An open source language
+  Clemens Winter, Christopher Hesse, Mark Chen, Eric            model specialized in evaluating other language mod-
+  Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess,           els. Preprint, arXiv:2405.01535.
+  Jack Clark, Christopher Berner, Sam McCandlish,
+  Alec Radford, Ilya Sutskever, and Dario Amodei.             Takeshi Kojima, Shixiang (Shane) Gu, Machel Reid, Yu-
+  2020. Language models are few-shot learners. In               taka Matsuo, and Yusuke Iwasawa. 2022. Large lan-
+  Proceedings of the Annual Conference on Neural                guage models are zero-shot reasoners. In Advances in
+  Information Processing Systems (NeurIPS).                     Neural Information Processing Systems, volume 35,
+                                                                pages 22199–22213. Curran Associates, Inc.
+Wenhu Chen, Xueguang Ma, Xinyi Wang, and
+ William W. Cohen. 2022. Program of thoughts                  Angeliki Lazaridou, Elena Gribovskaya, Wojciech
+ prompting: Disentangling computation from rea-                 Stokowiec, and Nikolai Grigorev. 2022. Internet-
+ soning for numerical reasoning tasks.   CoRR,                  augmented language models through few-shot
+ abs/2211.12588.                                                prompting for open-domain question answering.
+                                                                CoRR, abs/2203.05115.
+Aakanksha Chowdhery, Sharan Narang, Jacob Devlin,
+  Maarten Bosma, Gaurav Mishra, Adam Roberts,                 Percy Liang, Rishi Bommasani, Tony Lee, Dimitris
+  Paul Barham, Hyung Won Chung, Charles Sutton,                 Tsipras, Dilara Soylu, Michihiro Yasunaga, Yian
+  Sebastian Gehrmann, et al. 2022. PaLM: Scal-                  Zhang, Deepak Narayanan, Yuhuai Wu, Ananya Ku-
+  ing Language Modeling with Pathways. Preprint,                mar, Benjamin Newman, Binhang Yuan, Bobby Yan,
+  arXiv:2204.02311. arXiv preprint arXiv:2204.02311.            Ce Zhang, Christian Cosgrove, Christopher D. Man-
+  https://arxiv.org/abs/2204.02311.                             ning, Christopher Ré, Diana Acosta-Navas, Drew A.
+                                                                Hudson, Eric Zelikman, Esin Durmus, Faisal Ladhak,
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian,                 Frieda Rong, Hongyu Ren, Huaxiu Yao, Jue Wang,
+  Jacob Hilton, Reiichiro Nakano, Christopher Hesse,            Keshav Santhanam, Laurel J. Orr, Lucia Zheng, Mert
+  and John Schulman. 2021. Training verifiers to solve          Yüksekgönül, Mirac Suzgun, Nathan Kim, Neel
+  math word problems. CoRR, abs/2110.14168.                     Guha, Niladri S. Chatterji, Omar Khattab, Peter
+                                                                Henderson, Qian Huang, Ryan Chi, Sang Michael
+Madeline Endres, Sarah Fakhoury, Saikat Chakraborty,            Xie, Shibani Santurkar, Surya Ganguli, Tatsunori
+ and Shuvendu Lahiri. 2024. Can large language                  Hashimoto, Thomas Icard, Tianyi Zhang, Vishrav
+ models transform natural language intent into formal           Chaudhary, William Wang, Xuechen Li, Yifan Mai,
+ method postconditions?       In The ACM Interna-               Yuhui Zhang, and Yuta Koreeda. 2022. Holistic eval-
+ tional Conference on the Foundations of Software               uation of language models. CoRR, abs/2211.09110.
+ Engineering (FSE). ACM.           Https://2024.esec-
+ fse.org/details/fse-2024-research-papers/51/Can-             Bo Liu, Yuqian Jiang, Xiaohan Zhang, Qiang Liu,
+ Large-Language-Models-Transform-Natural-                       Shiqi Zhang, Joydeep Biswas, and Peter Stone. 2023.
+ Language-Intent-into-Formal-Method-Postco.                     LLM+P: empowering large language models with op-
+                                                                timal planning proficiency. CoRR, abs/2304.11477.
+Luyu Gao, Aman Madaan, Shuyan Zhou, Uri Alon,
+  Pengfei Liu, Yiming Yang, Jamie Callan, and Gra-            Aman Madaan, Niket Tandon, Prakhar Gupta, Skyler
+  ham Neubig. 2023. PAL: program-aided language                Hallinan, Luyu Gao, Sarah Wiegreffe, Uri Alon,
+  models. In Proceedings of the International Con-             Nouha Dziri, Shrimai Prabhumoye, Yiming Yang,
+  ference on Machine Learning (ICML), volume 202,              Shashank Gupta, Bodhisattwa Prasad Majumder,
+  pages 10764–10799.                                           Katherine Hermann, Sean Welleck, Amir Yazdan-
+                                                               bakhsh, and Peter Clark. 2023a. Self-refine: Itera-
+Simeng Han, Hailey Schoelkopf, Yilun Zhao, Zhenting            tive refinement with self-feedback. In Advances in
+  Qi, Martin Riddell, Luke Benson, Lucy Sun, Eka-              Neural Information Processing Systems, volume 36,
+  terina Zubova, Yujie Qiao, Matthew Burtell, David            pages 46534–46594. Curran Associates, Inc.
+  Peng, Jonathan Fan, Yixin Liu, Brian Wong, Mal-
+  colm Sailor, Ansong Ni, Linyong Nan, Jungo Kasai,           Aman Madaan, Niket Tandon, Prakhar Gupta, Skyler
+  Tao Yu, Rui Zhang, Shafiq R. Joty, Alexander R. Fab-         Hallinan, Luyu Gao, Sarah Wiegreffe, Uri Alon,
+  bri, Wojciech Kryscinski, Xi Victoria Lin, Caiming           Nouha Dziri, Shrimai Prabhumoye, Yiming Yang,
+  Xiong, and Dragomir Radev. 2022. FOLIO: natu-                Shashank Gupta, Bodhisattwa Prasad Majumder,
+  ral language reasoning with first-order logic. CoRR,         Katherine Hermann, Sean Welleck, Amir Yazdan-
+  abs/2209.00840.                                              bakhsh, and Peter Clark. 2023b. Self-refine: Itera-
+                                                               tive refinement with self-feedback. In Advances in
+Shima Imani, Liang Du, and Harsh Shrivastava. 2023.            Neural Information Processing Systems, volume 36,
+  Mathprompter: Mathematical reasoning using large             pages 46534–46594. Curran Associates, Inc.
+                                                         61
+Leonardo Mendonça de Moura and Nikolaj S. Bjørner.              Noah Shinn, Federico Cassano, Ashwin Gopinath,
+  2008. Z3: An efficient smt solver. In Proceedings of            Karthik Narasimhan, and Shunyu Yao. 2023. Re-
+  the 14th International Conference of Tools and Algo-            flexion: language agents with verbal reinforcement
+  rithms for the Construction and Analysis of Systems             learning. In Advances in Neural Information Process-
+  (TACAS), volume 4963 of Lecture Notes in Computer               ing Systems, volume 36, pages 8634–8652. Curran
+  Science, pages 337–340.                                         Associates, Inc.
+
+Reiichiro Nakano, Jacob Hilton, Suchir Balaji, Jeff Wu,         Oyvind Tafjord, Bhavana Dalvi, and Peter Clark. 2021.
+  Long Ouyang, Christina Kim, Christopher Hesse,                  ProofWriter: Generating implications, proofs, and
+  Shantanu Jain, Vineet Kosaraju, William Saunders,               abductive statements over natural language. In Find-
+  Xu Jiang, Karl Cobbe, Tyna Eloundou, Gretchen                   ings of the Association for Computational Linguis-
+  Krueger, Kevin Button, Matthew Knight, Benjamin                 tics: ACL-IJCNLP 2021, pages 3621–3634, Online.
+  Chess, and John Schulman. 2021. Webgpt: Browser-                Association for Computational Linguistics.
+  assisted question-answering with human feedback.
+                                                                Xingyao Wang, Sha Li, and Heng Ji. 2022. Code4struct:
+  CoRR, abs/2112.09332.
+                                                                  Code generation for few-shot structured prediction
+                                                                  from natural language. CoRR, abs/2210.12810.
+Liangming Pan, Alon Albalak, Xinyi Wang, and
+  William Wang. 2023. Logic-LM: Empowering large                Fangyun Wei, Xi Chen, and Lu Luo. 2024. Rethink-
+  language models with symbolic solvers for faithful              ing generative large language model evaluation for
+  logical reasoning. In Findings of the Association               semantic comprehension.
+  for Computational Linguistics: EMNLP 2023, pages
+  3806–3824, Singapore. Association for Computa-                Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten
+  tional Linguistics.                                              Bosma, brian ichter, Fei Xia, Ed Chi, Quoc V Le,
+                                                                   and Denny Zhou. 2022. Chain-of-thought prompt-
+Debjit Paul, Mete Ismayilzada, Maxime Peyrard, Beat-               ing elicits reasoning in large language models. In
+  riz Borges, Antoine Bosselut, Robert West, and                  Advances in Neural Information Processing Systems,
+  Boi Faltings. 2024. Refiner: Reasoning feed-                     volume 35, pages 24824–24837. Curran Associates,
+  back on intermediate representations. Preprint,                  Inc.
+  arXiv:2304.01904.
+                                                                Sean Welleck, Ximing Lu, Peter West, Faeze Brah-
+                                                                  man, Tianxiao Shen, Daniel Khashabi, and Yejin
+Danilo Neves Ribeiro, Shen Wang, Xiaofei Ma,
+                                                                  Choi. 2022. Generating sequences by learning to
+  Henghui Zhu, Rui Dong, Deguang Kong, Juli-
+                                                                  self-correct. Preprint, arXiv:2211.00053.
+  ette Burger, Anjelica Ramos, Zhiheng Huang,
+  William Yang Wang, George Karypis, Bing Xiang,                Xi Ye, Qiaochu Chen, Isil Dillig, and Greg Durrett. 2023.
+  and Dan Roth. 2023. STREET: A multi-task struc-                  Satlm: Satisfiability-aided language models using
+  tured reasoning and explanation benchmark. In Pro-               declarative prompting. In Proceedings of NeurIPS.
+  ceedings of the Eleventh International Conference on
+  Learning Representations (ICLR).                              Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan
+                                                                  Zhuang, Zhanghao Wu, Yonghao Zhuang, Zi Lin,
+John Alan Robinson. 1965. A machine-oriented logic                Zhuohan Li, Dacheng Li, Eric Xing, Hao Zhang,
+  based on the resolution principle. Journal of the               Joseph E Gonzalez, and Ion Stoica. 2023a. Judging
+  ACM (JACM), 12(1):23–41.                                        llm-as-a-judge with mt-bench and chatbot arena. In
+                                                                  Advances in Neural Information Processing Systems,
+Baptiste Rozière, Jonas Gehring, Fabian Gloeckle,                 volume 36, pages 46595–46623. Curran Associates,
+  Sten Sootla, Itai Gat, Xiaoqing Ellen Tan, Yossi                Inc.
+  Adi, Jingyu Liu, Tal Remez, Jérémy Rapin, Artyom
+  Kozhevnikov, Ivan Evtimov, Joanna Bitton, Manish              Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan
+  Bhatt, Cristian Canton Ferrer, Aaron Grattafiori, Wen-          Zhuang, Zhanghao Wu, Yonghao Zhuang, Zi Lin,
+  han Xiong, Alexandre Défossez, Jade Copet, Faisal               Zhuohan Li, Dacheng Li, Eric Xing, Hao Zhang,
+  Azhar, Hugo Touvron, Louis Martin, Nicolas Usunier,             Joseph E. Gonzalez, and Ion Stoica. 2023b. Judging
+  Thomas Scialom, and Gabriel Synnaeve. 2023. Code                LLM-as-a-judge with MT-bench and chatbot arena.
+  Llama: Open Foundation Models for Code. arXiv                   In Thirty-seventh Conference on Neural Information
+  preprint arXiv:2308.12950.                                      Processing Systems Datasets and Benchmarks Track.
+                                                                Wanjun Zhong, Siyuan Wang, Duyu Tang, Zenan Xu,
+Yongliang Shen, Kaitao Song, Xu Tan, Dongsheng Li,               Daya Guo, Yining Chen, Jiahai Wang, Jian Yin, Ming
+  Weiming Lu, and Yueting Zhuang. 2023. Hugging-                 Zhou, and Nan Duan. 2022. Analytical reasoning of
+  gpt: Solving AI tasks with chatgpt and its friends in          text. In Findings of the 2022 Conference of the North
+  huggingface. CoRR, abs/2303.17580.                             American Chapter of the Association for Computa-
+                                                                 tional Linguistics: Human Language Technologies
+Weijia Shi, Sewon Min, Michihiro Yasunaga, Minjoon               (NAACL-HLT), pages 2306–2319.
+  Seo, Rich James, Mike Lewis, Luke Zettlemoyer, and
+ Wen-tau Yih. 2023. REPLUG: retrieval-augmented                 Wanjun Zhong, Siyuan Wang, Duyu Tang, Zenan Xu,
+  black-box language models. CoRR, abs/2301.12652.               Daya Guo, Jiahai Wang, Jian Yin, Ming Zhou, and
+                                                           62
+Nan Duan. 2021. AR-LSAT: investigating analytical
+reasoning of text. CoRR, abs/2104.06598.
+
+
+
+
+                                                    63
+

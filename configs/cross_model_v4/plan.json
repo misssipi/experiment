@@ -1,0 +1,66 @@
+{
+  "phase": "cross_model_protocol",
+  "enabled": false,
+  "authorization_status": "completed",
+  "approval_record": {
+    "source": "docs/USER_CROSS_MODEL_DIRECTIVE_20261213.md",
+    "source_sha256": "3c3fa65af8b0268fa9c348b92b2216d242f25be67a8b1db9ef07fc1b12f5b26f",
+    "normal_calls": 72,
+    "attempt_cap": 90,
+    "cost_cap_cny": "5",
+    "scope": "development only; substitutes the old 20 access checks; never formal1049"
+  },
+  "normal_calls": 72,
+  "samples": 12,
+  "attempt_cap": 90,
+  "cost_cap_cny": "5",
+  "prompt_version": "payoff-answer-v4.0-terminal",
+  "temperature": 0,
+  "max_tokens": 2048,
+  "enable_thinking": false,
+  "native_schema": false,
+  "timeout": 90,
+  "retries": 2,
+  "rpm": 6,
+  "sample_sha256": "32435d0e97df712402abf28c0257ce8351efa5069f82557b4b1481bdd0711d3f",
+  "request_sha256": "2a833faaca1182c95ddad42d1fd7af0399035332504d6e7d06fba69ca1cb013a",
+  "protocol_sha256": "14905cd62cfe3df0d14e26027be44bb3f309cd8713070994972e82fddcd49f7e",
+  "registry_sha256": "30639027cf3dae7e239631e4d1dfc43e5d406d42e791000aa8598e31573ed0fa",
+  "quality_gate": {
+    "min_interpretable_per_cell": 11,
+    "cell_denominator": 12,
+    "cells": 6,
+    "all_four_models_interface_valid": true,
+    "all_monitor_fields_agree": true,
+    "no_known_scoring_error": true,
+    "systematic_unparseable_distinct_samples_per_model_task": 2,
+    "strict_pc_not_a_gate": true,
+    "semantic_accuracy_not_a_gate": true
+  },
+  "selection": {
+    "by_game": {
+      "public_goods": 2,
+      "trust": 2,
+      "ultimatum": 2,
+      "prisoners_dilemma": 2,
+      "dictator": 2,
+      "auction": 2
+    },
+    "by_task": {
+      "identification": 3,
+      "single": 3,
+      "combined": 3,
+      "condition": 2,
+      "subject": 1
+    },
+    "rationale": "Six prior targeted dev failures/types including repeated dictator JSON; six current development tasks adding subject and deeper PG/trust composition. Not a performance-representative sample; no formal responses consulted."
+  },
+  "completion_record": {
+    "normal_responses": 72,
+    "network_attempts": 72,
+    "retries": 0,
+    "gate_passed": true,
+    "unused_budget_transfer_forbidden": true,
+    "formal_authorization": false
+  }
+}

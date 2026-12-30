@@ -1,0 +1,8 @@
+{
+  "status": "user_requested_pause",
+  "formal_resume_allowed": false,
+  "recharge_recommendations_withdrawn": true,
+  "reason": "Expected costs and compound stress-scenario operating targets were conflated",
+  "model_calls": 0,
+  "account_calls": 0
+}

@@ -1,0 +1,152 @@
+{
+  "version": "full-A-DS-priority-shared-account-20261214",
+  "enabled": false,
+  "readiness": false,
+  "authorization_status": "paused_by_user_offline_only",
+  "cohort_size": 6294,
+  "retained": 174,
+  "normal_calls": 2084,
+  "providers": {
+    "qianwen": {
+      "cost_cap_cny": "35",
+      "attempt_cap": 4440,
+      "rpm": 6
+    },
+    "deepseek_official": {
+      "cost_cap_cny": "100",
+      "attempt_cap": 2793,
+      "rpm": 6
+    }
+  },
+  "model_attempt_caps": {
+    "qianwen": 4440,
+    "deepseek_official": 2293
+  },
+  "metadata_attempt_cap": 500,
+  "attempt_cap": 7233,
+  "first_batch": {
+    "normal_calls": 120,
+    "attempt_cap": 160,
+    "cost_cap_cny": "5"
+  },
+  "history_formal_cny": "0.57151966",
+  "history_stage_cny": "0.94663822",
+  "original_history_formal_cny": "3.2811931",
+  "original_history_stage_cny": "4.6178535",
+  "additional_unattributed_pre_window_hold_cny": "0",
+  "formal_cumulative_cap_cny": "145",
+  "stage_cumulative_cap_cny": "150",
+  "rolling_funding": true,
+  "qianwen_minimum_balance_cny": "1",
+  "funding_review_every_qianwen_attempts": 50,
+  "verified_official_baseline_cny": "238.44",
+  "official_nominal_total_cny": "5.260564736489149263364175522",
+  "verified_nonholiday_dates": [
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31"
+  ],
+  "calibration": {
+    "qwen3.7-flash-2026-07-15|direct": {
+      "ratio": "0.2950086913334988825428358580",
+      "maxratio": "0.3189165574486675404106596767",
+      "outmean": "434.8333333333333333333333333",
+      "p95": "1266",
+      "meanbytes": "2349.083333333333333333333333"
+    },
+    "qwen3.7-flash-2026-07-15|step_by_step": {
+      "ratio": "0.2901161412657027731689973927",
+      "maxratio": "0.3127863390254060807996668055",
+      "outmean": "484.8333333333333333333333333",
+      "p95": "723",
+      "meanbytes": "2461.083333333333333333333333"
+    },
+    "deepseek-flash|direct": {
+      "ratio": "0.2895100925893078860548440881",
+      "maxratio": "0.3123634775010921799912625601",
+      "outmean": "18.25",
+      "p95": "25",
+      "meanbytes": "2349.083333333333333333333333"
+    },
+    "deepseek-flash|step_by_step": {
+      "ratio": "0.2848677750313208952696983036",
+      "maxratio": "0.3065389421074552269887546855",
+      "outmean": "118.8333333333333333333333333",
+      "p95": "202",
+      "meanbytes": "2461.083333333333333333333333"
+    },
+    "glm-5.1|direct": {
+      "ratio": "0.2889424952995849444818900990",
+      "maxratio": "0.3114897335080821319353429445",
+      "outmean": "65.08333333333333333333333333",
+      "p95": "171",
+      "meanbytes": "2349.083333333333333333333333"
+    },
+    "kimi-k2.6|direct": {
+      "ratio": "0.2824506012983788002412288481",
+      "maxratio": "0.3071210135430318916557448668",
+      "outmean": "16.41666666666666666666666667",
+      "p95": "24",
+      "meanbytes": "2349.083333333333333333333333"
+    }
+  },
+  "postprocessing_gold_permission": "explicit user permission: independent local scoring/statistics/errors/figures AFTER full collection; never inference/API",
+  "experimental_amendment": "Operational billing/funding/stop gate amendment after formal start; original full A research matrix restored; no scorer/prompt/data changes",
+  "pure_protocol_failures_do_not_stop": true,
+  "large_format_failure_rate_is_diagnostic_only": true,
+  "hash_scope": "configuration and public freeze at runtime; all44 checked offline; old result files immutable",
+  "hashes": {
+    "configs/deepseek_priority_v1/global_remaining_requests.jsonl": "b44d1200d8af0d3c2b8c70c86b133e296e3b878b777cfc394f0ebae07b2f9ef9",
+    "configs/formal_a_v4/retained_predictions.jsonl": "d4d0804a6d395d6fdf79d8cee1862dcd3773acbff0599a88c841298bda6e4d30"
+  },
+  "implementation_hashes": {
+    "scripts/run_deepseek_priority.py": "b8d1c478eb564cd9669c7203534f1c23bde31c86be3d99976d22320e66ab568e",
+    "scripts/supervise_deepseek_priority.py": "e072ca8d3d5fed29ee7c07aee09c3fca69e79bef3f4a71cd01a5155d9daa3f83",
+    "scripts/analyze_deepseek_priority.py": "086882596a9b6036169005f2cc52af19d257c6fc605becdc47ec94a066553e6b",
+    "scripts/plot_deepseek_priority.py": "a4c7000dcd68a5f24361b50435f9d64925c0c8b6ed8a4588797be24ff549614d",
+    "scripts/run_formal_a_v4.py": "57dcfb718ba9fbf3173af44efe3a870e817bd0cde057d208f3bfbdcedfacdde9",
+    "src/shared_account_ledger.py": "af935b548c62d3f410b210c4a4e1f6d36bc459689cfe51cc59cad50f9a5921e6",
+    "src/formal_a_ledger.py": "1690494ed128ca756eb91d26ec7fa75e9b47fe2d277f5d08e34d9e1cee20db59",
+    "src/formal_a_tariffs.py": "d9bd8db779c3cd942c6e8b517e850551682b7572a6f1521465fcfa10b2f5837b",
+    "src/formal_a_forecast.py": "5a3ef40acd751c5d45e86c175b1df038b54be7c6be6dcafb1fe3f1943c424fdb",
+    "scripts/write_deepseek_reports.py": "e06108b3286b505acc72ba27a271813e58875f8dea286e93b01953818c117e4d",
+    "scripts/finalize_deepseek_priority.py": "8e7e679d54f9fad4964992124b98c1cebefcb00284684843042860f74fb493f9",
+    "scripts/verify_deepseek_collection.py": "6b3018e55fe44a825d941872b3bda6b09ebd0f542756fce7f1c614ba828dd820",
+    "scripts/diagnose_deepseek_answers.py": "9b123822d10d6bb01580688e4464648267c4a1ec334337e3005104350181c2ca"
+  },
+  "offline_preparation_passed": true,
+  "readiness_blockers": [],
+  "active_providers": [
+    "deepseek_official"
+  ],
+  "qianwen_enabled": false,
+  "phase_normal_calls": 2084,
+  "phase_model_attempt_cap": 2293,
+  "phase_metadata_cap": 500,
+  "phase_http_cap": 2793,
+  "full_A_global_normal_count": 6120,
+  "full_A_global_http_cap": 7233,
+  "retained_official": 14,
+  "execution_order_amendment": "DS first only; first120 new DS requests, then remaining1964; full A unchanged; Qianwen requires separate future activation",
+  "shared_account": true,
+  "shared_account_minimum_cash_cny": "1",
+  "account_drop_history_audit_only": true,
+  "budget_attribution_revision": "Account-wide movements separated by explicit user instruction; project token theory + unknown project request reserves only",
+  "historical_shared_account_changes_preserved_cny": "101.57",
+  "current_directive": "docs/USER_PARTIAL_ANALYSIS_DIRECTIVE_20261215.md"
+}

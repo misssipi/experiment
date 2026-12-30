@@ -1,0 +1,31 @@
+{
+  "authorization_status": "paused_by_user_for_provider_migration",
+  "enabled": false,
+  "approval_record": {
+    "source": "docs/USER_FORMAL_EXECUTION_DIRECTIVE_20261214.md",
+    "source_sha256": "be38e86824ddf87ddc4f8b9ba6ff89449b967051fb135628c019579a3ff0d8d4",
+    "explicit_user_authorization": true,
+    "authorized_normal_calls": 6294,
+    "attempt_cap": 6924,
+    "cost_cap_cny": "145",
+    "authorized_batches": [
+      1,
+      2
+    ],
+    "automatic_continuation_if_first_batch_engineering_passes": true,
+    "scope": "Frozen v1.0 requests only; no repeated development or enhancement calls",
+    "recorded_at": "2026-12-14T08:31:25.621405+08:00"
+  },
+  "request_sha256": "7e02305959887692c1062903c6706f4228e2d6e023c66b41eb92b9607f3036da",
+  "attempt_cap": 6924,
+  "cost_cap_cny": "145",
+  "authorized_batches": [
+    1,
+    2
+  ],
+  "batch_plan_sha256": "f94799401acfba8821bb185870256c9f6e5f1b331ad94b5fc0ea3b0ba3d29b28",
+  "pause_record": {
+    "date": "2026-12-14",
+    "reason": "User requested DeepSeek official provider migration; new calls unauthorized"
+  }
+}

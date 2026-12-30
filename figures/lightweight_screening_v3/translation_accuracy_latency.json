@@ -1,0 +1,78 @@
+{
+  "qwen3_1.7b": {
+    "global": {
+      "structure_success": 0.6666666666666666,
+      "rule_coverage": 0.8571428571428572,
+      "execution_success": 0.25,
+      "semantic_correct": 0.08333333333333333,
+      "subject_correct": 0.7774117222646635,
+      "condition_behavior_pass": 0.41018907563025214,
+      "expression_behavior_pass": 0.600033422459893,
+      "variable_reads_match": 0.320208386384857,
+      "dependency_reads_match": 0.5324197860962566,
+      "all_selected_checks_pass": 0.22842394533571006,
+      "calls": 12,
+      "new_calls": 12,
+      "input_tokens": 9897,
+      "output_tokens": 3104,
+      "wall_seconds": 149.97656099999858,
+      "truncated": 0
+    },
+    "local": {
+      "structure_success": 0.75,
+      "rule_coverage": 0.9950980392156863,
+      "execution_success": 0.4166666666666667,
+      "semantic_correct": 0.08333333333333333,
+      "subject_correct": 0.9090352049910874,
+      "condition_behavior_pass": 0.527758148714031,
+      "expression_behavior_pass": 0.6435754604872251,
+      "variable_reads_match": 0.3906077582548171,
+      "dependency_reads_match": 0.5718901196842373,
+      "all_selected_checks_pass": 0.27518992445463036,
+      "calls": 26,
+      "new_calls": 23,
+      "input_tokens": 19364,
+      "output_tokens": 3618,
+      "wall_seconds": 180.7905364999997,
+      "truncated": 0
+    }
+  },
+  "qwen3_4b": {
+    "global": {
+      "structure_success": 0.4166666666666667,
+      "rule_coverage": 1.0,
+      "execution_success": 0.08333333333333333,
+      "semantic_correct": 0.0,
+      "subject_correct": 0.883355614973262,
+      "condition_behavior_pass": 0.7044181308887191,
+      "expression_behavior_pass": 0.2856134878193702,
+      "variable_reads_match": 0.11649584076054664,
+      "dependency_reads_match": 0.14393939393939395,
+      "all_selected_checks_pass": 0.08585858585858586,
+      "calls": 12,
+      "new_calls": 12,
+      "input_tokens": 9825,
+      "output_tokens": 4106,
+      "wall_seconds": 406.247550699999,
+      "truncated": 0
+    },
+    "local": {
+      "structure_success": 0.25,
+      "rule_coverage": 1.0,
+      "execution_success": 0.08333333333333333,
+      "semantic_correct": 0.0,
+      "subject_correct": 0.886029411764706,
+      "condition_behavior_pass": 0.7583954036159919,
+      "expression_behavior_pass": 0.30142231134878195,
+      "variable_reads_match": 0.09673202614379084,
+      "dependency_reads_match": 0.12850935828877005,
+      "all_selected_checks_pass": 0.07516339869281045,
+      "calls": 26,
+      "new_calls": 23,
+      "input_tokens": 19208,
+      "output_tokens": 4231,
+      "wall_seconds": 436.0663578999993,
+      "truncated": 0
+    }
+  }
+}

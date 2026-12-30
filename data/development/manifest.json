@@ -1,0 +1,9 @@
+{
+  "version": "0.1.0-dev",
+  "seed": 20261212,
+  "records": 180,
+  "states": 60,
+  "formal_test_set": false,
+  "data\\development\\samples.jsonl": "8c7479d25da852ee9936dc49ccd185fac3382cff4c0ba4ab884d446b383565f8",
+  "data\\private_gold\\development.jsonl": "85753614f91ef8980d71b4f0df21b2146b8651a5d0f17be4621d9955f5e4e190"
+}

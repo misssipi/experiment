@@ -1,0 +1,67 @@
+{
+  "caption": "Formal response coverage by game; n labels are received responses/pairs; 95% template-cluster intervals where estimable",
+  "data": {
+    "categories": [
+      "auction",
+      "dictator",
+      "prisoners_dilemma",
+      "public_goods",
+      "trust",
+      "ultimatum"
+    ],
+    "series": {
+      "Direct": [
+        {
+          "rate": 1.0,
+          "n": 191
+        },
+        {
+          "rate": 1.0,
+          "n": 191
+        },
+        {
+          "rate": 1.0,
+          "n": 172
+        },
+        {
+          "rate": 1.0,
+          "n": 153
+        },
+        {
+          "rate": 0.6862745098039216,
+          "n": 105
+        },
+        {
+          "rate": 0.0,
+          "n": 0
+        }
+      ],
+      "Stepwise": [
+        {
+          "rate": 1.0,
+          "n": 191
+        },
+        {
+          "rate": 1.0,
+          "n": 191
+        },
+        {
+          "rate": 1.0,
+          "n": 172
+        },
+        {
+          "rate": 1.0,
+          "n": 153
+        },
+        {
+          "rate": 0.6797385620915033,
+          "n": 104
+        },
+        {
+          "rate": 0.0,
+          "n": 0
+        }
+      ]
+    }
+  }
+}

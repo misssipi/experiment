@@ -1,0 +1,659 @@
+                                            Verifying and Repairing LLM Reasoning When Step Dependencies Are
+                                                                        Uncertain
+
+                                                   Zekai Wu1 , Yuchen Fang2 , Xiaodong Chen2 , Haoran Qiu1 , Shuhan Liang1
+                                                  1
+                                                   School of Computer Science and Technology, Beijing Institute of Technology
+                                                         2
+                                                           College of Computer Science, Beijing University of Technology
+
+
+
+                                                               Abstract                               incidental ones: a quantity reused three steps later,
+                                                                                                      a constraint applied implicitly, a case split that con-
+                                             Graph-based verification of language-model               ditions everything after it. An omitted edge does
+arXiv:2612.10817v1 [cs.CL] 7 Dec 2026
+
+
+
+
+                                             reasoning compiles a draft into claims and de-
+                                                                                                      double damage. It lowers the influence of the par-
+                                             pendency edges, checks claims whose errors
+                                             would reach the answer, and repairs a refuted            ent, so the search checks it later or not at all, and
+                                             claim by regenerating its descendants. All three         when the parent is refuted, its unlisted dependents
+                                             steps trust the compiled edges, yet compilers            are kept although they were derived from a false
+                                             omit many dependencies, so repairs keep con-             claim. Nothing in the graph signals that a kept
+                                             taminated claims. We present H EDGE, which               claim is contaminated.
+                                             gives every earlier claim a calibrated probabil-             H EDGE makes the uncertainty explicit and acts
+                                             ity of being a parent and bounds reach proba-            on it. Every earlier claim is a possible parent, with
+                                             bilities with a recursion that is exact on forests
+                                                                                                      a probability calibrated from the compiler’s listing
+                                             and an upper bound on any graph. After a
+                                             refutation, H EDGE regenerates the cheapest set          and from cheap evidence such as shared quanti-
+                                             of claims that misses a true dependent with              ties. Exact reachability under such a distribution
+                                             probability at most δ, asks cheap edge probes            is intractable (Valiant, 1979), but an upper bound
+                                             where they decide that set, and tests every re-          computed in one pass over the claims is exact when
+                                             pair against all stored counterexamples, which           the possible edges form a forest, and it is the right
+                                             never rejects a correct repair. The same bounds          quantity for repair: it bounds the chance that a kept
+                                             decide which claims to check while the draft
+                                                                                                      claim depends on a refuted one. After a refutation,
+                                             is still being written. With Qwen2.5-7B on
+                                             GSM8K, ProofWriter, Blocksworld, and Hu-                 H EDGE regenerates the cheapest set of claims that
+                                             manEval, H EDGE reaches 81.5% macro accu-                keeps this chance below a target δ, and it asks a
+                                             racy, 3.9 points above verification over com-            cheap question, “does this claim use that one?”, be-
+                                             piled edges, whose repairs keep a contami-               fore regenerating a claim whose dependence is in
+                                             nated claim 18.9% of the time against 7.4%               doubt (Figure 1). Repairs are checked against every
+                                             for H EDGE, within its bound of 10%, and it              counterexample the search has found for the claim,
+                                             outperforms checking every claim with 32%                so a repair cannot reintroduce a refuted failure.
+                                             fewer tokens.
+                                                                                                          With Qwen2.5-7B-Instruct on GSM8K,
+                                        1    Introduction                                             ProofWriter, Blocksworld, and HumanEval,
+                                                                                                      H EDGE reaches 81.5% macro accuracy, 3.9 points
+                                        A long reasoning trace is mostly correct, and veri-           above verification over compiled edges and 1.0
+                                        fying all of it is wasteful. Graph-based verification         point above checking every claim, which costs
+                                        therefore compiles a draft into atomic claims and             47% more tokens. Repairs over compiled edges
+                                        dependency edges (Fang et al., 2025; Cao, 2023).              keep a contaminated claim 18.9% of the time;
+                                        The graph tells the search which claims matter,               H EDGE keeps one 7.4% of the time with δ = 0.1
+                                        those whose errors reach the answer, and what a               while regenerating about half of each suffix, and
+                                        refuted claim invalidates, its descendants, so that           the measured miss stays below δ at every setting
+                                        repair regenerates only those and keeps the rest.             we try.
+                                           Every one of these decisions trusts the edges,                 Our contributions are:
+                                        and compiled edges are unreliable in a particular             • Uncertain dependencies. A calibrated edge
+                                        direction. A compiler asked to list what each claim              model over all earlier claims and a reach bound
+                                        relies on lists the obvious premises and omits the               that is exact on forests and an upper bound on
+
+                                                                                                  1
+    (a) What a refuted claim may reach                      (b) Rollback with a miss bound δ = 0.1                                     (c) Repairs face every counterexample
+                            .95        .86                                               c2   c3   c4    c5   c6   c7
+                                                                                                                                       stored counterexamples for c2 : e1
+                  c2        c3         c5                   compiled edges only                                          miss ≤ .61    (this probe), e2 (an earlier attempt)
+                                                                                                                                       repair r1 : passes e1 , fails e2
+                                                            H EDGE, before probing                                       miss = 0
+    c1      .30                                 c7    .84                                                                              rejected by execution, no judge call
+
+
+                       .0
+                                 .10
+
+                        5
+                                                            edge probe “does c4 use c2 ?” answers no: .30 → .045,
+                                                            so ρ̄(c4 ) = .045 and ρ̄(c6 ) = .089                                       repair r2 : passes e1 and e2
+                  c4        c6                                                                                                         judged, then accepted
+                                                            H EDGE, after probing                                        miss ≤ .045
+                .30         .31                                                                                                        a correct repair passes every sound
+    solid: compiled edges; dashed: possible hidden edges;      regenerate         keep    c6 stays in: .045 + .089 > δ
+                                                                                                                                       counterexample (Proposition 4)
+    green: upper bound ρ̄ on reach from c2
+
+
+
+Figure 1: H EDGE on the toy graph of Appendix A. (a) Claim c2 has been refuted. Solid arrows are compiled edges,
+dashed arrows possible hidden edges with their probabilities, and the green numbers are upper bounds ρ̄ on the
+probability that each claim depends on c2 , transitively. (b) Regenerating only the compiled descendants of c2 keeps
+c4 and c6 and may miss a dependent with probability up to 0.61. With δ = 0.1, H EDGE regenerates every claim
+after c2 ; an edge probe that finds c4 independent of c2 lowers its bound to 0.045, and H EDGE then keeps c4 , while c6
+stays in because excluding both would exceed δ. (c) Repairs of c2 are executed against every stored counterexample
+before a judge is called: r1 repeats the failure of e2 and is rejected at no judge cost.
+
+
+  any graph; expected influence keeps the coverage                                                 pendent that is kept after a refutation is a missed
+  objective of check allocation submodular.                                                        dependent.
+• Rollback with a miss bound. The set of claims
+  to regenerate is the cheapest that keeps the prob-                                               Budget. Every generated token, of compilation,
+  ability of keeping a true dependent below δ, cho-                                                checks, judges, edge probes, and repairs, counts
+  sen greedily within one claim’s cost of the opti-                                                toward a per-problem budget B.
+  mum, and edge probes resolve the dependencies
+  that decide it.                                                                                  3     H EDGE
+• A counterexample suite for repairs. Repairs
+  are executed against all stored counterexamples                                                  3.1        An Edge Model
+  of their claim, which rejects repeated failures
+  without a judge and never rejects a correct repair.                                              H EDGE assigns every ordered pair j < i a proba-
+• Verification while drafting. The same bounds                                                     bility πji that ci depends on cj , and treats edges as
+  estimate the future tokens exposed to a new claim,                                               independent. Listed edges receive the compiler’s
+  so H EDGE checks a claim during drafting when                                                    confidence, calibrated on a development set; un-
+  the expected regeneration it avoids exceeds the                                                  listed pairs receive a small probability predicted
+  check’s cost.                                                                                    from features of the pair: whether ci reuses a num-
+                                                                                                   ber, variable, or entity introduced by cj , whether
+2    Preliminaries                                                                                 cj is a case assumption still in force, and the dis-
+                                                                                                   tance between them (Appendix B). Listed edges
+Claims and outputs. A draft for problem x is                                                       can therefore be doubted and unlisted ones sus-
+compiled into claims c1 , . . . , cn in generation order,                                          pected, and both kinds of error enter the bounds
+each with the tokens ti it took to generate. A set                                                 below.
+O of answer-bearing claims carries weights wo .
+Claim ci depends on cj , j < i, if ci cannot be                                                    Reach bounds. Let ρji be the probability that ci
+justified without cj ; the true dependency graph G⋆                                                depends on cj transitively. Computing it exactly is
+is unknown, and the compiler lists a subset of edges                                               the network reliability problem, which is #P-hard
+E0 that may also contain mistakes.                                                                 (Valiant, 1979). H EDGE uses instead
+Checks. A probe of claim ci attempts a coun-                                                                                                      Y                      
+terexample under the claim’s premises, costs di                                                        ρ̄jj = 1,           ρ̄ji = 1 −                        1 − πki ρ̄jk , (1)
+tokens, and is judged by execution, symbolic sub-                                                                                              j≤k<i
+stitution, or a separate judge model. It refutes a
+faulty claim with sensitivity si and a correct one                                                 computed in topological order in O(n2 ) time per
+with false-alarm rate fi , and the error probability pi                                            source claim. Proposition 1 shows that ρ̄ji ≥ ρji ,
+of each claim is estimated by a calibrated verifier.                                               with equality when the possible edges from cj form
+A refuted claim is regenerated under its premises,                                                 aPforest. The expected influence of a claim is I¯i =
+and so must every claim that depends on it; a de-                                                     o∈O wo ρ̄io .
+
+
+                                                                                              2
+3.2   Allocating Checks                                     Algorithm 1 H EDGE
+H EDGE checks claims in decreasing order of the              1: compile claims; estimate π, p̂, s, f , d; compute ρ̄
+                                                             2: while budget remains and estimated output risk > ϵ do
+expected output risk a probe removes per token,              3:    probe i ← arg maxj p̂j sj I¯j /dj
+                                                             4:    if the probe passes then
+                      p̂i si ¯                               5:         update p̂i
+                             Ii ,                (2)         6:    else
+                        di
+                                                             7:         store the counterexample in the suite of ci
+updating p̂i after a probe that passes by Bayes’             8:         R ← cheapest rollback with Eq. 3 ≤ δ
+                                                             9:         while an edge probe saves more than it costs do
+rule with si and fi . Expected influence is what            10:             ask it; update π, ρ̄, and R
+changes: a claim whose compiled out-degree is               11:         end while
+zero but whose quantities recur later now has influ-        12:         repeat sample a repair of ci
+                                                            13:         until it passes the suite and the judge
+ence. Because the coverage objective is submodu-            14:         regenerate R, keeping unchanged values
+lar for every fixed graph, its expectation over the         15:    end if
+edge model is submodular as well (Proposition 2),           16: end while
+so greedy allocation keeps its approximation guar-
+antee under uncertain edges.                                save more tokens than it costs. In Figure 1, one
+3.3   Rollback with a Miss Bound                            probe removes c4 from the rollback.
+When claim cr is refuted, H EDGE regenerates cr             3.4   A Counterexample Suite for Repairs
+and a set R of later claims. A true dependent of cr
+outside R is missed, and by a union bound                   A refuting probe produces a counterexample: an
+                                       X                    assignment or derivation in which the premises of
+  Pr[some dependent is missed] ≤            ρ̄rj .          cr hold and cr fails. H EDGE stores every coun-
+                                     j>r, j ∈R
+                                            /               terexample found for a claim, keyed by the claim
+                                                  (3)       and its premises. A repair candidate for cr is first
+H EDGE chooses the R with the fewest regenerated            executed against all stored counterexamples whose
+tokens subject to this sum being at most δ. Keep-           premises it shares, which costs no model tokens
+ing claim j saves tj tokens and spends ρ̄rj of the          when the judge is executable, and only candidates
+budget δ, so this is a knapsack problem over the            that pass all of them are sent to the judge. A repair
+claims to keep. H EDGE keeps claims greedily in             that would fail an earlier counterexample, the most
+decreasing order of tj /ρ̄rj while the budget allows,       common way repairs fail, is thus rejected cheaply,
+which is optimal for the fractional relaxation and          and the suite grows with every refutation. Propo-
+regenerates at most maxj tj more tokens than the            sition 4 shows that the filter never rejects a correct
+best set (Proposition 3).                                   repair.
+Value-preserving regeneration. A claim in R                 3.5   Verifying while Drafting
+is regenerated conditioned on the repaired cr . If
+its normalized value does not change, the original          Checks after a complete draft come too late for
+claim is kept, so a claim that was included only as         claims found faulty: every descendant has already
+a hedge, and in fact does not depend on cr , propa-         been generated and must be regenerated. During
+gates nothing. If it changes, the change is evidence        drafting, H EDGE estimates the tokens that future
+that the edge was present, and the claim’s own              claims will spend depending on a new claim ct ,
+dependents are re-bounded.                                                      hX               i
+                                                                         F̂t = E   tj 1[ct ; cj ] ,                 (4)
+Edge probes before regeneration. Some claims                                        j>t
+are in R only because their dependence on cr is
+uncertain. Before regenerating, H EDGE may ask an           from the remaining length predicted for the draft
+edge probe, a short yes-or-no query whether cj uses         and the edge model’s probability that a future claim
+ck , with accuracy calibrated on the development            of each type depends on a claim like ct . It pauses
+set. Its answer updates πkj by Bayes’ rule, and             to probe ct when p̂t st F̂t > dt , the expected regen-
+the rollback is re-solved. H EDGE asks the probe            eration avoided exceeding the probe’s cost, and
+with the largest expected reduction in regenerated          otherwise leaves ct to the allocation after the draft.
+tokens, computed by solving the rollback for both           A refutation during drafting repairs ct before any-
+answers, and stops when no probe is expected to             thing is built on it.
+
+                                                        3
+      Method                             GSM8K   ProofWriter     Blocksworld    HumanEval    Macro    Tokens
+      Direct generation                   85.0      80.5             57.6          72.0       73.8     1.5K
+      Compiled-graph verification         88.2      84.3             62.1          75.6       77.6    12.1K
+      Compiled graph + suffix rollback    90.0      86.0             64.5          77.1       79.4    18.9K
+      Verify every claim                  91.0      87.0             66.0          78.0       80.5    22.7K
+      H EDGE, no checks while drafting    90.9      87.0             66.4          78.5       80.7    16.8K
+      H EDGE                              91.5      87.8             67.2          79.3       81.5    15.4K
+      Oracle dependency graph             92.2      88.6             69.0          80.6       82.6    13.8K
+
+Table 1: Accuracy (%; pass@1 on HumanEval) with Qwen2.5-7B-Instruct as generator and Qwen2.5-14B-Instruct
+as verifier, averaged over three seeds, and generated tokens per problem, all checks and repairs included. Bold
+marks the best non-oracle method.
+
+
+4   Analysis                                                 Rollback. The miss bound holds whatever the
+                                                             true graph is, given calibrated edges.
+Reach bounds. The recursion of Equation 1 errs
+only on the safe side.                                       Proposition 3 (Rollback). The rollback chosen by
+                                                             H EDGE misses a true dependent of cr with proba-
+Proposition 1 (Reach bound). Under independent               bility at most δ, and it regenerates at most maxj tj
+edges, ρ̄ji ≥ ρji for all j ≤ i, with equality when          tokens more than the cheapest rollback that satis-
+every claim has at most one possible parent that cj          fies the bound of Equation 3.
+can reach.
+                                                             Proof. A dependent outside R is missed only if
+Proof sketch. The event that cj reaches ci is the            cr reaches it, which has probability ρrj ≤ ρ̄rj by
+union over k of the events that cj reaches ck and            Proposition 1; the union bound over the kept claims
+the edge from ck to ci is present. These events are          and the constraint give the first claim. Keeping
+increasing in the set of present edges, so by the            claims is a 0/1 knapsack with values tj , weights
+Harris inequality (Harris, 1960) their complements           ρ̄rj , and capacity δ. Taking items in decreasing
+are positively correlated, and the probability of the        value-to-weight ratio and stopping at the first that
+union is at most one minus the product of the com-           does not fit yields at least the fractional optimum
+plements’ probabilities. Each event has probability          minus the value of that item, and the fractional
+πki ρjk , since the edge into ci is independent of the       optimum is at least the integral one. Regenerated
+edges that decide whether cj reaches ck . Induction          tokens are the total minus the kept value, which
+in topological order, with the recursion increasing          gives the second claim.                           □
+in each argument, gives the bound. When at most              Compiled-edge rollback is the special case that
+one term is nonzero, the union has a single event            trusts E0 completely: it sets π = 1 on listed edges
+and the bound is exact. Appendix C gives the de-             and 0 elsewhere, so its implied miss bound is zero
+tails.                                              □        while its true miss probability is not.
+Allocation. Uncertain edges do not break the                 The counterexample suite. Filtering by stored
+guarantee of greedy allocation.                              counterexamples is free of false rejections.
+Proposition 2 (Expected P coverage).
+                              Q For a fixed                 Proposition 4 (Suite). Let a repair c′r keep the
+graph G, let FG (S) = o wo 1− i∈S, i;G o (1−                 premises of cr , and let each stored counterexample
+    
+qi ) with qi = pi si . Then EG [FG (S)] is normal-           be sound, an assignment under which the premises
+ized, monotone, and submodular, and greedy selec-            hold. If c′r follows from its premises, it holds under
+tion of K uniform-cost probes attains a (1 − 1/e)            every stored counterexample, so the suite never
+fraction of the optimum.                                     rejects a correct repair; and a repair that fails
+Proof. Each FG is a weighted coverage function               a stored counterexample does not follow from its
+and hence normalized, monotone, and submodu-                 premises.
+lar; these properties are preserved by nonnegative           Proof. A sound counterexample satisfies the
+combinations, and an expectation over G is one.              premises. A claim that follows from the premises
+The greedy bound follows as for any monotone                 holds in every assignment that satisfies them, in-
+submodular function under a cardinality constraint.          cluding the counterexample, so it passes. Con-
+□                                                            versely, failing a counterexample exhibits an as-
+
+                                                         4
+signment that satisfies the premises and falsifies          Rollback                                           Miss Regenerated Edge probes
+the repair.                                     □           Compiled descendants 18.9%                                                 34%                         0
+                                                            Full suffix             0%                                                100%                         0
+5     Experiments                                           H EDGE, no edge probes 7.1%                                                61%                         0
+                                                            H EDGE                 7.4%                                                52%                        2.7
+5.1    Setup                                                Oracle graph                                       0%                      36%                         0
+Models and budgets. Qwen2.5-7B-Instruct
+(Qwen Team et al., 2024) drafts, compiles claims,           Table 2: Rollbacks: repair-level miss, share of the suffix
+and answers edge probes, and Qwen2.5-14B-                   regenerated, and edge probes per repair, with δ = 0.1.
+Instruct verifies claims and judges counterexamples
+and repairs; each runs on its own A100-80GB                     Policy                                  Oracle RB Rpost,B Loss Acc.
+GPU. Sampling uses temperature 0.7 and top-p                    Compiled graph                           86.3       83.7                   78.9          4.8      77.6
+0.95, every problem has a budget of 32K generated               Compiled + suffix                        86.3       83.7                   83.7           0       79.4
+                                                                H EDGE, no probes                        86.3       83.7                   82.6          1.1      81.0
+tokens, and results are averaged over three                     H EDGE                                   86.3       83.7                   82.4          1.3      81.5
+generation seeds. Unless stated otherwise, δ = 0.1.             Oracle graph                             86.3       83.7                   83.7          0        82.6
+The edge model and the probe statistics are fitted
+on 1,024 development problems that overlap                  Table 3: Frozen-lattice safety (%): oracle and budget
+neither the test sets nor the audit set below: 256          reachability, post-repair reachability, path loss in points,
+GSM8K training questions, 256 ProofWriter                   and the method’s accuracy.
+development examples, 256 held-out Blocksworld
+instances, and 256 MBPP problems (Austin et al.,
+                                                                                   0.2         miss δ
+                                                                                                    =                                 82          δ = 0.05
+                                                                                                                                                               δ = 0.02
+2021) for code, so that HumanEval is evaluated
+                                                               repair-level miss
+
+
+                                                                                               measured miss
+
+
+
+
+                                                                                                                     macro accuracy
+                                                                                                                                           δ = 0.1
+across datasets. Of these, 768 fit the logistic edge
+                                                                                   0.1                                                81                           δ=0
+model and 256, stratified by family, fit the isotonic
+calibration.
+                                                                                                                                      80       δ = 0.2
+
+Tasks. We use 500 GSM8K problems (Cobbe                                            0.0
+et al., 2021); 600 depth-5 ProofWriter problems                                          0.0               0.2                               15          20
+                                                                                                   δ                                    tokens per problem (K)
+with balanced labels (Tafjord et al., 2021); 500                                     (a) Miss against its bound                        (b) Accuracy against cost
+PlanBench Blocksworld instances (Valmeekam
+et al., 2023); and all 164 HumanEval problems               Figure 2: Sweeping the miss bound δ. (a) Measured
+(Chen et al., 2021).                                        repair-level miss against δ; the dashed line is the bound.
+                                                            (b) Macro accuracy against generated tokens per prob-
+Methods. All graph methods share the compiler,              lem.
+the verifier, the probes, and the budget. Compiled-
+graph verification treats listed edges as present and
+unlisted ones as absent, allocates a limited num-           dency DAGs (Appendix D). On this subset, a repair
+ber of checks by error risk times compiled-graph            of cr has a miss if some kept claim is reachable
+influence, and regenerates only the compiled de-            from cr in the DAG, and the repair-level miss is the
+scendants of a refuted claim, without edge probes.          share of repairs with a miss; compiler precision and
+Compiled graph + suffix rollback allocates checks           recall compare listed edges with the adjudicated
+in the same way but regenerates every claim after           direct edges, and the edge model is scored on every
+a refuted one. Verify every claim checks claims             ordered pair of claims against the same labels.
+one by one in generation order, without allocation,
+                                                            Metrics. Regenerated suffix is the share of the
+and after a refutation regenerates and rechecks the
+                                                            claims after a refuted one that are regenerated. For
+whole suffix. The counterexample suite and checks
+                                                            the safety analysis, every method also traverses
+while drafting are off in these baselines and on
+                                                            frozen repair lattices: oracle reachability is the
+only in the configurations that name them; the full
+                                                            share of problems whose lattice contains a correct
+H EDGE row includes both. The oracle dependency
+                                                            terminal, RB the share that contains one within
+graph runs H EDGE with the adjudicated dependen-
+                                                            the token budget, Rpost,B the share whose budget-
+cies in place of the edge model.
+                                                            feasible correct terminal avoids every claim the
+Dependency annotation. For diagnostics, 200                 method kept as an unrepaired dependent, and the
+test problems, 50 per task, carry adjudicated depen-        path loss is RB − Rpost,B .
+
+                                                        5
+5.2   Main Results                                                   Measure                                Value
+H EDGE is the most accurate non-oracle method                        Compiler edge precision                90.6%
+                                                                     Compiler edge recall                   68.4%
+on all four tasks (Table 1). Its macro accuracy                      All-pair edge model AUROC                0.91
+is 81.5%, 3.9 points above compiled-graph verifi-                    All-pair edge model AUPRC                0.63
+cation and 2.1 above compiled-graph verification                     Calibration error after isotonic fit    0.025
+                                                                     Edge-probe accuracy                    84.1%
+with suffix rollback, while it uses 18.5% fewer to-                  Edge-probe “unsure” rate                9.3%
+kens than the latter. Checking every claim reaches
+80.5% with 22.7K tokens; H EDGE is 1.0 point               Table 4: Compiler and edge-model diagnostics against
+higher with 32% fewer tokens, which is consis-             annotated dependencies.
+tent with spending the checks it saves on more
+repairs rather than with a more accurate verifier.               Suite         Judged Judge tok. Repeats Macro
+Checking claims during drafting adds 0.8 points                  None            2.9       3.8K       34.2%     80.6
+and saves 1.4K tokens. The oracle dependency                     Latest only     2.1       3.0K       18.5%     81.1
+                                                                 All             1.7       2.5K       7.4%      81.5
+graph is 1.1 points higher still and cheaper, 13.8K
+tokens, because exact dependencies need neither            Table 5: The counterexample suite: repair candidates
+hedged regeneration nor edge probes.                       judged per repair, judge tokens per problem, share of
+                                                           repairs that repeat an earlier failure, and macro accuracy.
+5.3   Missed Dependents and Rollback Size
+Trusting compiled edges leaves a contaminated                    Policy                Early Avoided Macro Tokens
+claim in place after 18.9% of repairs (Table 2).                 After the draft   0%          0%       80.7   16.8K
+Regenerating the whole suffix removes every miss                 Every third claim 33%        31%       80.9   16.0K
+but regenerates nearly three times as many claims                Claim risk only   24%        28%       81.0   15.7K
+                                                                 Exposure rule     22%        39%       81.5   15.4K
+as the oracle graph needs. H EDGE’s edge model
+lowers the miss to 7.1%, within δ = 0.1, at 61%            Table 6: When to check during drafting: share of
+of the suffix, and edge probes cut regeneration to         claims checked early, share of faulty-descendant tokens
+52% with 2.7 probes per repair. The probes raise           avoided, macro accuracy, and tokens per problem.
+the measured miss slightly, to 7.4%, because some
+of their answers are wrong.
+                                                           calibration error of 0.025, which is what the miss
+   The measured miss stays below δ across the
+                                                           bound needs. Edge probes are right 84.1% of the
+sweep (Figure 2a): 1.3%, 3.6%, 7.4%, and 15.8%
+                                                           time and answer “unsure” 9.3% of the time. Most
+at δ of 0.02, 0.05, 0.1, and 0.2, which is what the
+                                                           of H EDGE’s gain over compiled-graph methods
+bound of Proposition 3 requires of calibrated edges.
+                                                           comes from the roughly 32% of dependencies that
+Accuracy peaks at δ = 0.05, 81.7% with 15.9K
+                                                           the compiler omits.
+tokens, and δ = 0.1 gives up 0.2 points for 0.5K
+fewer tokens (Figure 2b). At δ = 0.2, misses dou-          5.4     Repairs and the Counterexample Suite
+ble and accuracy falls to 80.1%; at δ = 0, H EDGE
+                                                           Without the suite, 34.2% of repairs repeat a failure
+regenerates every later claim and reaches 81.2%
+                                                           that an earlier probe had already found (Table 5).
+with 19.8K tokens.
+                                                           Testing candidates against the latest counterexam-
+   On frozen lattices (Table 3), trusting compiled
+                                                           ple nearly halves this, to 18.5%, and testing against
+edges loses the last budget-feasible correct path
+                                                           all stored counterexamples lowers it to 7.4%. The
+on 4.8 points of problems, while H EDGE loses
+                                                           full suite rejects about 39% of repair candidates
+1.3. H EDGE is nevertheless more accurate than
+                                                           before the judge sees them, so the judge evaluates
+compiled-graph verification with suffix rollback,
+                                                           1.7 candidates per repair instead of 2.9 and spends
+which loses nothing, because the budget its roll-
+                                                           2.5K tokens per problem instead of 3.8K, and ac-
+backs save closes more of the gap between reacha-
+                                                           curacy rises by 0.9 points. On executable coun-
+bility and what search actually finds.
+                                                           terexamples, the suite rejected no correct repair, as
+Edge model. The compiler’s edges are mostly                Proposition 4 guarantees.
+right, 90.6% precision, but it lists only 68.4% of
+the true dependencies (Table 4). The edge model            5.5     Verifying while Drafting
+ranks all pairs with an AUROC of 0.91 and is well          The exposure rule of Section 3.5 checks fewer
+calibrated after the isotonic fit, with an expected        claims during drafting than a fixed schedule or
+
+                                                       6
+      Configuration              Macro Tokens Miss            plans over an entailment graph of reasoning steps
+      H EDGE                     81.5   15.4K 7.4%            (Xiong et al., 2025), and MLR separates plan de-
+      Trust compiled edges       77.6   12.1K 18.9%           scriptors from step execution (Xiong et al., 2026).
+      − edge probes              81.0   16.7K 7.1%
+      − counterexample suite     80.6   17.3K 7.5%
+                                                              These methods treat the dependency structure as
+      − checks while drafting    80.7   16.8K 7.3%            given; H EDGE models its uncertainty and bounds
+      Allocation without reach   79.8   15.5K 7.5%            the errors that uncertainty causes in allocation and
+      Uncalibrated edges         79.9   14.6K 12.6%
+      Point estimate of reach    80.3   14.2K 11.8%           repair.
+      δ = 0, full suffix         81.2   19.8K 0%
+                                                              Allocating checks. Test-time compute is allo-
+Table 7: Ablations: macro accuracy, tokens per problem,
+                                                              cated across samples, search, and verification
+and repair-level miss.
+                                                              (Wang et al., 2023; Yao et al., 2023; Hao et al.,
+                                                              2023; Besta et al., 2024; Snell et al., 2025), and
+a risk threshold, 22% against 33% and 24%, but                VG-Search studies how often to call a verifier dur-
+avoids more of the tokens that would have been                ing generation (Chen et al., 2025). Greedy policies
+built on faulty claims, 39% against 31% and 28%               for adaptive information acquisition have approx-
+(Table 6). It checks the claims that many future              imation guarantees under adaptive submodularity
+claims will depend on, which is where an early                (Golovin and Krause, 2011), and model-based di-
+refutation saves the most, and it is the most accu-           agnosis chooses measurements to localize faults in
+rate and the cheapest of the four policies.                   a system description (de Kleer and Williams, 1987).
+                                                              H EDGE’s allocation follows these lines; its distin-
+5.6    Ablations                                              guishing use of the graph is that influence, repair
+Table 7 removes one component at a time. Trust-               scope, and the timing of checks all rest on bounds
+ing compiled edges costs the most, 3.9 points, and            over an uncertain structure.
+more than doubles the miss rate. Allocating checks
+without expected reach costs 1.7 points, consis-              Counterexample-guided refinement. CEGAR
+tent with claims whose dependents the compiler                refines program abstractions with spurious
+omitted being checked late. The two ways of weak-             counterexamples (Clarke et al., 2000), and
+ening the bound both raise misses above δ: uncal-             counterexample-guided inductive synthesis keeps
+ibrated edge probabilities give 12.6% and a point             every counterexample as a test that later candidates
+estimate of reach instead of the upper bound gives            must pass (Solar-Lezama et al., 2006). H EDGE ap-
+11.8%, costing 1.6 and 1.2 points while saving to-            plies the second idea to repairs of reasoning claims,
+kens. Without the suite, accuracy falls by 0.9 points         where executable judges make the accumulated
+and tokens rise by 1.9K, without edge probes by 0.5           tests cheap.
+points and 1.3K, and without checks while drafting
+by 0.8 points and 1.4K. Keeping every component
+                                                              7   Conclusion
+but regenerating the whole suffix, δ = 0, removes
+all misses and reaches 81.2%, 0.3 points below
+                                                              Verification and repair over claim graphs are only
+H EDGE, with 4.4K more tokens per problem.
+                                                              as reliable as the graph, and compiled graphs omit
+6     Related Work                                            dependencies. H EDGE treats dependencies as un-
+                                                              certain, bounds what a refuted claim may reach,
+Verification of reasoning. Outcome and process                regenerates the cheapest set of claims that keeps
+verifiers rank solutions or score steps (Cobbe et al.,        the chance of a missed dependent below a target,
+2021; Lightman et al., 2024), self-verification and           asks edge probes where they decide that set, and
+Self-Refine use the model’s own feedback (Weng                checks repairs against every counterexample found
+et al., 2022; Madaan et al., 2023), and Reflexion car-        so far. The same bounds decide when to check a
+ries feedback across attempts (Shinn et al., 2023);           claim before the rest of the draft is built on it. On
+models also tend to endorse their own earlier text            four tasks, H EDGE improves macro accuracy by
+(Goyal et al., 2025). Graph of Verification veri-             3.9 points over verification with compiled edges,
+fies a draft compiled into a DAG in topological               keeps the measured miss of its repairs below its
+order (Fang et al., 2025), GraphReason merges                 bound, and needs fewer tokens than checking every
+steps across sampled paths (Cao, 2023), SWAP                  claim.
+
+                                                          7
+Limitations                                                     Jiwei Fang, Bin Zhang, Changwei Wang, Jin Wan, and
+                                                                   Zhiwei Xu. 2025. Graph of verification: Structured
+H EDGE’s guarantees are relative to its edge model.                verification of LLM reasoning with directed acyclic
+With calibrated probabilities, the measured miss                   graphs. arXiv preprint arXiv:2506.12509.
+stayed below δ in every setting we tried, but uncal-
+                                                                Daniel Golovin and Andreas Krause. 2011. Adaptive
+ibrated probabilities or a point estimate of reach                submodularity: Theory and applications in active
+raised it to 12.6% and 11.8%, above δ = 0.1, and                  learning and stochastic optimization. Journal of Arti-
+correlated omissions by the compiler would make                   ficial Intelligence Research, 42:427–486.
+the bound optimistic. Edge probes are wrong about
+one time in six and raise the miss slightly. The                Sachin Goyal, Ziwei Ji, Aditya Krishna Rawat,
+                                                                  Aditya Krishna Menon, Sanjiv Kumar, and Vaishnav
+suite helps where counterexamples can be executed,                Nagarajan. 2025. Think before you accept: Towards
+and the union bound makes rollbacks conservative                  efficient and accurate verification of language model
+when many claims are uncertain: H EDGE regen-                     outputs. In International Conference on Learning
+erates 52% of a suffix where exact dependencies                   Representations.
+would need 36%.
+                                                                Shibo Hao, Yi Gu, Haodi Ma, Joshua Jiahua Hong, Zhen
+                                                                  Wang, Daisy Zhe Wang, and Zhiting Hu. 2023. Rea-
+                                                                  soning with language model is planning with world
+References                                                        model. In Proceedings of the 2023 Conference on
+                                                                  Empirical Methods in Natural Language Processing.
+Jacob Austin, Augustus Odena, Maxwell Nye, Maarten
+   Bosma, Henryk Michalewski, David Dohan, Ellen
+   Jiang, Carrie Cai, Michael Terry, Quoc Le, and               Theodore E. Harris. 1960. A lower bound for the critical
+   Charles Sutton. 2021. Program synthesis with large             probability in a certain percolation process. Mathe-
+   language models. arXiv preprint arXiv:2108.07732.              matical Proceedings of the Cambridge Philosophical
+                                                                  Society, 56(1):13–20.
+Maciej Besta, Nils Blach, Ales Kubicek, Robert Ger-
+ stenberger, Michal Podstawski, Lukas Gianinazzi,               Hunter Lightman, Vineet Kosaraju, Yura Burda, Harri-
+ Joanna Gajda, Tomasz Lehmann, Hubert Niewiadom-                  son Edwards, Bowen Baker, Teddy Lee, Jan Leike,
+ ski, Piotr Nyczyk, and Torsten Hoefler. 2024. Graph              John Schulman, Ilya Sutskever, and Karl Cobbe.
+ of thoughts: Solving elaborate problems with large               2024. Let’s verify step by step. In International
+ language models. In Proceedings of the AAAI Con-                 Conference on Learning Representations.
+ ference on Artificial Intelligence.
+                                                                Aman Madaan, Niket Tandon, Prakhar Gupta, Skyler
+Lang Cao. 2023. GraphReason: Enhancing reason-                   Hallinan, Luyu Gao, Sarah Wiegreffe, Uri Alon,
+  ing capabilities of large language models through a            Nouha Dziri, Shrimai Prabhumoye, Yiming Yang,
+  graph-based verification approach. arXiv preprint              et al. 2023. Self-refine: Iterative refinement with
+  arXiv:2308.09267.                                              self-feedback. In Advances in Neural Information
+                                                                 Processing Systems.
+Hao Mark Chen, Guanxi Lu, Yasuyuki Okoshi, Zhi-
+  wen Mo, Masato Motomura, and Hongxiang Fan.                   Qwen Team, An Yang, Baosong Yang, et al.
+  2025. Rethinking optimal verification granularity for          2024. Qwen2.5 technical report. arXiv preprint
+  compute-efficient test-time scaling. In Advances in            arXiv:2412.15115.
+  Neural Information Processing Systems.
+                                                                Noah Shinn, Federico Cassano, Ashwin Gopinath,
+Mark Chen, Jerry Tworek, Heewoo Jun, et al. 2021.
+                                                                  Karthik Narasimhan, and Shunyu Yao. 2023. Re-
+ Evaluating large language models trained on code.
+                                                                  flexion: Language agents with verbal reinforcement
+ arXiv preprint arXiv:2107.03374.
+                                                                  learning. In Advances in Neural Information Pro-
+Edmund Clarke, Orna Grumberg, Somesh Jha, Yuan Lu,                cessing Systems.
+  and Helmut Veith. 2000. Counterexample-guided ab-
+  straction refinement. In Computer Aided Verification.         Charlie Snell, Jaehoon Lee, Kelvin Xu, and Aviral Ku-
+                                                                  mar. 2025. Scaling LLM test-time compute optimally
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian,                   can be more effective than scaling model parameters.
+  Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias                  In International Conference on Learning Representa-
+  Plappert, Jerry Tworek, Jacob Hilton, Rei Nakano,               tions.
+  Christopher Hesse, and John Schulman. 2021. Train-
+  ing verifiers to solve math word problems. arXiv              Armando Solar-Lezama, Liviu Tancau, Rastislav Bodik,
+  preprint arXiv:2110.14168.                                      Sanjit Seshia, and Vijay Saraswat. 2006. Combinato-
+                                                                  rial sketching for finite programs. In Proceedings of
+Johan de Kleer and Brian C. Williams. 1987. Diagnos-              the 12th International Conference on Architectural
+  ing multiple faults. Artificial Intelligence, 32(1):97–         Support for Programming Languages and Operating
+  130.                                                            Systems, pages 404–415.
+
+
+                                                            8
+Oyvind Tafjord, Bhavana Dalvi, and Peter Clark. 2021.           A     Worked Example
+  ProofWriter: Generating implications, proofs, and
+  abductive statements over natural language. In Find-          This appendix recomputes Figure 1. Claims
+  ings of the Association for Computational Linguistics:        c1 , . . . , c7 are compiled with the edges c1 → c2 ,
+  ACL-IJCNLP 2021, pages 3621–3634.                             c1 → c4 , c2 → c3 , c3 → c5 , c4 → c6 , c5 → c7 ,
+Leslie G. Valiant. 1979. The complexity of enumeration          and c6 → c7 , and c2 is refuted. The edge model
+  and reliability problems. SIAM Journal on Comput-             gives the compiled edge c2 → c3 probability
+  ing, 8(3):410–421.                                            0.95 and the compiled edges c3 → c5 , c4 → c6 ,
+Karthik Valmeekam, Matthew Marquez, Alberto Olmo,               c5 → c7 , and c6 → c7 probability 0.9, and it gives
+  Sarath Sreedharan, and Subbarao Kambhampati.                  three unlisted edges positive probability: c2 → c4
+  2023. PlanBench: An extensible benchmark for eval-            with 0.30, because c4 reuses a quantity that c2 in-
+  uating large language models on planning and reason-          troduces, c4 → c5 with 0.10, and c2 → c6 with
+  ing about change. In Advances in Neural Information
+  Processing Systems, volume 36, pages 38975–38987.             0.05.
+
+Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc V.                Reach bounds.       Equation 1 from c2 gives
+  Le, Ed Chi, Sharan Narang, Aakanksha Chowdhery,
+  and Denny Zhou. 2023. Self-consistency improves                   ρ̄3 = 0.95,     ρ̄4 = 0.30,
+  chain of thought reasoning in language models. In
+  International Conference on Learning Representa-                  ρ̄5 = 1 − (1 − 0.9 · 0.95)(1 − 0.10 · 0.30)
+  tions.                                                               = 0.859,
+Yixuan Weng, Minjun Zhu, Fei He, Bin Liu, Kang Liu,                 ρ̄6 = 1 − (1 − 0.9 · 0.30)(1 − 0.05) = 0.307,
+  and Jun Zhao. 2022. Large language models are                     ρ̄7 = 1 − (1 − 0.9 · 0.859)(1 − 0.9 · 0.307)
+  better reasoners with self-verification. arXiv preprint
+  arXiv:2212.09561.                                                    = 0.836.
+Siheng Xiong, Ali Payani, and Faramarz Fekri. 2026.             Rollback. Regenerating only the compiled de-
+  Enhancing language model reasoning with structured
+  multi-level modeling. In International Conference             scendants, c3 , c5 , and c7 , keeps c4 and c6 , whose
+  on Learning Representations, volume 2026, pages               bounds sum to 0.30 + 0.307 = 0.61. With δ = 0.1,
+  36557–36610.                                                  neither can be kept, so H EDGE would regenerate
+                                                                all of c3 , . . . , c7 . An edge probe asks whether
+Siheng Xiong, Ali Payani, Yuan Yang, and Faramarz
+  Fekri. 2025. Deliberate reasoning in language mod-            c4 uses c2 ; with a probe that answers “no” with
+  els as structure-aware planning with an accurate              probability 0.9 when the edge is absent and 0.1
+  world model. In Proceedings of the 63rd Annual                when it is present, a “no” lowers π24 from 0.30 to
+  Meeting of the Association for Computational Lin-             0.3·0.1/(0.3·0.1+0.7·0.9) = 0.045. The bounds
+  guistics (Volume 1: Long Papers), pages 31900–
+  31931.                                                        become ρ̄4 = 0.045, ρ̄6 = 1−(1−0.9·0.045)(1−
+                                                                0.05) = 0.089, ρ̄5 = 0.856, and ρ̄7 = 0.789.
+Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran,               Keeping c4 spends 0.045 of the budget; keeping
+  Thomas L. Griffiths, Yuan Cao, and Karthik
+  Narasimhan. 2023. Tree of thoughts: Deliberate                c6 as well would raise the sum to 0.134, above δ.
+  problem solving with large language models. In Ad-            H EDGE therefore keeps c1 and c4 and regenerates
+  vances in Neural Information Processing Systems.              c3 , c5 , c6 , and c7 after repairing c2 , with a miss
+                                                                bound of 0.045. If the regenerated c6 has the same
+                                                                value as before, it is kept unchanged.
+                                                                Repairs. Two counterexamples are stored for c2 :
+                                                                e1 from the refuting probe and e2 from an earlier
+                                                                refutation of a different version of c2 under the
+                                                                same premises. Repair r1 holds under e1 but fails
+                                                                under e2 , which execution reveals without a judge;
+                                                                r2 holds under both and is sent to the judge, which
+                                                                accepts it.
+
+                                                                B     Edge Model and Probes
+                                                                Features. For a pair j < i, the edge model uses
+                                                                whether the compiler listed the edge and its stated
+
+                                                            9
+confidence, whether ci mentions a number, vari-                 takes the greedy set and a fraction of the next claim,
+able, unit, or entity first introduced by cj , whether          so Vf ≤ Vg + maxj tj , and V ⋆ ≤ Vf . Regenerated
+cj is an assumption of a case split that is still open          tokens equal the total tokens after cr minus the kept
+at ci , whether cj is answer-bearing, the distance              value, so the greedy rollback regenerates at most
+i − j, and the claim types. A logistic model over               maxj tj more than the optimal one.
+these features is fitted on 768 development prob-
+lems and recalibrated by isotonic regression on 256             D    Dependency Annotation
+others, stratified by family, separately for listed and         The diagnostic subset has 50 test problems per task.
+unlisted pairs.                                                 Two annotators independently mark the direct de-
+Edge probes. An edge probe shows the problem,                   pendencies between the compiled claims of each
+ck , and cj , and asks whether cj would still be justi-         problem, and a third adjudicates disagreements.
+fied if ck were false, answering yes, no, or unsure.            Annotation starts from machine-derived graphs
+Its true and false positive rates are estimated on              where they exist: proof provenance for ProofWriter
+the development dependencies; an unsure answer                  and the simulator’s state lineage for Blocksworld.
+leaves πkj unchanged. Probes are generated greed-               GSM8K edges are derived by hand from the justifi-
+ily and capped at a few dozen tokens.                           cation of each claim, and HumanEval edges from
+                                                                static calls and dynamic data and control traces,
+Exposure during drafting. The estimate F̂t com-                 corrected by hand. The adjudicated DAG is the
+bines a predictor of the remaining draft length, fit-           oracle graph, and all dependency diagnostics, in-
+ted on development drafts, with the edge model’s                cluding the repair-level miss, are computed on this
+average probability that a later claim of each type             subset only.
+depends on a claim of ct ’s type at its position.
+
+C    Proofs
+Proposition 1. Fix j and proceed in topologi-
+cal order. For i = j, ρjj = ρ̄jj = 1. For
+i > j, let Ak be the event that cj reaches ck and
+the edge (k, i) S is present, for j ≤ k < i; then
+{cj ; ci } = k Ak . Each Ak is an increasing
+event in the product space of independent edges,
+so the complements Ack are                  Q and the
+                                T decreasing,
+                                      c
+Harris inequality gives Pr[ k Ak ] ≥ k Pr[Ack ].
+The event that cj reaches ck is determined by edges
+into claims at positions at most k, and the edge
+(k, i) points into ci , so the two are independent and
+Pr[Ak ] = πki ρjk . Hence
+                 h\ i               Y
+                        Ack ≤ 1 −
+                                                     
+  ρji = 1 − Pr                           1 − πki ρjk
+                   k                k
+              Y                
+      ≤1−          1 − πki ρ̄jk = ρ̄ji ,
+               k
+
+where the second inequality uses the induction hy-
+pothesis ρjk ≤ ρ̄jk and monotonicity. If at most
+one k has πki ρjk > 0, the union is a single event
+and the first inequality is an equality; by induction,
+so is the second.
+Proposition 3. Let the kept set be chosen greedily
+by tj /ρ̄rj until the first claim that does not fit, and
+let Vg be its value, Vf the fractional optimum, and
+V ⋆ the integral optimum. The fractional optimum
+
+                                                           10
+
